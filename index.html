@@ -1704,7 +1704,7 @@ body { font-family: var(--scratchy-sans); }
 .card-enter.duo .mini-ticket:nth-child(2) { animation-delay: .18s; }
 .mini-ticket::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 48%, transparent 62%); animation: sheen 2.8s ease-in-out .9s infinite; }
 .mt-t { font: 700 11px var(--scratchy-sans); letter-spacing: .4em; }
-.mt-p { font: italic 500 14px "Playfair Display", serif; opacity: .8; padding: 0 10px; }
+.mt-p { font: 600 13px "Sora", sans-serif; opacity: .8; padding: 0 10px; }
 @keyframes cardEnter { 0% { opacity: 0; transform: translateY(80px) rotateX(50deg) rotateZ(-8deg) scale(.6); } 60% { opacity: 1; transform: translateY(-8px) rotateX(-6deg) rotateZ(2deg) scale(1.04); } 100% { transform: none; } }
 
 /* Prize stays hidden until the foil is painted: it is never shown before scratching. */
@@ -3457,7 +3457,7 @@ input[type="date"].field, input[type="month"].field { color-scheme: dark; }
 .sf-app::before { content: ""; position: absolute; inset: -40px -20px auto; height: 420px; z-index: -1; pointer-events: none; background: radial-gradient(360px 220px at 90% 0%, rgba(122,30,30,.45), transparent 70%), radial-gradient(320px 220px at 0% 20%, color-mix(in srgb, var(--org, #DAAF7C) 22%, transparent), transparent 70%); }
 .sf-demo { margin-top: 4px; }
 .sf-nav { position: sticky; bottom: -28px; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; margin-top: 4px; border-radius: 22px; background: rgba(10,26,21,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(218,175,124,.22); box-shadow: 0 18px 40px -18px rgba(0,0,0,.8); }
-.sf-nav button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 6px; border-radius: 16px; background: none; border: 0; color: rgba(248,241,230,.6); font: 600 10.5px/1.1 "Inter", sans-serif; cursor: pointer; transition: background .2s, color .2s; }
+.sf-nav button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 6px; border-radius: 16px; background: none; border: 0; color: rgba(248,241,230,.6); font: 600 10.5px/1.1 var(--scratchy-sans); cursor: pointer; transition: background .2s, color .2s; }
 .sf-nav button.on { color: #1A1208; background: linear-gradient(135deg, #F1D9B0, #DAAF7C); }
 .sf-nav button:not(.on):hover { color: #F8F1E6; background: rgba(255,255,255,.05); }
 
@@ -3516,7 +3516,7 @@ input[type="date"].field, input[type="month"].field { color-scheme: dark; }
 
 /* Status */
 .sf-lvhero { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 26px; border: 1px solid color-mix(in srgb, var(--lv) 45%, transparent); background: radial-gradient(300px 160px at 100% 0%, color-mix(in srgb, var(--lv) 30%, transparent), transparent 70%), linear-gradient(160deg, #3D1214, #0D2B23); }
-.sf-lvname { font: 800 40px/1 "Playfair Display", Georgia, serif; color: var(--lv); text-shadow: 0 0 28px color-mix(in srgb, var(--lv) 50%, transparent); }
+.sf-lvname { font: 700 38px/1 "Sora", sans-serif; color: var(--lv); text-shadow: 0 0 28px color-mix(in srgb, var(--lv) 50%, transparent); }
 .sf-lvrail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .sf-lvrail span { display: flex; flex-direction: column; gap: 5px; font-size: 10.5px; color: rgba(248,241,230,.5); }
 .sf-lvrail i { height: 6px; border-radius: 99px; background: rgba(255,255,255,.1); }
@@ -3696,7 +3696,7 @@ input[type="date"].field, input[type="month"].field { color-scheme: dark; }
 
 /* ---------- S. Staff Status v2: metal cards, quiet type, hairlines ---------- */
 .st2-head { display: flex; flex-direction: column; gap: 14px; }
-.st2-k, .st2-h { font: 600 11px/1 "Inter", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(248,241,230,.55); }
+.st2-k, .st2-h { font: 600 11px/1 var(--scratchy-sans); letter-spacing: .22em; text-transform: uppercase; color: rgba(248,241,230,.55); }
 .st2-h { display: flex; align-items: center; gap: 8px; }
 .stc-stage { --rx: 0deg; --ry: 0deg; --gx: 50%; position: relative; aspect-ratio: 1.586; perspective: 1100px; }
 .stc { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 22px; border-radius: 22px; overflow: hidden; isolation: isolate;
@@ -3709,10 +3709,10 @@ input[type="date"].field, input[type="month"].field { color-scheme: dark; }
 @keyframes stcSweep { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
 .stc > div, .stc > b { position: relative; z-index: 2; }
 .stc-top { display: flex; align-items: center; justify-content: space-between; }
-.stc-k { font: 600 10px/1 "Inter", sans-serif; letter-spacing: .3em; text-transform: uppercase; opacity: .75; }
-.stc-name { font: italic 500 46px/1 "Playfair Display", Georgia, serif; letter-spacing: -.01em; }
+.stc-k { font: 600 10px/1 var(--scratchy-sans); letter-spacing: .3em; text-transform: uppercase; opacity: .75; }
+.stc-name { font: 600 40px/1 "Sora", sans-serif; letter-spacing: -.01em; }
 .stc-bot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.stc-holder { font: 600 12px/1 "Inter", sans-serif; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stc-holder { font: 600 12px/1 var(--scratchy-sans); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stc-sub { font-size: 11px; opacity: .7; }
 .stc-xp { font: 600 20px/1 "Sora", sans-serif; white-space: nowrap; }
 .stc-xp small { font-size: 10px; letter-spacing: .15em; margin-left: 4px; opacity: .7; }
@@ -3739,7 +3739,7 @@ input[type="date"].field, input[type="month"].field { color-scheme: dark; }
 .st2-path { display: flex; flex-direction: column; gap: 12px; padding: 4px 2px; }
 .st2-rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .st2-step { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; border-radius: 14px; background: none; border: 1px solid transparent; color: rgba(248,241,230,.5); cursor: pointer; font: inherit; transition: border-color .2s, background .2s; }
-.st2-step b { font: 500 12.5px/1 "Inter", sans-serif; color: inherit; }
+.st2-step b { font: 500 12.5px/1 var(--scratchy-sans); color: inherit; }
 .st2-step > span:last-child { font-size: 10.5px; display: inline-flex; align-items: center; min-height: 12px; }
 .st2-step.past, .st2-step.now { color: #F8F1E6; }
 .st2-step.now { border-color: rgba(241,217,176,.35); background: rgba(241,217,176,.06); }
@@ -3750,8 +3750,8 @@ input[type="date"].field, input[type="month"].field { color-scheme: dark; }
 .st2-line { position: relative; height: 2px; margin: 0 12%; background: rgba(248,241,230,.12); border-radius: 2px; }
 .st2-line i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(241,217,176,.4), #F1D9B0); animation: grow 1.2s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; }
 .st2-line i::after { content: ""; position: absolute; right: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #F1D9B0; box-shadow: 0 0 12px #F1D9B0; }
-.st2-left { margin: 0; text-align: center; font: italic 400 17px/1.3 "Playfair Display", Georgia, serif; color: #F1D9B0; }
-.st2-demo { align-self: center; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 99px; background: none; border: 1px solid rgba(241,217,176,.3); color: rgba(248,241,230,.8); font: 500 12px/1 "Inter", sans-serif; cursor: pointer; }
+.st2-left { margin: 0; text-align: center; font: 500 16px/1.35 "Sora", sans-serif; color: #F1D9B0; }
+.st2-demo { align-self: center; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 99px; background: none; border: 1px solid rgba(241,217,176,.3); color: rgba(248,241,230,.8); font: 500 12px/1 var(--scratchy-sans); cursor: pointer; }
 .st2-demo:hover { border-color: #F1D9B0; color: #F8F1E6; }
 
 /* Sections */
@@ -3770,7 +3770,7 @@ input[type="date"].field, input[type="month"].field { color-scheme: dark; }
 .st2-ss { display: flex; align-items: center; gap: 16px; padding: 18px 0 0; border-top: 1px solid rgba(248,241,230,.08); }
 .st2-ss-card { position: relative; overflow: hidden; flex: none; width: 104px; aspect-ratio: 1.586; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 10px; color: #2A1C08; background: linear-gradient(135deg, #F7E3BE, #C9A06A 40%, #F1D9B0 60%, #A97B45); background-size: 200% 200%; animation: foil 4s ease-in-out infinite alternate; box-shadow: 0 14px 26px -16px #000; }
 .st2-ss-n { position: relative; font: 600 26px/1 "Sora", sans-serif; }
-.st2-ss-l { position: relative; font: 600 8px/1 "Inter", sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.st2-ss-l { position: relative; font: 600 8px/1 var(--scratchy-sans); letter-spacing: .2em; text-transform: uppercase; }
 .st2-rings { display: flex; gap: 6px; }
 .st2-rings i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(241,217,176,.4); }
 .st2-rings i.on { background: #F1D9B0; border-color: #F1D9B0; box-shadow: 0 0 10px -2px #F1D9B0; }
@@ -3807,7 +3807,7 @@ input[type="date"].field, input[type="month"].field { color-scheme: dark; }
 /* ---------- Brand logo tiles ---------- */
 .br-logo2 { flex: none; position: relative; overflow: hidden; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: .04em; border-radius: 28%; box-shadow: 0 8px 18px -10px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.1); white-space: nowrap; }
 .br-logo2 b { display: block; }
-.br-logo2 i { font: 700 .14em/1 "Inter", sans-serif; font-style: normal; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+.br-logo2 i { font: 700 .14em/1 var(--scratchy-sans); font-style: normal; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
 .ss-ico .br-logo2 { width: 60px !important; height: 60px !important; font-size: 60px !important; }
 
 /* ---------- One palette for the three experiences: ivory highlight, black ink, gold hairlines ----------
@@ -3837,15 +3837,15 @@ input[type="date"].field, input[type="month"].field { color-scheme: dark; }
 /* ---------- Restaurant logos (demo wordmarks) ---------- */
 .org-logo2 { position: relative; flex: none; overflow: hidden; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: .05em; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .28); box-shadow: 0 8px 20px -10px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(255,255,255,.12); white-space: nowrap; }
 .org-logo2 b { display: block; }
-.org-logo2 i { font: 700 .12em/1 Inter, sans-serif; font-style: normal; letter-spacing: .18em; opacity: .85; }
+.org-logo2 i { font: 700 .12em/1 var(--scratchy-sans); font-style: normal; letter-spacing: .18em; opacity: .85; }
 .org-logo2::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 62%); transform: translateX(-120%); animation: stcSweep 7s ease-in-out infinite 2s; }
 .org-splash { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: radial-gradient(500px 360px at 50% 45%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%), #07140F; animation: osIn .35s ease both; }
 .org-splash.out { animation: osOut .45s ease both; }
 .os-in { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .os-in .org-logo2 { animation: osLogo 1.2s cubic-bezier(.2,.9,.2,1) both; box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--c) 80%, #000), inset 0 1px 0 rgba(255,255,255,.3); }
 .os-in .org-logo2::after { animation: stcSweep 1.6s ease-in-out .5s 1 both; }
-.os-in b { font: 600 24px/1.1 "Playfair Display", Georgia, serif; color: #F8F1E6; animation: osTxt .6s ease .35s both; }
-.os-in span { font: 600 11px/1 Inter, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: rgba(248,241,230,.6); animation: osTxt .6s ease .5s both; }
+.os-in b { font: 600 22px/1.15 "Sora", sans-serif; color: #F8F1E6; animation: osTxt .6s ease .35s both; }
+.os-in span { font: 600 11px/1 var(--scratchy-sans); letter-spacing: .3em; text-transform: uppercase; color: rgba(248,241,230,.6); animation: osTxt .6s ease .5s both; }
 @keyframes osIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes osOut { to { opacity: 0; transform: scale(1.03); } }
 @keyframes osLogo { 0% { opacity: 0; transform: scale(.6) rotate(-8deg); } 60% { opacity: 1; transform: scale(1.06) rotate(1deg); } 100% { transform: none; } }
@@ -3854,9 +3854,9 @@ input[type="date"].field, input[type="month"].field { color-scheme: dark; }
 /* ---------- Featured recognition (S. Staff) ---------- */
 .sf-award { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 22px; border: 1px solid rgba(218,175,124,.45); background: radial-gradient(260px 140px at 100% 0%, rgba(218,175,124,.22), transparent 70%), linear-gradient(150deg, #0B0F0D, #0D2B23); animation: bIn .5s var(--ease-out, ease) both; }
 .sf-award::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.12) 50%, transparent 62%); transform: translateX(-120%); animation: stcSweep 6s ease-in-out infinite 1.5s; }
-.sf-award-k { font: 600 10.5px/1 Inter, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #DAAF7C; }
+.sf-award-k { font: 600 10.5px/1 var(--scratchy-sans); letter-spacing: .22em; text-transform: uppercase; color: #DAAF7C; }
 .sf-award-ico { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 17px; color: #0B0F0D; background: linear-gradient(135deg, #FFFFFF, #F8F1E6 55%, #EDE3CF); box-shadow: 0 0 0 1px rgba(218,175,124,.6), 0 12px 24px -12px rgba(248,241,230,.4); }
-.sf-award-t { font: italic 500 24px/1.1 "Playfair Display", Georgia, serif; color: #F8F1E6; }
+.sf-award-t { font: 600 21px/1.15 "Sora", sans-serif; color: #F8F1E6; }
 .sf-award .small { color: rgba(248,241,230,.75); }
 .sf-award-from { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(248,241,230,.6); }
 
@@ -4244,6 +4244,283 @@ button.dp-chip { border: 0; cursor: pointer; font: inherit; font-size: 12.5px; }
 .dpl-o .num { font-size: 22px; font-weight: 700; color: #F8F1E6; }
 .dpl-o.on { border-color: rgba(218,175,124,.8); background: rgba(218,175,124,.10); }
 
+/* ===== Onboarding v2 (2026-12-10) ===== */
+.ch-bolt { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; border: 1px solid rgba(218,175,124,.35); background: rgba(218,175,124,.1); color: var(--gold); cursor: pointer; }
+.ch-hero { gap: 4px; }
+.ch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ch-box { position: relative; overflow: hidden; border-radius: 22px; border: 1px solid rgba(218,175,124,.22); min-height: 196px; padding: 0; background: #0D2B23; color: #F8F1E6; text-align: left; cursor: pointer; transition: transform .2s var(--ease-out), border-color .2s; }
+.ch-box:active { transform: scale(.97); }
+.ch-box.ch-staff { grid-column: 1 / -1; min-height: 132px; }
+.ch-ph { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.ch-box::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,43,35,.05) 20%, rgba(13,43,35,.92) 92%); }
+.ch-in { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.ch-in b { font: 700 16px/1.2 "Sora", sans-serif; letter-spacing: -.01em; }
+.ch-sheet { display: flex; flex-direction: column; gap: 14px; }
+.ch-sh-ph { position: relative; display: block; height: 130px; border-radius: 18px; background-size: cover; background-position: center; overflow: hidden; }
+.ch-sh-ph .s-badge { position: absolute; left: 12px; bottom: 12px; }
+.ch-sh-body { margin: 0; font-size: 17px; line-height: 1.45; }
+.gx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gx-opt { position: relative; overflow: hidden; height: 150px; border-radius: 20px; border: 2px solid transparent; padding: 0; background: #0D2B23; cursor: pointer; transition: transform .2s var(--ease-out), border-color .2s; }
+.gx-opt:active { transform: scale(.96); }
+.gx-ph { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.gx-opt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(13,43,35,.9)); }
+.gx-l { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 1; font: 700 15px/1.2 "Sora", sans-serif; color: #F8F1E6; text-align: left; }
+.gx-ok { position: absolute; top: 10px; right: 10px; z-index: 1; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #0D2B23; opacity: 0; transform: scale(.5); transition: .25s var(--ease-spring); }
+.gx-opt.on { border-color: var(--gold); transform: scale(.98); }
+.gx-opt.on .gx-ok { opacity: 1; transform: none; }
+.gx-dots { display: flex; gap: 6px; justify-content: center; }
+.gx-dots i { width: 22px; height: 4px; border-radius: 4px; background: rgba(248,241,230,.18); }
+.gx-dots i.on { background: var(--gold); }
+.al-yn { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.al-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 110px; border-radius: 20px; border: 1px solid rgba(218,175,124,.25); background: rgba(248,241,230,.04); color: var(--text); font-size: 16px; cursor: pointer; }
+.al-btn svg { color: var(--gold); }
+.al-btn.on { border-color: var(--gold); background: rgba(218,175,124,.12); }
+.al-yn.picked .al-btn:not(.on) { opacity: .5; }
+.qe-card { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 18px 12px; border-radius: 22px; background: rgba(248,241,230,.04); border: 1px solid rgba(218,175,124,.18); }
+.qe-card .sf-av { margin-bottom: 6px; }
+.qe-steps { display: flex; flex-direction: column; gap: 8px; }
+.qe-steps div { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: rgba(248,241,230,.03); }
+
+.qe-steps b { font-weight: 600; font-size: 15px; }
+.qr-prog { display: flex; gap: 6px; }
+.qr-prog i { flex: 1; height: 4px; border-radius: 4px; background: rgba(248,241,230,.14); transition: background .3s; }
+.qr-prog i.on { background: var(--gold); }
+.wq { display: flex; flex-direction: column; gap: 8px; }
+.wq-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.wq-opts button { height: 38px; border-radius: 12px; border: 1px solid rgba(248,241,230,.14); background: transparent; color: var(--text); font-size: 13.5px; cursor: pointer; }
+.wq-opts button.on { background: var(--gold); border-color: var(--gold); color: #0D2B23; font-weight: 700; }
+.qr-won { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; padding: 16px; border-radius: 22px; background: linear-gradient(135deg, #F4E7CB, #DAAF7C); color: #0D2B23; }
+.qr-won-t { display: flex; gap: 12px; align-items: center; }
+.qr-won-t b { font: 700 17px/1.2 "Sora", sans-serif; }
+.qr-won .btn-gold { background: #0D2B23; color: #F8F1E6; box-shadow: none; }
+.qr-won .btn-glass { color: #0D2B23; border-color: rgba(13,43,35,.25); background: rgba(255,255,255,.35); }
+.qr-won .tiny.muted { color: rgba(13,43,35,.7); }
+.pd-home { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 18px; border: 0; background: linear-gradient(135deg, #F4E7CB, #DAAF7C); color: #0D2B23; cursor: pointer; }
+.pd-home .tiny { color: rgba(13,43,35,.72); }
+.pd-row { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; background: rgba(248,241,230,.04); border: 1px solid rgba(218,175,124,.2); }
+/* ===== How it works ===== */
+.how { display: flex; flex-direction: column; gap: 12px; }
+.how-list { display: flex; flex-direction: column; gap: 4px; }
+.how-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 4px; border-bottom: 1px solid rgba(248,241,230,.07); }
+.how-row:last-child { border-bottom: 0; }
+.how-ico { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex: none; background: rgba(218,175,124,.12); color: var(--gold); }
+.how-ico.sm { width: 24px; height: 24px; border-radius: 8px; }
+.how-box { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 16px; background: rgba(218,175,124,.07); border: 1px solid rgba(218,175,124,.18); }
+.how-mini { display: flex; gap: 10px; align-items: flex-start; }
+.how-mini .small { line-height: 1.4; }
+.how-box .link { align-self: flex-start; }
+.how-home { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border-radius: 14px; border: 1px dashed rgba(218,175,124,.3); background: transparent; color: var(--muted); font-size: 13.5px; cursor: pointer; }
+.how-home svg:first-child { color: var(--gold); }
+/* ===== Scratch card: bigger, prize always complete ===== */
+/* Fits the phone screen (iOS / Android): never taller than what is left under the title. */
+.ticket { width: 100%; max-width: clamp(220px, calc((100svh - 300px) * .72), 340px); aspect-ratio: .72; }
+.duo-tickets .ticket.half { max-width: none; }
+.ticket::before { box-shadow: none !important; width: calc(100% + 18px); left: -9px; border-radius: 0; background: radial-gradient(circle at 9px 9px, var(--app) 8.5px, transparent 9.5px), radial-gradient(circle at calc(100% - 9px) 9px, var(--app) 8.5px, transparent 9.5px) !important; }
+.prize { padding: 14px 12px; }
+.prize-amount { white-space: normal; overflow-wrap: anywhere; text-wrap: balance; max-width: 100%; line-height: 1.04 !important; }
+.prize-label { max-width: 100%; text-wrap: balance; line-height: 1.35; }
+.ticket.half .prize-amount { font-size: 20px !important; }
+.win-panel .display { overflow-wrap: anywhere; text-wrap: balance; }
+/* ===== Shake: animated hand ===== */
+.sm-hand { width: 56px; height: 56px; overflow: visible; }
+.sm-phone .sm-hand { width: 34px; height: 34px; }
+.sm-hand .smh-g { transform-origin: 32px 58px; animation: smHand 1.1s ease-in-out infinite; }
+.sm-hand .smh-w { animation: smWave 1.1s ease-in-out infinite; opacity: 0; }
+.sm-hand .smh-w.r { animation-delay: .55s; }
+@keyframes smHand { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-16deg) translateX(-3px); } 35% { transform: rotate(14deg) translateX(3px); } 55% { transform: rotate(-12deg) translateX(-2px); } 75% { transform: rotate(9deg) translateX(2px); } }
+@keyframes smWave { 0%, 100% { opacity: 0; } 30%, 50% { opacity: 1; } }
+.sm-intro .sm-hand { margin: 2px 0 4px; }
+@media (prefers-reduced-motion: reduce) { .sm-hand .smh-g, .sm-hand .smh-w { animation: none; opacity: 1; } }
+/* ===== One typeface in S. Eater, S. Staff and S. Business (Sora titles + Manrope text) ===== */
+#app .p4-star-n, #app .p4-dcity b, #app .a2-n, #app .a3-feat b, #app .a3-n, #app .a3-sheet h2.display { font-family: "Sora", sans-serif !important; font-style: normal !important; }
+#app em, .sheet em { font-style: normal; }
+.qe-steps > div > span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #0D2B23; font: 800 12px/1 "Sora", sans-serif; flex: none; }
+.qe-steps b span { all: unset; }
+.qr-won #qrNow { background: #0D2B23 !important; background-image: none !important; color: #F8F1E6 !important; -webkit-text-fill-color: #F8F1E6; }
+.scratch-stage > div:not(.center):not(.win-panel):not(#scratchUnder):not(.ticket):not(.sm-bar) { width: 100%; display: flex; justify-content: center; }
+.scratch-stage > div.duo-tickets { display: grid; }
+.scratch-stage > .ticket, .scratch-stage > div > .ticket { width: 100%; }
+
+/* Short phones: the line under the title goes, so the card and its mode bar fit without scrolling. */
+@media (max-height: 760px) { .scratch-stage > .center .display { display: none; } .scratch-stage { gap: 16px; } }
+.win-panel .display { font-size: clamp(26px, 8vw, 34px) !important; line-height: 1.1; }
+/* ===== Scratch v26 (owner, 2026-12-10): big card, "Reclamar premio" in view without scrolling, clear shake ===== */
+.ticket { max-width: clamp(240px, calc((100svh - 215px) * .72), 360px); }
+@media (max-height: 900px) { .scratch-stage > .center .display { display: none; } .scratch-stage { gap: 14px; } }
+/* After the reveal: the claim button sits right under the card, pinned to the bottom of the screen. */
+.scratch-stage .sm-bar.done { display: none; }
+.scratch-stage .win-panel { position: sticky; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); z-index: 6; width: 100%; gap: 8px; padding: 12px; border-radius: 22px; background: rgba(10,26,21,.94); border: 1px solid rgba(218,175,124,.3); box-shadow: 0 -10px 40px -10px rgba(0,0,0,.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: wpIn .45s var(--ease-spring) both; }
+.scratch-stage .win-panel > h2, .scratch-stage .win-panel > p, .scratch-stage .win-panel > .balance-now, .scratch-stage .win-panel > .chip { display: none; }
+.scratch-stage .win-panel > .you-won { font-size: 12px; letter-spacing: .3em; text-align: center; }
+.scratch-stage .win-panel .btn { height: 50px; }
+.scratch-stage .win-panel #viewReward, .scratch-stage .win-panel [data-go] { animation: wpPulse 1.6s ease-in-out .6s 3; }
+@keyframes wpIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes wpPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(218,175,124,0); } 50% { box-shadow: 0 0 0 6px rgba(218,175,124,.25); } }
+/* Shake: big hand, one clear button. */
+.sm-shake .sm-intro-ico { display: none; }
+.sm-intro .sm-hand { width: clamp(64px, 30cqmin, 96px); height: clamp(64px, 30cqmin, 96px); }
+.sm-intro { pointer-events: none; }
+.sm-intro .sm-actions { pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.sm-intro .sm-go { height: 46px; padding: 0 18px; font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; white-space: normal; line-height: 1.15; max-width: 92%; }
+.sm-intro-msg { color: #F8F1E6 !important; font-weight: 600; font-size: 15px !important; display: block !important; }
+.sm-bar.listening .sm-hand .smh-g { animation-duration: .7s; }
+/* ===== Yes / maybe / no tiles ===== */
+.yn-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 20px; background: rgba(248,241,230,.04); border: 1px solid rgba(218,175,124,.16); }
+.yn-q { font: 600 16px/1.3 "Sora", sans-serif; }
+.yn3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.yn3 button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: 8px 4px; border-radius: 16px; border: 1.5px solid rgba(248,241,230,.12); background: rgba(248,241,230,.03); color: var(--text); cursor: pointer; transition: transform .18s var(--ease-spring), border-color .2s, background .2s; }
+.yn3 button:active { transform: scale(.95); }
+.yn-e { font-size: 28px; line-height: 1; filter: grayscale(.35); transition: transform .25s var(--ease-spring), filter .2s; }
+.yn-l { font-size: 13px; font-weight: 600; line-height: 1.15; text-align: center; }
+.yn3 button.on { border-color: var(--gold); background: rgba(218,175,124,.16); }
+.yn3 button.on .yn-e { filter: none; transform: scale(1.18); }
+.yn3:has(.on) button:not(.on) { opacity: .55; }
+/* ===== Welcome tour (6 slides) ===== */
+.tour6 { display: flex; flex-direction: column; gap: 14px; overflow: hidden; min-height: calc(100svh - 120px); }
+.t6-track { display: flex; transition: transform .45s var(--ease-out); touch-action: pan-y; flex: 1; }
+.t6-slide { flex: 0 0 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 0 6px; }
+.t6-slide h1 { margin: 0; }
+.t6-d { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 330px; }
+.t6-dots { display: flex; gap: 6px; justify-content: center; }
+.t6-dots i { width: 8px; height: 8px; border-radius: 8px; background: rgba(248,241,230,.2); transition: width .3s, background .3s; cursor: pointer; }
+.t6-dots i.on { width: 24px; background: var(--gold); }
+.ta { position: relative; width: 100%; height: clamp(200px, 34svh, 270px); display: grid; place-items: center; border-radius: 26px; background: radial-gradient(circle at 50% 40%, rgba(218,175,124,.16), transparent 65%), rgba(248,241,230,.03); border: 1px solid rgba(218,175,124,.14); overflow: hidden; margin-bottom: 6px; }
+.ta-chip { position: absolute; bottom: 14px; display: inline-flex; gap: 6px; align-items: center; padding: 7px 12px; border-radius: 99px; background: #F4E7CB; color: #0D2B23; font-size: 12.5px; font-weight: 700; }
+.t6-slide.on .ta-chip { animation: taPop .5s var(--ease-spring) .8s both; }
+.ta-phone { position: relative; width: 112px; height: 170px; border-radius: 24px; border: 3px solid #F1D9B0; background: #0D2B23; display: grid; place-items: center; }
+.ta-qr { color: #F1D9B0; }
+.ta-line { position: absolute; left: 14px; right: 14px; height: 2px; background: #DAAF7C; box-shadow: 0 0 12px #DAAF7C; top: 30%; animation: taScan 1.6s ease-in-out infinite alternate; }
+.ta-ticket { position: relative; width: 190px; height: 130px; border-radius: 16px; background: #F8F1E6; overflow: hidden; }
+.ta-prize { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #0D2B23; }
+.ta-prize small { font-size: 10px; letter-spacing: .3em; color: #7A1E1E; font-weight: 800; }
+.ta-prize b { font: 700 22px/1.1 "Sora", sans-serif; }
+.ta-foil { position: absolute; inset: 0; background: linear-gradient(118deg, #F4E7CB, #DAAF7C 50%, #B98D45); }
+.t6-slide.on .ta-foil { animation: taFoil 2.6s ease-in-out .4s infinite; }
+.ta-finger { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.85); box-shadow: 0 4px 14px rgba(0,0,0,.35); top: 40%; left: 10%; }
+.t6-slide.on .ta-finger { animation: taFinger 2.6s ease-in-out .4s infinite; }
+.ta-xp { display: flex; flex-direction: column; gap: 14px; width: 82%; }
+.ta-gain { align-self: center; font: 800 34px/1 "Sora", sans-serif; color: var(--gold); }
+.t6-slide.on .ta-gain { animation: taPop .6s var(--ease-spring) .2s both; }
+.ta-bar { height: 12px; border-radius: 12px; background: rgba(248,241,230,.12); overflow: hidden; }
+.ta-bar i { display: block; height: 100%; width: 20%; border-radius: inherit; background: linear-gradient(90deg, #B98D45, #F1D9B0); }
+.t6-slide.on .ta-bar i { animation: taFill 1.6s var(--ease-out) .4s both; }
+.ta-tiers { display: flex; justify-content: space-between; gap: 4px; }
+.ta-tiers span { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.ta-tiers span.on { color: var(--gold); }
+.ta-streak { display: flex; flex-direction: column; gap: 10px; }
+.ta-days { display: flex; gap: 8px; }
+.ta-days i { width: 16px; height: 16px; border-radius: 50%; background: rgba(248,241,230,.15); }
+.t6-slide.on .ta-days i { animation: taDay .4s var(--ease-spring) calc(.5s + var(--d)) both; }
+.ta-mis { display: flex; flex-direction: column; gap: 8px; width: 86%; }
+.ta-m { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; background: rgba(248,241,230,.06); text-align: left; }
+.ta-m svg { color: var(--gold); flex: none; }
+.ta-m b { flex: 1; font-size: 13.5px; }
+.ta-m span { font-size: 12px; font-weight: 800; color: var(--gold); }
+.t6-slide.on .ta-m { animation: taIn .5s var(--ease-out) calc(.2s + var(--d)) both; }
+.ta-duo { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.ta-duo { grid-auto-flow: column; }
+.ta-av { width: 84px; height: 84px; border-radius: 28px; overflow: hidden; border: 3px solid #F1D9B0; }
+.ta-ph { display: block; width: 100%; height: 100%; background-size: cover; background-position: center; }
+.ta-heart { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #7A1E1E; color: #F8F1E6; margin: 0 -10px; z-index: 1; border: 3px solid #0D2B23; }
+.t6-slide.on .ta-heart { animation: taBeat 1.2s ease-in-out .3s infinite; }
+@keyframes taScan { from { top: 22%; } to { top: 74%; } }
+@keyframes taFoil { 0%, 10% { clip-path: inset(0 0 0 0); } 55%, 85% { clip-path: inset(0 0 0 100%); } 100% { clip-path: inset(0 0 0 0); } }
+@keyframes taFinger { 0%, 10% { left: 6%; top: 30%; } 30% { left: 80%; top: 40%; } 45% { left: 20%; top: 60%; } 55%, 85% { left: 88%; top: 62%; opacity: 1; } 100% { left: 6%; top: 30%; opacity: 0; } }
+@keyframes taFill { from { width: 20%; } to { width: 62%; } }
+@keyframes taPop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes taDay { from { background: rgba(248,241,230,.15); transform: scale(.6); } to { background: #E8833A; transform: none; box-shadow: 0 0 10px rgba(232,131,58,.6); } }
+@keyframes taIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes taBeat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.18); } 50% { transform: scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .t6-slide * { animation: none !important; } }
+.ta.ta-xp, .ta.ta-mis, .ta.ta-streak { display: flex; flex-direction: column; justify-content: center; align-items: stretch; width: 100%; }
+.ta.ta-xp { padding: 0 9%; }
+.ta.ta-mis { padding: 0 6%; align-items: stretch; }
+.ta.ta-streak { align-items: center; padding-bottom: 30px; }
+.ta.ta-duo { display: flex; padding-bottom: 30px; }
+
+/* ===================== Scratchy own icons (no emojis, 2026-12-10) ===================== */
+svg .ac { fill: var(--sx-acc, #DAAF7C); stroke: none; }
+.bi { display: inline-flex; align-items: center; justify-content: center; width: 1.15em; height: 1.15em; vertical-align: -.22em; line-height: 1; flex: none; font-style: normal; }
+.bi svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.bi + .bi { margin-left: .18em; }
+.bi-flag { display: inline-flex; align-items: center; justify-content: center; min-width: 2.1em; height: 1.45em; padding: 0 .35em; border-radius: .45em; font: 700 .72em/1 "Sora", sans-serif; letter-spacing: .04em; font-style: normal; background: rgba(218,175,124,.16); color: var(--gold, #DAAF7C); border: 1px solid rgba(218,175,124,.35); vertical-align: .05em; }
+/* Yes / maybe / no tiles: the icon sits in a soft squircle and lights up in gold when picked. */
+.yn-e { filter: none; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: 15px; background: rgba(248,241,230,.06); font-size: 26px; color: var(--text); --sx-acc: rgba(218,175,124,.55); transition: transform .25s var(--ease-spring), background .2s, color .2s; }
+.yn3 button.on .yn-e { background: var(--gold); color: #0D2B23; --sx-acc: #7A1E1E; transform: scale(1.08); }
+.pk-e .bi { width: 30px; height: 30px; }
+.sp-grid .pk-e .bi, .pick-grid.rows .pk-e .bi { width: 26px; height: 26px; }
+.pick.on .pk-e .bi { color: var(--gold); }
+/* ===== Tour v2: after the first Scratch, mandatory, photo stages (2026-12-10 night) ===== */
+.t7 { gap: 12px; min-height: calc(100svh - 32px); padding-top: 4px; }
+.t7-bars { display: flex; gap: 5px; }
+.t7-bars i { flex: 1; height: 4px; border-radius: 4px; background: rgba(248,241,230,.16); overflow: hidden; cursor: pointer; }
+.t7-bars i b { display: block; height: 100%; width: 0; background: var(--gold); border-radius: inherit; }
+.t7-bars i.done b { width: 100%; }
+.t7-bars i.on b { animation: t7Fill .6s var(--ease-out) forwards; }
+@keyframes t7Fill { to { width: 100%; } }
+.t7-top { display: flex; align-items: center; gap: 10px; }
+.t7-k { flex: 1; font: 700 11px/1 "Sora", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.t7 .t6-slide { gap: 8px; }
+.t7-stage { position: relative; width: 100%; height: clamp(250px, 44svh, 400px); border-radius: 28px; overflow: hidden; margin-bottom: 8px; box-shadow: 0 24px 50px -24px rgba(0,0,0,.7); border: 1px solid rgba(218,175,124,.22); }
+.t7-ph { position: absolute; inset: 0; display: block; background-size: cover; background-position: center; transform: scale(1.08); }
+.t6-slide.on .t7-ph { animation: t7Ken 9s ease-out both; }
+@keyframes t7Ken { from { transform: scale(1.18); } to { transform: scale(1.04); } }
+.t7-shade { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(13,43,35,.35), rgba(13,43,35,.82) 75%), linear-gradient(180deg, rgba(13,43,35,.1), rgba(13,43,35,.75)); }
+.t7-stage .ta { position: absolute; inset: 0; height: auto; margin: 0; border: 0; border-radius: 0; background: none; }
+.t7-stage .ta-m { background: rgba(13,43,35,.78); backdrop-filter: blur(6px); }
+.t7-stage .ta-ticket { width: 220px; height: 150px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.t7-stage .ta-phone { box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.t7-stage .ta-xp .ta-bar { background: rgba(248,241,230,.22); }
+.t7-stage .ta-tiers span { color: rgba(248,241,230,.75); }
+.t7-stage .ta-tiers span.on { color: var(--gold); }
+.t7-n { font: 700 11px/1 "Sora", sans-serif; letter-spacing: .2em; color: var(--gold); }
+.t7 .t6-slide h1 { font-size: clamp(26px, 7.4vw, 32px); }
+.t7 .t6-d { font-size: 15.5px; }
+.t6-slide.on h1, .t6-slide.on .t6-d { animation: taIn .5s var(--ease-out) both; }
+.t6-slide.on .t6-d { animation-delay: .08s; }
+.t7-nav { display: flex; gap: 10px; align-items: center; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+.t7-nav .btn { flex: 1; }
+.t7-prev { flex: none; }
+@media (max-height: 640px) { .t7-stage { height: 36svh; } .t7 .t6-d { font-size: 14px; line-height: 1.4; } }
+.t7-k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10px; letter-spacing: .12em; min-width: 0; }
+@media (max-width: 380px) { .t7-top .ob-logo { display: none; } }
+/* ===== Welcome screen before the tour + Staff / Business tours ===== */
+.t7-intro { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; flex: 1; animation: taIn .5s var(--ease-out) both; }
+.t7i-ph { position: relative; width: 100%; height: clamp(230px, 42svh, 380px); border-radius: 30px; overflow: hidden; margin-bottom: 10px; border: 1px solid rgba(218,175,124,.25); box-shadow: 0 24px 50px -24px rgba(0,0,0,.7); }
+.t7i-ph .t7-ph { animation: t7Ken 9s ease-out both; }
+.t7i-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 112px; height: 112px; border-radius: 34px; display: grid; place-items: center; background: rgba(13,43,35,.72); border: 1px solid rgba(218,175,124,.4); backdrop-filter: blur(8px); animation: taPop .7s var(--ease-spring) .2s both; }
+.t7i-badge { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); }
+.t7-intro h1 { margin: 0; font-size: clamp(32px, 9vw, 40px); }
+.t7-intro h1 em { color: var(--gold); font-style: normal; }
+.t7i-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 99px; background: rgba(248,241,230,.06); }
+.t7-intro .t7-nav { margin-top: auto; width: 100%; }
+.t7-skip { margin-top: -4px; }
+.t7-main { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+.t7-main[hidden], .t7-intro[hidden] { display: none; }
+.t7-skip-s { border: 0; background: rgba(248,241,230,.08); color: var(--text); font: 600 12.5px/1 "Manrope", sans-serif; padding: 8px 12px; border-radius: 99px; cursor: pointer; }
+.ta-heart.gold { background: var(--gold); color: #0D2B23; }
+.ta.ta-stars { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.tas-n { font: 800 64px/1 "Sora", sans-serif; color: #F8F1E6; }
+.tas-row { display: flex; gap: 6px; color: var(--gold); }
+.tas-row i svg { fill: currentColor; }
+.t6-slide.on .tas-row i { animation: taPop .45s var(--ease-spring) calc(.2s + var(--d)) both; }
+.ta.ta-chart { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.tac { display: flex; align-items: flex-end; gap: 10px; height: 46%; width: 70%; }
+.tac i { flex: 1; height: var(--h); border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #F1D9B0, #B98D45); }
+.tac i:last-child { background: linear-gradient(180deg, #FFE9BF, #DAAF7C); box-shadow: 0 0 18px rgba(218,175,124,.6); }
+.t6-slide.on .tac i { animation: tacUp .7s var(--ease-out) calc(.2s + var(--d)) both; }
+@keyframes tacUp { from { height: 4%; } }
+/* "?" helper next to features */
+.hq { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 6px; border-radius: 50%; font: 800 10.5px/1 "Sora", sans-serif; color: #0D2B23; background: rgba(218,175,124,.85); vertical-align: .15em; cursor: pointer; letter-spacing: 0; text-transform: none; flex: none; position: relative; }
+.hq::after { content: ""; position: absolute; inset: -10px; }
+h1 .hq, h2 .hq { width: 20px; height: 20px; font-size: 12px; vertical-align: .3em; }
+.hq-sheet { display: flex; flex-direction: column; gap: 10px; padding: 6px 2px 4px; }
+.hq-ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font: 800 20px/1 "Sora", sans-serif; background: var(--gold); color: #0D2B23; }
+.hq-sheet h2 { margin: 0; }
+.hq-sheet p { margin: 0 0 6px; line-height: 1.5; }
+.ta.ta-mis:has(.ta-m:nth-child(4)) { gap: 6px; } .ta.ta-mis:has(.ta-m:nth-child(4)) .ta-m { padding: 9px 12px; }
+.t7i-mark { left: 0; right: 0; top: 0; bottom: 0; margin: auto; transform: none; }
+
 </style>
 
 <header class="site-nav" id="siteNav"></header>
@@ -4347,6 +4624,8 @@ const CONFIG = {
   /* XP (demo values, not final economics) */
   missionRewardStatus: 150,   // XP
   reviewStatusPoints: 50,     // XP
+  waiterXp: 30,               // XP for rating the waiter
+  passportXp: 300,            // XP for completing a restaurant Passport
   xpPerVisit: 100, pointsPerVisit: 50, duoXpPerVisit: 150, crewMultiplier: 2,
 };
 
@@ -4737,8 +5016,11 @@ const I = (() => {
     route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h7.5a3.5 3.5 0 000-7h-7a3.5 3.5 0 010-7H16"/>',
     megaphone: '<path d="M4 10v4h3l7 4V6L7 10H4z"/><path d="M17.5 9a4 4 0 010 6"/>',
   };
-  return (name, size = 20, sw = 1.7) =>
+  const fn = (name, size = 20, sw = 1.7) =>
     `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p[name] || ''}</svg>`;
+  fn.add = o => Object.assign(p, o);
+  fn.has = n => !!p[n];
+  return fn;
 })();
 
 const C = {
@@ -5017,13 +5299,15 @@ function drawQR(canvas, text) {
   ctx.fillStyle = '#0D2B23';
   if (typeof qrcode === 'function') {
     const qr = qrcode(0, 'H'); qr.addData(text); qr.make();
-    const n = qr.getModuleCount(), cell = size / n;
+    const n = qr.getModuleCount(), cell = size / (n + 8);
+    ctx.save(); ctx.translate(cell * 4, cell * 4);
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
       if (!qr.isDark(r, c)) continue;
       const finder = (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
       if (finder) ctx.fillRect(c * cell, r * cell, cell + 0.5, cell + 0.5);
       else { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(c * cell + cell * .08, r * cell + cell * .08, cell * .84, cell * .84, cell * .3) : ctx.rect(c * cell, r * cell, cell, cell); ctx.fill(); }
     }
+    ctx.restore();
   } else {
     // Library unavailable: draw a visual stand-in so the flow still reads.
     let seed = [...text].reduce((a, ch) => a + ch.charCodeAt(0), 0);
@@ -5981,12 +6265,12 @@ const SCRATCH_MODES = {
   speed: { icon: 'bolt', name: 'Speed Scratch', line: 'Ready? Scratch as fast as you can!', sub: 'The clock starts when you touch the gold' },
   shake: { icon: 'phone', name: 'Shake to Scratch', line: 'Shake your phone to reveal your reward', sub: 'Each real shake takes off some gold' },
 };
-const SPEED_MS = 5000;
+const SPEED_MS = 7000;   // owner 2026-12-10: a little longer
 const SHAKE_MIN = 12;     // m/s² of real acceleration (≈1.2 g) before a movement counts as a shake
 const SHAKE_GAP = 320;    // ms between two counted shakes, so one swing is not counted twice
 
 Object.assign(ES, {
-  'Speed Scratch': 'Speed Scratch', 'Shake to Scratch': 'Shake to Scratch',
+  'Speed Scratch': 'Scratch veloz', 'Shake to Scratch': 'Agita para hacer Scratch', 'Shake': 'Agita',
   'Ready? Scratch as fast as you can!': '¿Listo? ¡Haz Scratch lo más rápido que puedas!',
   'The clock starts when you touch the gold': 'El reloj arranca cuando tocas el dorado',
   'Keep going!': '¡Sigue!', 'Go fast, your reward is already yours': 'Rápido, tu premio ya es tuyo',
@@ -5994,10 +6278,10 @@ Object.assign(ES, {
   'Finish at your own pace.': 'Termina a tu ritmo.',
   'Beat the clock in # s': 'Le ganaste al reloj en # s',
   'Revealed at your own pace': 'Descubierto a tu ritmo',
-  'Shake your phone to reveal your reward': 'Sacude tu teléfono para descubrir tu premio',
-  'Each real shake takes off some gold': 'Cada sacudida real quita un poco de dorado',
-  'Start shaking': 'Empezar a sacudir', 'Shake it!': '¡Sacúdelo!', 'Shake harder': 'Sacude más fuerte',
-  '# shakes': '# sacudidas', '1 shake': '1 sacudida',
+  'Shake your phone to reveal your reward': 'Agita tu celular para descubrir tu premio',
+  'Each real shake takes off some gold': 'Cada vez que lo agitas se quita un poco de dorado',
+  'Start shaking': 'Empezar a agitar', "Got it, I'll shake my phone": 'Entendido, voy a agitar mi celular', 'Shake it!': '¡Agítalo!', 'Shake harder': 'Agita más fuerte', 'Drag your finger across the gold': 'Pasa el dedo por el dorado',
+  '# shakes': '# agitadas', '1 shake': '1 agitada',
   'Scratch by touch instead': 'Hacer Scratch con el dedo',
   "Motion sensors aren't available on this device.": 'Los sensores de movimiento no están disponibles en este dispositivo.',
   'Motion access was not allowed.': 'No se permitió el acceso al movimiento.',
@@ -6005,9 +6289,12 @@ Object.assign(ES, {
   "This preview can't read your phone's motion.": 'Esta vista previa no puede leer el movimiento de tu teléfono.',
   'Having trouble? You can finish by touch.': '¿Problemas? Puedes terminar con el dedo.',
   'Touch mode on': 'Modo táctil activado', 'Continue by touch': 'Continúa con el dedo',
-  'Revealed by shaking': 'Descubierto sacudiendo', 'Revealed by touch': 'Descubierto con el dedo',
+  'Revealed by shaking': 'Descubierto agitando', 'Revealed by touch': 'Descubierto con el dedo',
   'Surprise mode': 'Modalidad sorpresa',
 });
+
+/* A hand shaking a phone (owner, 2026-12-10). */
+const SM_HAND = `<svg class="sm-hand" viewBox="0 0 64 64" aria-hidden="true"><g class="smh-g"><rect x="21" y="5" width="22" height="38" rx="5" fill="#0D2B23" stroke="#F1D9B0" stroke-width="2.4"/><rect x="25" y="10" width="14" height="24" rx="2" fill="#DAAF7C" opacity=".85"/><path d="M14 46c0-6 3-10 8-10h4v-4c0-2.5 4-2.5 4 0v4h10c5 0 9 4 9 9v3c0 8-6 13-14 13h-6c-9 0-15-6-15-13z" fill="#F1D9B0"/><path d="M26 40h14M26 45h14" stroke="#C99A62" stroke-width="2" stroke-linecap="round"/></g><path class="smh-w l" d="M8 22c-3 4-3 9 0 13M4 19c-5 6-5 15 0 21" stroke="#DAAF7C" stroke-width="2.4" fill="none" stroke-linecap="round"/><path class="smh-w r" d="M56 22c3 4 3 9 0 13M60 19c5 6 5 15 0 21" stroke="#DAAF7C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
 
 function pickScratchMode() {
   let r = Math.random();
@@ -6045,17 +6332,17 @@ const ScratchModes = {
     const hint = under.querySelector('.scratch-hint'); if (hint) hint.hidden = true;
     // On the card: the mode badge (Shake keeps it up with its buttons until shaking starts) and a live pill.
     field.insertAdjacentHTML('beforeend', `<div class="sm-intro" ${mode === 'speed' ? 'aria-hidden="true"' : ''}><span class="sm-intro-ico">${I(def.icon, 30, 1.8)}</span><span class="sm-intro-kicker">Surprise mode</span><span class="sm-intro-name">${def.name}</span>
-      ${mode === 'shake' ? `<span class="sm-intro-msg">${def.line}</span><div class="sm-actions">
-        <button class="btn btn-gold btn-sm caps" data-sm-start>${I('phone', 15, 2)} Start shaking</button>
+      ${mode === 'shake' ? `${SM_HAND}<span class="sm-intro-msg">${def.line}</span><div class="sm-actions">
+        <button class="btn btn-gold btn-sm sm-go" data-sm-start>Got it, I'll shake my phone</button>
         <button class="btn btn-glass btn-sm" data-sm-touch hidden>Scratch by touch instead</button>
       </div>` : ''}</div>
-      <span class="sm-pill" aria-hidden="true">${I(def.icon, 13, 2)}<b class="num sm-pill-t">${mode === 'speed' ? '5.0 s' : 'Shake'}</b></span>`);
+      <span class="sm-pill" aria-hidden="true">${I(def.icon, 13, 2)}<b class="num sm-pill-t">${mode === 'speed' ? (SPEED_MS / 1000).toFixed(1) + ' s' : 'Shake'}</b></span>`);
     under.insertAdjacentHTML('beforebegin', `
       <div class="sm-bar" data-mode="${mode}">
         <span class="sm-chip">${I(def.icon, 14, 2)}<span>${def.name}</span></span>
         <div class="sm-row">
-          ${mode === 'speed' ? `<span class="sm-timer" data-state="ready"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="trk" cx="24" cy="24" r="20"/><circle class="arc" cx="24" cy="24" r="20" pathLength="100"/></svg><b class="num sm-secs">5.0</b></span>`
-                             : `<span class="sm-phone" aria-hidden="true">${I('phone', 26, 1.7)}</span>`}
+          ${mode === 'speed' ? `<span class="sm-timer" data-state="ready"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="trk" cx="24" cy="24" r="20"/><circle class="arc" cx="24" cy="24" r="20" pathLength="100"/></svg><b class="num sm-secs">${(SPEED_MS / 1000).toFixed(1)}</b></span>`
+                             : `<span class="sm-phone" aria-hidden="true">${SM_HAND}</span>`}
           <span class="sm-text" role="status" aria-live="polite"><b class="sm-line">${def.line}</b><span class="sm-sub">${def.sub}</span></span>
         </div>
       </div>`);
@@ -6153,7 +6440,7 @@ const ScratchModes = {
         [bar, field].forEach(n => { n.classList.remove('nudge'); void n.offsetWidth; n.classList.add('nudge'); });
       });
     }
-    if (mode === 'speed') later(() => field.classList.add('sm-intro-out'), FX.reduced() ? 900 : 1500);
+    if (mode === 'speed') later(() => field.classList.add('sm-intro-out'), FX.reduced() ? 1500 : 3000);
 
     return {
       mode, id: card.id,
@@ -6674,7 +6961,7 @@ S.question = {
       ${C.appbar({ right: `<button class="btn btn-quiet btn-sm" data-go="home" data-reset>Skip</button>` })}
       <div class="q-wrap" id="qWrap">
         <div class="stack" style="gap:12px">
-          <span class="pts-pill">${I('sparkle', 14)} +${q.points} Points for answering</span>
+          <span class="pts-pill">${I('sparkle', 14)} Helps Scratchy learn your taste</span>
           <h1 class="display h-lg">${q.q}</h1>
         </div>
         <div class="q-options ${q.options.length > 4 ? 'odd' : ''}">${q.options.map(optHTML).join('')}</div>
@@ -6691,12 +6978,12 @@ S.question = {
         const pts = Profile.answer(q.id, b.dataset.opt);
         el.querySelector('#qWrap').innerHTML = `
           <div class="stack center" style="align-items:center;gap:14px">
-            <div class="points-burst num"><span class="pb-ring"></span>+${pts}</div>
-            <span class="eyebrow gold">Points</span>
+            <div class="points-burst num"><span class="pb-ring"></span>${I('check', 40, 2.4)}</div>
+            <span class="eyebrow gold">Saved</span>
             <h2 class="display h-md">Thanks. Your Scratchy profile is <em>getting smarter.</em></h2>
             <div style="width:220px" class="stack">
               ${C.progress(Profile.completeness(), 100, 'mint')}
-              <span class="tiny muted">Profile ${Profile.completeness()}% complete · ${fmt.int(st().points)} Points</span>
+              <span class="tiny muted">Profile ${Profile.completeness()}% complete</span>
             </div>
           </div>
           <div class="stack">
@@ -6704,7 +6991,7 @@ S.question = {
             <button class="btn btn-glass btn-block" data-go="review" data-p='{"id":"casa"}'>Rate Casa Burger</button>
           </div>`;
         FX.animateBars(el);
-        FX.toast(`+${pts} Points`, { icon: 'plus', tone: 'mint' });
+        FX.toast('Preference saved', { icon: 'check', tone: 'mint' });
       }, 380);
     }));
   },
@@ -6954,7 +7241,6 @@ S.missions = {
         <span class="kicker">Missions</span>
         <h1 class="display h-lg">Scratch your way <em>around the city.</em></h1>
         <span class="row" style="flex-wrap:wrap;gap:8px">
-          <span class="glass-chip gold">${I('sparkle', 13)} <span class="num" id="ptsChip">${fmt.int(s.points)}</span> Points</span>
           <button class="glass-chip" data-go="mega">${I('ticket', 13)} ${s.megaEntries} Mega entries</button>
           <span class="glass-chip">${Status.tier().name} · ${xpFmt(s.statusScore)}/${xpFmt(Status.tier().span)} XP</span>
         </span>` })}
@@ -6962,7 +7248,7 @@ S.missions = {
         <span class="kicker">${g}</span>
         ${list.filter(m => m.group === g).map(missionHTML).join('')}
       </section>`).join('')}
-      <p class="tiny faint center">Missions earn XP, Points, Passport badges and Mega Scratch entries. A mission with a Scratch reward opens a Scratch card: complete → unlock → scratch → reveal.</p>`;
+      <p class="tiny faint center">Each mission is a small goal. Complete it to earn XP and, in some, a Scratch.</p>`;
   },
   mount(el) {
     el.addEventListener('click', e => {
@@ -7280,7 +7566,7 @@ S.profile = {
       </button>
       <div class="stats-grid">
         <button data-go="history"><b class="num">${fmt.money(s.balance)}</b><span class="tiny muted">Balance</span></button>
-        <button data-go="missions"><b class="num">${fmt.int(s.points)}</b><span class="tiny muted">Points</span></button>
+        <button data-go="status"><b class="num">${xpFmt(s.statusScore)}</b><span class="tiny muted">XP</span></button>
         <button data-go="streak"><b class="num">${s.streak}</b><span class="tiny muted">Day streak</span></button>
         <button data-go="passport"><b class="num">${stats.restaurants}</b><span class="tiny muted">Restaurants</span></button>
         <button data-go="passport"><b class="num">${s.completedSets.length}/${COLLECTIONS.length}</b><span class="tiny muted">Sets done</span></button>
@@ -7354,7 +7640,7 @@ S.ecosystem = {
       ['chart', 'Restaurant Status', 'Earned from ratings. Plans cannot buy it.', 'restaurant', { id: 'casa' }],
       ['passport', 'Passport', 'Every visit is a stamp in a set.', 'passport'],
       ['target', 'Missions', 'Goals that send you somewhere new.', 'missions'],
-      ['sparkle', 'Points', 'Earned from answers, ratings, missions.', 'missions'],
+      ['sparkle', 'XP', 'The only points: from QR scans, ratings, reviews, missions and Passports.', 'status'],
       ['gem', 'User Status', 'Starter → Explorer → Insider → Elite → Signature.', 'status'],
       ['flame', 'Streak', 'A reason to come back tomorrow.', 'streak'],
       ['ticket', 'Mega Scratch', 'The monthly jackpot. Entries come from missions.', 'mega'],
@@ -7546,7 +7832,7 @@ S.review = {
         </div>`;
       setTimeout(() => FX.countUp(el.querySelector('#stAfter'), before, after, { duration: 900, format: fmt.int }), 400);
       FX.vibrate([10, 40, 10]);
-      FX.toast('+40 Points', { icon: 'plus', tone: 'mint' });
+      FX.toast(`+${CONFIG.reviewStatusPoints} XP`, { icon: 'plus', tone: 'mint' });
     });
   },
 };
@@ -8860,7 +9146,7 @@ const Stage = {
           ${ctx.duo ? `<p class="small" id="p2line"><span class="muted">${ctx.partner} is scratching…</span></p>` : ''}
           ${pieceOnly ? '' : `<span class="chip mint" style="align-self:center">${I('check', 13, 2.4)} Saved to My Rewards</span>`}
           ${pz && pz.complete ? `<button class="btn btn-gold btn-block caps" data-pz-complete="${pz.p.id}">${PZ_ICON(16)} Puzzle complete · reveal reward</button>` : ''}
-          ${pieceOnly ? '' : `<button class="btn btn-gold btn-block caps" id="viewReward">View reward</button>`}
+          ${pieceOnly ? '' : `<button class="btn btn-gold btn-block caps" id="viewReward">Claim reward</button>`}
           <button class="btn btn-glass btn-block" id="afterWin">${ctx.afterWinLabel || 'Continue'}</button>
         </div>`;
       FX.animateBars(flow);
@@ -8932,13 +9218,12 @@ const Stage = {
       </div>
       <section class="panel stack">
         <div class="row-between"><span class="small muted">${ctx.r.name} Scratchy Status</span><span class="num"><span class="faint">${res.before}</span> → <b id="stAfter">${res.before}</b></span></div>
-        <div class="row-between"><span class="small muted">Points</span><span class="num" style="color:var(--mint)">+40</span></div>
         <div class="row-between"><span class="small muted">XP</span><span class="num" style="color:var(--gold)">+${CONFIG.reviewStatusPoints} XP</span></div>
         <p class="tiny faint">Ratings feed Restaurant Status. Restaurants can't pay to change it.</p>
       </section>
       <button class="btn btn-gold btn-block" id="toShare">Continue</button>`);
     later(ctx, () => FX.countUp(flow.querySelector('#stAfter'), res.before, res.after, { duration: 900, format: fmt.int }), 400);
-    FX.toast('+40 Points', { icon: 'plus', tone: 'mint' });
+    FX.toast(`+${CONFIG.reviewStatusPoints} XP`, { icon: 'plus', tone: 'mint' });
     flow.querySelector('#toShare').addEventListener('click', next);
   },
 
@@ -9099,7 +9384,6 @@ function verified(flow, ctx) {
       <span class="chip mint">${I('check', 13, 2.4)} Visit successfully verified</span>
       <div class="gains">
         <div class="gain" style="--d:.15s"><b class="num" id="gXp">+0</b><span>${mode === 'duo' ? 'Duo XP each' : mode === 'crew' ? 'XP · 2X' : 'XP'}</span></div>
-        <div class="gain" style="--d:.45s"><b class="num">+${res.points}</b><span>Points</span></div>
         <div class="gain flame" style="--d:.75s"><b class="num">${streakLine}</b><span>${mode === 'duo' ? 'Duo Streak maintained' : mode === 'crew' ? 'Crew Streak maintained' : 'Streak maintained'}</span></div>
       </div>
       ${mode === 'duo' ? `<div class="xp-card duo">
@@ -9999,12 +10283,9 @@ S.discover = {
       </section>
       ${rest.length ? `<section class="stack" style="gap:8px"><span class="kicker">Also good tonight</span>
         ${rest.map(x => `<button class="list-row" data-go="restaurant" data-p='{"id":"${x.r.id}"}'>${ph(R_PHOTO[x.r.id], { cls: 'row-thumb' })}<span class="grow stack" style="gap:3px;text-align:left"><b style="font-weight:600">${x.r.name}</b><span class="tiny muted">${(x.why.find(w => w[0] !== '📍') || x.why[0]).join(' ')} · ${x.r.distance} km</span></span><span class="tiny gold-t num">${x.match}%</span></button>`).join('')}</section>` : ''}
-      <section class="stack">
-        <div class="section-head"><span class="live-dot"><i></i>Trending on Live</span><button class="link" data-go="live">See all</button></div>
-        <div class="feed" id="discFeed"></div>
-      </section>`;
+`;  /* Live feed hidden for now (owner, 2026-12-10) */
   },
-  mount(el) { bindFeed(el.querySelector('#discFeed'), { limit: 2, openable: false }); },
+  mount(el) { const f = el.querySelector('#discFeed'); if (f) bindFeed(f, { limit: 2, openable: false }); },
 };
 
 /* ---------- 3. TASTE QUEST: the first swipe experience ----------
@@ -13648,6 +13929,15 @@ const STAFF_TAGS = {
   good: [['kind', X('Kind', 'Amable')], ['fast', X('Fast', 'Rápido')], ['recommend', X('Great recommendation', 'Buena recomendación')], ['attentive', X('Attentive, not pushy', 'Atento sin ser invasivo')], ['explained', X('Explained the menu', 'Explicó la carta')]],
   bad: [['slow', X('Slow', 'Lento')], ['distracted', X('Hard to reach', 'Difícil de llamar')], ['order', X('Order mistake', 'Error en el pedido')]],
 };
+STAFF_TAGS.bad.push(['rude', X('Not friendly', 'Poco amable')], ['forgot', X('Forgot what we asked for', 'Olvidó lo que pedimos')]);
+/* Tags follow the stars (owner feedback 2026-12-10): 1–2 stars only show what went wrong,
+   3 stars show both, 4–5 only what went well. Nothing shows before a star is picked. */
+const tagShow = (bad, n) => n > 0 && (bad ? n <= 3 : n >= 3);
+function tagsByStars(box, n) {
+  if (!box) return;
+  box.querySelectorAll('[data-tag]').forEach(c => { const show = tagShow(c.classList.contains('bad'), n); c.classList.toggle('hide', !show); if (!show) c.classList.remove('on'); });
+}
+const tagsKeep = (tags, n) => [...tags].filter(id => tagShow(STAFF_TAGS.bad.some(b => b[0] === id), n));
 const STAFF_TAG_L = Object.fromEntries([...STAFF_TAGS.good, ...STAFF_TAGS.bad]);
 const STAFF_COMMENTS = {
   good: [X('{n} was super kind with us.', '{n} fue súper amable con nosotros.'), X('{n} recommended the best burger on the menu.', '{n} nos recomendó la mejor hamburguesa de la carta.'), X('Fast and friendly. Thank you, {n}!', 'Rápido y con buena actitud. ¡Gracias, {n}!'), X('{n} remembered how I like my order.', '{n} se acordó de cómo me gusta mi pedido.'), X('Great service even on a busy night.', 'Gran servicio aun con el local lleno.'), X('{n} made us feel at home.', '{n} nos hizo sentir como en casa.'), X('Attentive without being pushy. {n} is a pro.', 'Atento sin ser invasivo. {n} es un crack.'), X('{n} explained every burger and got it right.', '{n} nos explicó cada hamburguesa y acertó.')],
@@ -13927,7 +14217,7 @@ const StaffQR = {
       ${w ? `<div class="rv-who">${StaffRoster.avatar(w, 'sf-av lg')}<span class="grow stack" style="gap:2px;text-align:left"><b>${bi(X(`How was ${StaffRoster.first(w.name)}?`, `¿Cómo te atendió ${StaffRoster.first(w.name)}?`))}</b><span class="tiny muted">${bi(X('You checked in with their QR', 'Hiciste check-in con su QR'))}</span></span></div>`
         : `<span class="small muted">${bi(X('Who served you? (optional)', '¿Quién te atendió? (opcional)'))}</span><div class="rv-team">${T.list.map(x => `<button class="rv-mate" data-rq-pick="${x.id}">${StaffRoster.avatar(x, 'sf-av lg')}<span class="tiny">${StaffRoster.first(x.name)}</span></button>`).join('')}</div>`}
       <div class="stars ${w ? '' : 'hide'}" id="rqStaff">${stars}</div>
-      <div class="rv-tags ${w ? '' : 'hide'}" id="rqTags">${STAFF_TAGS.good.slice(0, 4).map(([id, l]) => `<button class="chip" data-tag="${id}">${bi(l)}</button>`).join('')}</div>
+      <div class="rv-tags ${w ? '' : 'hide'}" id="rqTags">${STAFF_TAGS.good.slice(0, 4).map(([id, l]) => `<button class="chip hide" data-tag="${id}">${bi(l)}</button>`).join('')}${STAFF_TAGS.bad.map(([id, l]) => `<button class="chip bad hide" data-tag="${id}">${bi(l)}</button>`).join('')}</div>
       <p class="tiny faint">${I('lock', 11)} ${bi(X('They never see who rated them.', 'Nunca sabrá quién lo calificó.'))}</p>
     </section>`;
   },
@@ -13938,14 +14228,14 @@ const StaffQR = {
       const pk = e.target.closest('[data-rq-pick]');
       if (pk) { ctx.rq.who = pk.dataset.rqPick; box.querySelectorAll('[data-rq-pick]').forEach(x => x.classList.toggle('on', x === pk)); box.querySelector('#rqStaff').classList.remove('hide'); box.querySelector('#rqTags').classList.remove('hide'); return; }
       const st = e.target.closest('#rqStaff .star');
-      if (st) { e.stopPropagation(); const n = +st.dataset.n; ctx.rq.s = n; box.querySelectorAll('#rqStaff .star').forEach(x => x.classList.toggle('on', +x.dataset.n <= n)); FX.vibrate(5); return; }
+      if (st) { e.stopPropagation(); const n = +st.dataset.n; ctx.rq.s = n; box.querySelectorAll('#rqStaff .star').forEach(x => x.classList.toggle('on', +x.dataset.n <= n)); tagsByStars(box.querySelector('#rqTags'), n); FX.vibrate(5); return; }
       const tg = e.target.closest('[data-tag]'); if (tg) { const id = tg.dataset.tag; ctx.rq.tags.has(id) ? ctx.rq.tags.delete(id) : ctx.rq.tags.add(id); tg.classList.toggle('on', ctx.rq.tags.has(id)); }
     }, true);
   },
   saveRate(flow, ctx) {
     const q = ctx.rq, T = this.team(ctx); if (!q || !q.who || !q.s || !T) return;
     const w = StaffRoster.get(T.o, q.who);
-    F1.update(r => { const sb = typeof Shift !== 'undefined' ? Shift.branch(w.id) : null; r.ratings.unshift({ org: T.o.id, staff: w.id, br: sb != null ? sb : w.br, s: q.s, tags: q.s > 3 ? [...q.tags] : [], comment: '', at: Date.now() }); });
+    F1.update(r => { const sb = typeof Shift !== 'undefined' ? Shift.branch(w.id) : null; r.ratings.unshift({ org: T.o.id, staff: w.id, br: sb != null ? sb : w.br, s: q.s, tags: tagsKeep(q.tags, q.s), comment: '', at: Date.now() }); });
   },
 };
 if (typeof ES !== 'undefined') Object.assign(ES, {
@@ -14045,7 +14335,7 @@ S['rate-visit'] = {
           </div>
           <div id="rvRate" class="stack ${w ? '' : 'hide'}" style="gap:12px">
             <div class="rate-row" style="border:0;padding-bottom:0"><span style="font-size:15px">${t('Service', 'Atención')} <b class="rv-first">${w ? StaffRoster.first(w.name) : ''}</b></span><div class="stars" data-k="staff">${[1, 2, 3, 4, 5].map(n => `<button class="star" data-n="${n}" aria-label="${n}">${starSvg(24)}</button>`).join('')}</div></div>
-            <div class="rv-tags" id="rvTags">${STAFF_TAGS.good.map(([id, l]) => `<button class="chip" data-tag="${id}">${bi(l)}</button>`).join('')}${STAFF_TAGS.bad.map(([id, l]) => `<button class="chip bad hide" data-tag="${id}">${bi(l)}</button>`).join('')}</div>
+            <div class="rv-tags" id="rvTags">${STAFF_TAGS.good.map(([id, l]) => `<button class="chip hide" data-tag="${id}">${bi(l)}</button>`).join('')}${STAFF_TAGS.bad.map(([id, l]) => `<button class="chip bad hide" data-tag="${id}">${bi(l)}</button>`).join('')}</div>
             <textarea class="field area" id="rvComment" maxlength="200" rows="3" placeholder="${tx('A word for them (optional)', 'Unas palabras para esta persona (opcional)')}"></textarea>
             <p class="tiny faint rv-priv">${I('lock', 11)} ${t('They never see who rated them. Offensive comments never reach them.', 'Nunca sabrá quién lo calificó. Los comentarios ofensivos no le llegan.')}</p>
           </div>
@@ -14063,7 +14353,7 @@ S['rate-visit'] = {
       const b = e.target.closest('.star'); if (!b) return;
       const n = +b.dataset.n; st8[g.dataset.k] = n;
       g.querySelectorAll('.star').forEach(s => { const on = +s.dataset.n <= n; s.classList.toggle('on', on); s.classList.remove('pop'); if (on) { void s.offsetWidth; s.classList.add('pop'); } });
-      if (g.dataset.k === 'staff') el.querySelectorAll('#rvTags .bad').forEach(c => c.classList.toggle('hide', n > 3));
+      if (g.dataset.k === 'staff') tagsByStars(el.querySelector('#rvTags'), n);
       FX.vibrate(5); check();
     }));
     const pick = id => {
@@ -14083,7 +14373,7 @@ S['rate-visit'] = {
     $('#rvSend').addEventListener('click', () => {
       const comment = ($('#rvComment') || {}).value ? $('#rvComment').value.trim() : '';
       const w = st8.who ? StaffRoster.get(o, st8.who) : null;
-      const tags = [...st8.tags].filter(x => st8.staff > 3 ? STAFF_TAGS.good.some(g => g[0] === x) : true);
+      const tags = tagsKeep(st8.tags, st8.staff);
       if (w) F1.update(r => { r.ratings.unshift({ org: o.id, staff: w.id, br: w.br, s: st8.staff, tags, comment, at: Date.now() }); });
       try { if (RESTAURANTS[rid]) Ratings.submit(rid, { Food: st8.Food, Service: st8.staff || Math.round((st8.Food + st8.Atmosphere + st8.Value) / 3), Atmosphere: st8.Atmosphere, Value: st8.Value }, 'Yes'); } catch (err) { /* demo state without this restaurant */ }
       const hidden = comment && !staffClean(comment);
@@ -14097,13 +14387,13 @@ S['rate-visit'] = {
           <div class="row-between"><span class="small muted">${t('Restaurant rating', 'Calificación del restaurante')}</span><span class="num">${((st8.Food + st8.Atmosphere + st8.Value) / 3).toFixed(1)} ★</span></div>
           ${w ? `<div class="row-between"><span class="small muted">${t('Service', 'Atención')} · ${w.name}</span><span class="num">${st8.staff} ★</span></div>` : ''}
           ${hidden ? `<div class="row-between"><span class="small muted">${t('Comment', 'Comentario')}</span><span class="tiny coral-t">${t('Held back: it will not reach them', 'Retenido: no le llegará')}</span></div>` : ''}
-          <div class="row-between"><span class="small muted">${t('Points', 'Puntos')}</span><span class="num" style="color:var(--mint)">+40</span></div>
+          <div class="row-between"><span class="small muted">XP</span><span class="num" style="color:var(--gold)">+${CONFIG.reviewStatusPoints + (w ? CONFIG.waiterXp : 0)} XP</span></div>
         </section>
         <div class="stack">
           ${w ? `<button class="btn btn-gold btn-block" data-go="staff">${t(`See it as ${StaffRoster.first(w.name)} (S. Staff)`, `Verlo como ${StaffRoster.first(w.name)} (S. Staff)`)}</button>` : ''}
           <button class="btn btn-glass btn-block" data-go="home" data-reset>${t('Back to Home', 'Volver al inicio')}</button>
         </div>`;
-      FX.vibrate([10, 40, 10]); FX.toast('+40 Points', { icon: 'plus', tone: 'mint' });
+      FX.vibrate([10, 40, 10]); if (w) Status.add(CONFIG.waiterXp); FX.toast(`+${CONFIG.reviewStatusPoints + (w ? CONFIG.waiterXp : 0)} XP`, { icon: 'plus', tone: 'mint' });
       if (w && w.id !== StaffMe.id) StaffMe.id = w.id;
     });
   },
@@ -14993,7 +15283,7 @@ S.staff = {
     const o = StaffMe.o(), w = StaffMe.w();
     el.querySelector('[data-myqr]').addEventListener('click', () => {
       const q = StaffQR.get(w.id), sb = Shift.branch(w.id);
-      App.sheet(`<span class="eyebrow gold">S. Staff</span><h2 class="display h-md">${t('Your QR', 'Tu QR')}</h2><p class="small muted">${t('It is also the check-in: the guest scans it, the visit is verified, they get their Scratch, and their rating of your service comes to you.', 'También es el check-in: el cliente lo escanea, se verifica la visita, recibe su Scratch y la calificación de tu atención te llega a ti.')}</p><div class="sf-qr"><canvas width="220" height="220"></canvas><span class="mono tiny">${w.id}</span><span class="tiny">${sb != null ? t(`Checks in at ${o.branches[sb].name} (your shift)`, `Registra en ${o.branches[sb].name} (tu turno)`) : t(`Checks in at ${o.branches[w.br].name}`, `Registra en ${o.branches[w.br].name}`)}</span></div><button class="btn btn-glass btn-block" data-go="scan" data-p='${JSON.stringify({ staff: w.id })}'>${t('Demo: a guest scans it', 'Demo: un cliente lo escanea')}</button><button class="btn btn-gold btn-block" data-close>OK</button>`, sh => { const c = sh.querySelector('canvas'); if (c) drawQR(c, 'SCRATCHY-STAFF:' + w.id + (q ? ':' + q.qr : '')); });
+      App.sheet(`<span class="eyebrow gold">S. Staff</span><h2 class="display h-md">${t('Your QR', 'Tu QR')}</h2><p class="small muted">${t('It is also the check-in: the guest scans it, the visit is verified, they get their Scratch, and their rating of your service comes to you.', 'También es el check-in: el cliente lo escanea, se verifica la visita, recibe su Scratch y la calificación de tu atención te llega a ti.')}</p><div class="sf-qr"><canvas width="220" height="220"></canvas><span class="mono tiny">${w.id}</span><span class="tiny">${sb != null ? t(`Checks in at ${o.branches[sb].name} (your shift)`, `Registra en ${o.branches[sb].name} (tu turno)`) : t(`Checks in at ${o.branches[w.br].name}`, `Registra en ${o.branches[w.br].name}`)}</span></div><p class="tiny muted center">${t('Point any phone camera at it: it opens Scratchy to rate the visit.', 'Apunta la cámara de cualquier celular: abre Scratchy para calificar la visita.')}</p><button class="btn btn-glass btn-block" data-go="qr-entry" data-p='${JSON.stringify({ staff: w.id })}'>${t('Demo: a guest scans it', 'Demo: un cliente lo escanea')}</button><button class="btn btn-gold btn-block" data-close>OK</button>`, sh => { const c = sh.querySelector('canvas'); if (c) drawQR(c, StaffLink.url(w.id)); });
     });
     el.querySelectorAll('[data-ss-play]').forEach(b => b.addEventListener('click', () => staffScratchSheet(o, w)));
     p4StaffMount(el, o, w);
@@ -17152,5 +17442,1096 @@ S['duo-plan'] = {
       .replace('>Scratchy Duo membership (concept)</button>', `>${t('Scratchy Duo membership · from $14.900', 'Membresía Scratchy Duo · desde $14.900')}</button>`);
   };
 }
+
+/* ============================================================
+   Onboarding v2 (owner, 2026-12-10).
+   · Start: three boxes (S. Eater and S. Business on top, S. Staff below).
+     Each box opens a short card that says who it is for.
+   · Anyone can create their own account. Google/Apple/Facebook in this demo
+     ask for name and email (a real build gets them from the provider), and
+     the new account starts from zero. The owner's demo is only behind the
+     small lightning button at the top right.
+   · After sign-up: 3 quick taste questions, then allergies in one tap.
+   · Waiter QR: a real link (sscratchy.com/#m=<id>) any phone camera can open.
+     With an account: rate the restaurant, then the waiter. Without one:
+     create it, then the same review. Then Scratch now or save it for later.
+   · Pending Scratches expire 7 days after they are saved.
+   ============================================================ */
+
+/* ---------- Waiter QR link ---------- */
+const StaffLink = {
+  url(id) { return 'https://sscratchy.com/#m=' + encodeURIComponent(id); },
+  /* Reads "#m=<staff id>" from a link; null when it is not a waiter QR. */
+  parse(hash) { const m = /^#?m=([\w-]+)/.exec(hash || ''); return m ? m[1] : null; },
+};
+
+/* ---------- A brand-new person: everything starts at zero ---------- */
+Account.fresh = function (method, { name = '', email = '', phone = '' } = {}) {
+  const keep = { qrNext: Store.state.qrNext || null, exp: 'eater' };
+  Store.reset();
+  const d = new Date(), month = d.toLocaleDateString('en-US', { month: 'short' }) + ' ' + d.getFullYear();
+  Store.update(s => {
+    Object.assign(s, { balance: 0, points: 0, tierIndex: 0, statusScore: 0, streak: 0, streakAtRisk: false, freezes: 0, duoFreezes: 0, megaEntries: 0, scratchCount: 0, completedSets: [], xpLog: [], visits: [], locVisits: {}, rewards: [], pendingScratches: [], answers: {}, ...keep });
+    s.user = { name: '', fullName: '', initials: '', city: 'Bogotá', memberSince: month, phone: phone || '', birthday: '' };
+    Object.keys(s.collections).forEach(k => { s.collections[k] = 0; });
+    Object.keys(s.missions).forEach(k => { s.missions[k] = { progress: 0, claimed: false }; });
+    Object.keys(s.duoMissions || {}).forEach(k => { s.duoMissions[k] = 0; });
+    s.stk = { day: null, how: null, remind: true, thirds: 0, wk: null, lit: 0, month: null, claimed: {}, broken: null };
+    s.referral = { code: 'SCR' + Math.random().toString(36).slice(2, 6).toUpperCase(), joined: 0, firstVisit: 0, xp: 0, people: [] };
+    s.account = { method, name: null, email: email || null, phone: phone || null, photo: null, birthday: null, city: null, foods: [], from: Date.now(), fresh: true };
+  });
+  if (name) this.setName(name);
+  return Store.state.account;
+};
+/* A name typed by the person never becomes "Juan". */
+{
+  const orig = Account.setName;
+  Account.setName = function (full) {
+    if (Store.state.account && Store.state.account.fresh) {
+      const name = (full || '').trim() || tx('Friend', 'Amigo'), parts = name.split(/\s+/);
+      Store.update(s => { s.account.name = name; s.user.name = parts[0]; s.user.fullName = parts.slice(0, 2).join(' '); s.user.initials = (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase(); s.user.photo = null; });
+      return;
+    }
+    return orig.call(this, full);
+  };
+}
+
+/* ---------- Quick demo (owner only): always the full demo person ---------- */
+document.addEventListener('click', e => { if (e.target.closest('[data-quick-demo]')) { Store.reset(); } }, true);
+
+/* ---------- Start: three boxes ---------- */
+const EXP_INFO = {
+  eater: { who: X('For people who eat out', 'Para comensales'), body: X("I eat out. I scan the restaurant's QR, rate my visit and win rewards with Scratch.", 'Salgo a comer. Escaneo el QR del restaurante, califico mi visita y gano premios con Scratch.') },
+  business: { who: X('For restaurant owners', 'Para dueños de restaurantes'), body: X('I have a restaurant. I see visits, customers, my team and my promotions.', 'Tengo un restaurante. Veo visitas, clientes, mi equipo y mis promociones.') },
+  staff: { who: X('For waiters and the team', 'Para meseros y equipo'), body: X('I work at a restaurant. I see my ratings, comments and perks, and I have my own QR.', 'Trabajo en un restaurante. Veo mis calificaciones, comentarios y beneficios, y tengo mi propio QR.') },
+};
+function expSheet(id) {
+  const x = EXP_LIST.find(e => e.id === id), info = EXP_INFO[id], a = st().account;
+  const btn = (go, p, l, cls = 'btn-gold') => `<button class="btn ${cls} btn-block" data-x-go="${go}" data-x-p='${p ? JSON.stringify(p) : ''}'>${l}</button>`;
+  const acts = id === 'eater'
+    ? (a && a.done ? btn('home', null, t(`Continue as ${st().user.name || 'me'}`, `Continuar como ${st().user.name || 'yo'}`)) + btn('auth', { as: 'eater' }, t('Create a new account', 'Crear una cuenta nueva'), 'btn-glass')
+      : btn('auth', { as: 'eater' }, t('Create my account', 'Crear mi cuenta')) + btn('login', { as: 'eater' }, t('I already have an account', 'Ya tengo cuenta'), 'btn-glass'))
+    : id === 'business'
+      ? btn('r-welcome', null, t('Register my restaurant', 'Registrar mi restaurante')) + btn(Biz.session() ? 'biz' : 'biz-login', null, t('Log in to my dashboard', 'Ingresar a mi panel'), 'btn-glass')
+      : btn(st().staffLinked ? 'staff' : 'staff-auth', null, st().staffLinked ? t('Open my S. Staff', 'Abrir mi S. Staff') : t("Enter with my restaurant's code", 'Entrar con el código de mi restaurante'));
+  App.sheet(`<div class="ch-sheet">
+      ${ph(x.photo, { cls: 'ch-sh-ph', inner: `<span class="s-badge ${id === 'staff' ? 'staff' : ''}">${x.short}</span>` })}
+      <span class="kicker gold">${bi(info.who)}</span>
+      <p class="ch-sh-body">${bi(info.body)}</p>
+      <div class="stack" style="gap:10px">${acts}</div>
+      <button class="btn btn-quiet btn-block" data-close>${t('Back', 'Volver')}</button>
+    </div>`, sh => sh.querySelectorAll('[data-x-go]').forEach(b => b.addEventListener('click', () => {
+      Exp.set(id); App.closeSheet();
+      const p = b.dataset.xP ? JSON.parse(b.dataset.xP) : null, r = b.dataset.xGo;
+      App.go(r, p, { reset: ['home', 'biz', 'staff'].includes(r) });
+    })));
+}
+S.choose = {
+  hideTabs: true,
+  render() {
+    const box = id => { const x = EXP_LIST.find(e => e.id === id); return `<button class="ch-box ch-${id}" data-ch="${id}">${ph(x.photo, { cls: 'ch-ph' })}<span class="ch-in"><span class="s-badge ${id === 'staff' ? 'staff' : ''}">${x.short}</span><b>${bi(x.l)}</b></span></button>`; };
+    return `
+      <header class="ob-head"><span></span><span class="ob-logo">${Brand.inline({ size: 19 })}</span><span class="ob-right">${I18N.toggle()}<button class="ch-bolt" data-quick-demo aria-label="${tx('Quick demo', 'Demo rápido')}" title="${tx('Quick demo', 'Demo rápido')}">${I('bolt', 16, 2)}</button></span></header>
+      <div class="ob-hero ch-hero">
+        <h1 class="display h-lg">${t('Who are you?', '¿Quién eres?')}</h1>
+        <p class="muted">${t('Pick one to start.', 'Elige una para empezar.')}</p>
+      </div>
+      <div class="ch-grid">${box('eater')}${box('business')}${box('staff')}</div>
+      <button class="land-login" data-go="welcome">${t('What is Scratchy?', '¿Qué es Scratchy?')} <b>${t('See it in 20 seconds', 'Míralo en 20 segundos')}</b></button>`;
+  },
+  mount(el) { el.querySelectorAll('[data-ch]').forEach(b => b.addEventListener('click', () => expSheet(b.dataset.ch))); },
+};
+/* The landing slides now end in the three boxes. */
+{
+  const orig = S.welcome && S.welcome.render;
+  if (orig) S.welcome.render = function (p) { return orig.call(this, p).replace(/data-go="choose" data-p='\{"mode":"login"\}'/g, 'data-go="choose"'); };
+}
+
+/* ---------- Boot: start at the three boxes; a waiter QR opens its review ---------- */
+{
+  const orig = App.boot;
+  App.boot = function () {
+    const staff = StaffLink.parse(location.hash);
+    if (staff) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sandboxed */ } }
+    const hash = (location.hash || '').slice(1), acct = () => Store.state && Store.state.account;
+    orig.call(this);
+    if (staff && StaffQR.get(staff)) return App.go('qr-entry', { staff }, { reset: true });
+    const cur = this.stack[this.stack.length - 1];
+    if (cur && cur.route === 'welcome' && !hash && !(acct() && acct().done)) App.go('choose', null, { reset: true });
+  };
+}
+
+/* ---------- Sign-up and log-in ---------- */
+const GLYPH_L = { google: 'Google', apple: 'Apple', facebook: 'Facebook' };
+function noAccountSheet() {
+  App.sheet(`<div class="ch-sheet"><span class="kicker gold">${t('Log in', 'Ingresar')}</span><h2 class="display h-md">${t('No account on this phone yet', 'Aún no hay una cuenta en este celular')}</h2><p class="small muted">${t('Create yours: it takes about a minute.', 'Crea la tuya: toma más o menos un minuto.')}</p>
+    <button class="btn btn-gold btn-block" data-x-new>${t('Create my account', 'Crear mi cuenta')}</button><button class="btn btn-quiet btn-block" data-close>${t('Back', 'Volver')}</button></div>`,
+  sh => sh.querySelector('[data-x-new]').addEventListener('click', () => { App.closeSheet(); App.go('auth', { as: 'eater' }); }));
+}
+function socialSignupSheet(m, as) {
+  App.sheet(`<div class="consent">
+      <span class="consent-logo ${m}">${GLYPH[m]}</span>
+      <span class="eyebrow">${t('Continue with', 'Continuar con')} ${GLYPH_L[m]}</span>
+      <p class="small muted">${t(`In the real app ${GLYPH_L[m]} fills this in for you. In this demo, type it yourself.`, `En la app real ${GLYPH_L[m]} llena esto por ti. En este demo, escríbelo tú.`)}</p>
+      <input class="field" id="suName" autocomplete="name" autocapitalize="words" maxlength="40" placeholder="${tx('Your name', 'Tu nombre')}">
+      <input class="field" id="suMail" type="email" autocomplete="email" maxlength="60" placeholder="${tx('Your email', 'Tu correo')}">
+      <button class="btn btn-gold btn-block" id="suGo" disabled>${t('Create my account', 'Crear mi cuenta')}</button>
+      <button class="btn btn-quiet" data-close>${t('Cancel', 'Cancelar')}</button>
+    </div>`, sh => {
+    const nm = sh.querySelector('#suName'), ml = sh.querySelector('#suMail'), go = sh.querySelector('#suGo');
+    const ok = () => { go.disabled = !(nm.value.trim() && /.+@.+\..+/.test(ml.value.trim())); };
+    nm.addEventListener('input', ok); ml.addEventListener('input', ok);
+    setTimeout(() => nm.focus({ preventScroll: true }), 300);
+    go.addEventListener('click', () => {
+      go.disabled = true; go.innerHTML = `<span class="spin"></span> ${tx('Creating your account…', 'Creando tu cuenta…')}`;
+      setTimeout(() => { App.closeSheet(); Onboard.afterAuth(as, false, m, { name: nm.value.trim(), email: ml.value.trim() }); }, 550);
+    });
+  });
+}
+{
+  const origBind = bindAuth;
+  bindAuth = function (el, as, login) {
+    if (as === 'restaurant') return origBind(el, as, login);
+    el.querySelectorAll('[data-auth]').forEach(b => b.addEventListener('click', () => {
+      const m = b.dataset.auth;
+      if (login && !st().account) return noAccountSheet();
+      if (m === 'phone' || m === 'email') return App.go('ob-' + m, { as, login });
+      if (login) return Onboard.afterAuth(as, true, m);
+      socialSignupSheet(m, as);
+    }));
+  };
+  const origAfter = Onboard.afterAuth;
+  Onboard.afterAuth = function (as, login, method, extra = {}) {
+    if (as === 'restaurant') return origAfter.call(this, as, login, method, extra);
+    const qr = st().qrNext;
+    if (login) {
+      if (!st().account) return noAccountSheet();
+      Account.logIn(method);
+      return obSuccess(tx('Welcome back.', 'Qué bueno verte.'), st().user.name ? tx(`${st().user.name}, your Scratches missed you.`, `${st().user.name}, tus Scratches te extrañaron.`) : '').then(() => App.go(qr ? 'qr-review' : 'home', qr ? { staff: qr.staff } : null, { reset: true }));
+    }
+    Account.fresh(method, extra);
+    const first = this.steps()[0];
+    obSuccess(tx('Account created.', 'Cuenta creada.'), st().user.name ? tx(`Hi ${st().user.name}.`, `Hola, ${st().user.name}.`) : '').then(() => {
+      if (qr && first !== 'ob-name') { Store.update(s => { s.account.done = true; }); return App.go('qr-review', { staff: qr.staff }, { reset: true }); }
+      App.go(first, null, { reset: true });
+    });
+  };
+  Onboard.steps = function () { const a = st().account; return OB_STEPS.filter(r => r !== 'ob-name' || !(a && a.name)); };
+  Onboard.next = function (cur) {
+    const q = st().qrNext;
+    if (q && cur === 'ob-name') { Store.update(s => { s.account.done = true; }); return App.go('qr-review', { staff: q.staff }, { reset: true }); }
+    const s = this.steps(), i = s.indexOf(cur); App.go(i < 0 ? 'ob-done' : s[i + 1] || 'ob-done');
+  };
+}
+OB_STEPS.splice(0, OB_STEPS.length, 'ob-name', 'ob-gustos', 'ob-allergy', 'ob-done');
+/* Sign-up labels in both languages. */
+Object.assign(ES, {
+  'Continue with Apple': 'Continuar con Apple', 'Continue with Google': 'Continuar con Google', 'Continue with Facebook': 'Continuar con Facebook',
+  'Continue with phone': 'Continuar con celular', 'Continue with email': 'Continuar con correo', 'or': 'o',
+  "I'm an Eater": 'Soy Eater', "I'm a Restaurant": 'Soy restaurante', 'Welcome to': 'Bienvenido a', 'Create your account in seconds.': 'Crea tu cuenta en segundos.',
+  "By continuing you agree to Scratchy's Terms and Privacy Policy.": 'Al continuar aceptas los Términos y la Política de privacidad de Scratchy.',
+  'Already have an account?': '¿Ya tienes cuenta?', 'Log in': 'Ingresar', 'Welcome back.': 'Qué bueno verte.', 'Continue with': 'Continuar con',
+  'New to Scratchy?': '¿Nuevo en Scratchy?', 'Create an account': 'Crea una cuenta', 'Create your': 'Crea la cuenta de', 'restaurant account.': 'tu restaurante.',
+  'About a minute. Finish the details later.': 'Más o menos un minuto. Los detalles, después.', 'Sign in to your restaurant dashboard': 'Ingresar al panel de tu restaurante',
+  'Gratin Burger, Casa de Barrio and the enterprise demo live here.': 'Aquí están Gratin Burger, Casa de Barrio y el demo empresarial.',
+  'Nice to meet you': 'Mucho gusto', 'What should we': '¿Cómo te', 'call you?': 'llamamos?', 'Continue': 'Continuar',
+  '🎉 Account created': '🎉 Cuenta creada', "You're in.": 'Ya estás dentro.', 'Your Scratchy Passport is ready.': 'Tu Pasaporte Scratchy está listo.',
+  'Scratchy Passport': 'Pasaporte Scratchy', 'YOUR FIRST SCRATCH': 'TU PRIMER SCRATCH', 'is waiting.': 'te está esperando.', 'Scratch now': 'Hacer Scratch ahora',
+  '✨ Your Passport is ready.': '✨ Tu Pasaporte está listo.', 'Welcome Scratch': 'Scratch de bienvenida', 'Scratchy · Welcome gift': 'Scratchy · Regalo de bienvenida',
+  '# stamps': '# sellos', 'Bogotá · # stamps · Starter': 'Bogotá · # sellos · Starter',
+});
+
+/* ---------- 3 quick taste questions ---------- */
+const GUSTOS = [
+  { id: 'crave', q: X('What do you crave most?', '¿Qué se te antoja más?'), o: [['burger4', X('Burgers', 'Hamburguesas')], ['sushi', X('Sushi', 'Sushi')], ['taco', X('Mexican', 'Mexicana')], ['pizza', X('Pizza', 'Pizza')]] },
+  { id: 'company', q: X('How do you like to eat out?', '¿Cómo te gusta salir a comer?'), o: [['swFriends', X('With friends', 'Con amigos')], ['swDate', X('As a couple', 'En pareja')], ['coffee2', X('Alone, calm', 'Solo y tranquilo')], ['swCasual', X('With family', 'En familia')]] },
+  { id: 'priority', q: X('What matters most to you?', '¿Qué te importa más?'), o: [['swFun', X('The vibe', 'El ambiente')], ['casaFries', X('Good price', 'Buen precio')], ['swHealthy', X('Eating healthy', 'Comer saludable')], ['room3', X('Something new', 'Probar algo nuevo')]] },
+];
+S['ob-gustos'] = {
+  hideTabs: true,
+  render(p = {}) {
+    const i = Math.min(+p.i || 0, GUSTOS.length - 1), g = GUSTOS[i];
+    return `${obHead('ob-gustos', { back: i > 0 })}
+      <div class="ob-hero tight"><span class="kicker gold">${t(`Question ${i + 1} of 3`, `Pregunta ${i + 1} de 3`)}</span><h1 class="display h-lg">${bi(g.q)}</h1><p class="small muted">${t('One tap. It helps us recommend places you will like.', 'Un toque. Nos ayuda a recomendarte lugares que te gusten.')}</p></div>
+      <div class="gx-grid">${g.o.map(([ph1, l]) => `<button class="gx-opt" data-gx="${fmt.esc(l.en)}">${ph(ph1, { cls: 'gx-ph' })}<span class="gx-l">${bi(l)}</span><span class="gx-ok">${I('check', 14, 2.6)}</span></button>`).join('')}</div>
+      <div class="gx-dots">${GUSTOS.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
+      <button class="btn btn-quiet" data-gx-skip>${t('Skip', 'Saltar')}</button>`;
+  },
+  mount(el, p = {}) {
+    const i = Math.min(+p.i || 0, GUSTOS.length - 1);
+    const next = () => i < GUSTOS.length - 1 ? App.go('ob-gustos', { i: i + 1 }, { replace: true }) : Onboard.next('ob-gustos');
+    el.querySelectorAll('[data-gx]').forEach(b => b.addEventListener('click', () => {
+      if (el.dataset.busy) return; el.dataset.busy = 1;
+      b.classList.add('on'); FX.vibrate(8); Profile.set(GUSTOS[i].id, b.dataset.gx);
+      setTimeout(next, 380);
+    }));
+    el.querySelector('[data-gx-skip]').addEventListener('click', next);
+  },
+};
+
+/* ---------- Allergies in one tap ---------- */
+S['ob-allergy'] = {
+  hideTabs: true,
+  render() {
+    return `${obHead('ob-allergy')}
+      <div class="ob-hero tight"><span class="kicker gold">${t('Last one', 'La última')}</span><h1 class="display h-lg">${t('Any allergy?', '¿Tienes alguna alergia?')}</h1><p class="small muted">${t("So we never recommend something you can't eat.", 'Para nunca recomendarte algo que no puedas comer.')}</p></div>
+      <div class="al-yn"><button class="al-btn" data-al="no">${I('check', 20, 2.4)}<b>${t('No, none', 'No, ninguna')}</b></button><button class="al-btn" data-al="yes">${I('info', 20)}<b>${t('Yes', 'Sí')}</b></button></div>
+      <div id="alMore" class="stack hide" style="gap:12px">
+        <span class="kicker">${t('Tap yours', 'Toca las tuyas')}</span>
+        ${pickGrid(dietItems(DIET.allergies), [], { cols: 4, cls: 'sp-grid' })}
+        <input class="field" id="alAvoid" maxlength="80" placeholder="${tx('Something else? E.g. coriander', '¿Algo más? Ej.: cilantro')}">
+        <label class="sp-consent"><input type="checkbox" id="alOk"><span class="small">${t('Scratchy uses this only to recommend places and dishes. I can change or delete it in my profile.', 'Scratchy usa esto solo para recomendarme lugares y platos. Puedo cambiarlo o borrarlo en mi perfil.')}</span></label>
+        <button class="btn btn-gold btn-block" id="alGo" disabled>${t('Continue', 'Continuar')}</button>
+      </div>`;
+  },
+  mount(el) {
+    bindPicks(el, () => {});
+    const go = el.querySelector('#alGo'), ok = el.querySelector('#alOk');
+    const picked = () => [...el.querySelectorAll('[data-pick].on')].map(x => x.dataset.pick);
+    const sync = () => { go.disabled = !(picked().length || el.querySelector('#alAvoid').value.trim()) || !ok.checked; };
+    el.addEventListener('click', () => setTimeout(sync)); ok.addEventListener('change', sync); el.querySelector('#alAvoid').addEventListener('input', sync);
+    el.querySelector('[data-al="no"]').addEventListener('click', () => { Account.set({ diet: { allergies: [], styles: [], avoid: '', consent: false } }); Onboard.next('ob-allergy'); });
+    el.querySelector('[data-al="yes"]').addEventListener('click', e => { e.currentTarget.classList.add('on'); el.querySelector('#alMore').classList.remove('hide'); el.querySelector('.al-yn').classList.add('picked'); });
+    go.addEventListener('click', () => { Account.set({ diet: { allergies: picked(), styles: [], avoid: el.querySelector('#alAvoid').value.trim(), consent: true } }); FX.toast(tx('Got it. We will keep it in mind.', 'Listo. Lo tendremos en cuenta.'), { icon: 'check', tone: 'mint' }); Onboard.next('ob-allergy'); });
+  },
+};
+if (typeof START !== 'undefined') { const k = START.findIndex(s => s.r === 'ob-diet'); if (k >= 0) START.splice(k, 1, { r: 'ob-gustos', l: 'Taste: 3 questions' }, { r: 'ob-allergy', l: 'Allergies' }); START.unshift({ r: 'choose', l: 'Start: 3 boxes' }); }
+Object.assign(ES, { 'Taste: 3 questions': 'Gustos: 3 preguntas', 'Allergies': 'Alergias', 'Start: 3 boxes': 'Inicio: 3 recuadros' });
+
+/* ---------- Waiter QR: entry ---------- */
+const qrWho = id => { const q = StaffQR.get(id); if (!q) return null; const sb = typeof Shift !== 'undefined' ? Shift.branch(id) : null; return { ...q, b: q.o.branches[sb != null ? sb : q.w.br] }; };
+S['qr-entry'] = {
+  hideTabs: true,
+  render(p = {}) {
+    const q = qrWho(p.staff || 'GB-QC-laura'), a = st().account, me = a && a.done;
+    const first = StaffRoster.first(q.w.name);
+    return `
+      <header class="ob-head"><button class="icon-btn" data-back aria-label="Back">${I('back', 20)}</button><span class="ob-logo">${Brand.inline({ size: 19 })}</span><span class="ob-right">${I18N.toggle()}</span></header>
+      <div class="qe-card">
+        ${StaffRoster.avatar(q.w, 'sf-av xl')}
+        <span class="kicker gold">${t('You scanned the QR of', 'Escaneaste el QR de')}</span>
+        <h1 class="display h-lg">${q.w.name}</h1>
+        <span class="small muted">${q.o.name} · ${q.b.name}</span>
+      </div>
+      <div class="qe-steps">
+        <div><span>1</span><b>${t('Rate the restaurant', 'Califica el restaurante')}</b></div>
+        <div><span>2</span><b>${t(`Rate ${first}`, `Califica a ${first}`)}</b></div>
+        <div><span>3</span><b>${t('Get your Scratch', 'Recibe tu Scratch')}</b></div>
+      </div>
+      <p class="small muted center">${t('About 1 minute. Your name is never shown to the waiter.', 'Más o menos 1 minuto. El mesero nunca ve tu nombre.')}</p>
+      ${me ? `<button class="btn btn-gold btn-block" data-qe="go">${t(`Continue as ${st().user.name}`, `Continuar como ${st().user.name}`)}</button>
+        <button class="link small center" data-qe="new">${t(`Not ${st().user.name}? Create your account`, `¿No eres ${st().user.name}? Crea tu cuenta`)}</button>`
+      : `<button class="btn btn-gold btn-block" data-qe="new">${t('Create my account and rate', 'Crear mi cuenta y calificar')}</button>
+        <button class="btn btn-glass btn-block" data-qe="login">${t('I already have an account', 'Ya tengo cuenta')}</button>`}`;
+  },
+  mount(el, p = {}) {
+    const staff = p.staff || 'GB-QC-laura';
+    el.querySelectorAll('[data-qe]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.qe;
+      Store.update(s => { s.qrNext = { staff, at: Date.now() }; s.exp = 'eater'; });
+      if (k === 'go') return App.go('qr-review', { staff });
+      App.go(k === 'login' ? 'login' : 'auth', { as: 'eater' });
+    }));
+  },
+};
+
+/* ---------- Waiter QR: rate the restaurant, then the waiter ---------- */
+const REST_TAGS = {
+  good: [['tasty', X('Delicious food', 'Comida deliciosa')], ['vibe', X('Great vibe', 'Muy buen ambiente')], ['price', X('Good price', 'Buen precio')], ['quick', X('Food came fast', 'La comida llegó rápido')]],
+  bad: [['cold', X('Food was cold', 'Comida fría')], ['wait', X('Long wait', 'Mucha espera')], ['pricey', X('Pricey for what it is', 'Caro para lo que es')], ['clean', X('Not clean', 'Poco limpio')]],
+};
+const WAITER_Q = [['kind', X('Was friendly?', '¿Fue amable?')], ['fast', X('Served you quickly?', '¿Te atendió rápido?')], ['reco', X('Recommended well?', '¿Te recomendó bien?')]];
+const QA = [['yes', X('Yes', 'Sí')], ['meh', X('So-so', 'Más o menos')], ['no', X('No', 'No')]];
+const starRow = k => `<div class="stars" data-k="${k}">${[1, 2, 3, 4, 5].map(n => `<button class="star" data-n="${n}" aria-label="${n}">${starSvg(26)}</button>`).join('')}</div>`;
+S['qr-review'] = {
+  hideTabs: true,
+  render(p = {}) {
+    const q = qrWho(p.staff || 'GB-QC-laura'), first = StaffRoster.first(q.w.name);
+    const rows = [['food', X('Food', 'Comida')], ['vibe', X('Atmosphere', 'Ambiente')], ['value', X('Value for money', 'Precio-calidad')]];
+    return `
+      ${C.topbar(q.o.name).replace('aria-label="Back">' + I('back', 20), 'aria-label="Close">' + I('close', 20))}
+      <div class="qr-prog"><i class="on"></i><i id="qp2"></i><i id="qp3"></i></div>
+      <div id="qrStep1" class="stack-lg">
+        <div class="stack" style="gap:6px"><span class="kicker gold">${t('1 of 2 · The restaurant', '1 de 2 · El restaurante')}</span><h1 class="display h-lg">${t(`How was ${q.o.short}?`, `¿Cómo estuvo ${q.o.short}?`)}</h1><span class="small muted">${q.b.name}</span></div>
+        <section class="panel stack" style="gap:2px">${rows.map(([k, l]) => `<div class="rate-row"><span style="font-size:15px">${bi(l)}</span>${starRow(k)}</div>`).join('')}</section>
+        <div class="rv-tags" id="rTags">${REST_TAGS.good.map(([id, l]) => `<button class="chip hide" data-rtag="${id}">${bi(l)}</button>`).join('')}${REST_TAGS.bad.map(([id, l]) => `<button class="chip bad hide" data-rtag="${id}">${bi(l)}</button>`).join('')}</div>
+        <textarea class="field area" id="rCom" maxlength="200" rows="2" placeholder="${tx('Anything else? (optional)', '¿Algo más? (opcional)')}"></textarea>
+        <button class="btn btn-gold btn-block" id="qrNext1" disabled>${t('Next', 'Siguiente')}</button>
+      </div>
+      <div id="qrStep2" class="stack-lg hide">
+        <div class="rv-who">${StaffRoster.avatar(q.w, 'sf-av lg')}<span class="grow stack" style="gap:2px"><span class="kicker gold">${t('2 of 2 · Your waiter', '2 de 2 · Tu mesero')}</span><b style="font-size:19px">${t(`How did ${first} serve you?`, `¿Cómo te atendió ${first}?`)}</b></span></div>
+        <section class="panel stack" style="align-items:center;gap:10px">${starRow('staff')}</section>
+        <section class="panel stack" style="gap:12px">${WAITER_Q.map(([k, l]) => `<div class="wq"><span class="small">${bi(l)}</span><div class="wq-opts" data-wq="${k}">${QA.map(([v, a]) => `<button data-v="${v}">${bi(a)}</button>`).join('')}</div></div>`).join('')}</section>
+        <textarea class="field area" id="wCom" maxlength="200" rows="2" placeholder="${tx(`A comment for ${first} (optional)`, `Un comentario para ${first} (opcional)`)}"></textarea>
+        <p class="tiny faint">${I('lock', 11)} ${t(`${first} never sees who rated them. Offensive comments never reach them.`, `${first} nunca sabe quién lo calificó. Los comentarios ofensivos no le llegan.`)}</p>
+        <button class="btn btn-gold btn-block" id="qrSend" disabled>${t('Send', 'Enviar')}</button>
+      </div>
+      <div id="qrStep3" class="hide"></div>`;
+  },
+  mount(el, p = {}) {
+    const staff = p.staff || 'GB-QC-laura', q = qrWho(staff), first = StaffRoster.first(q.w.name), o = q.o;
+    const v = { food: 0, vibe: 0, value: 0, staff: 0, rtags: new Set(), wq: {} };
+    const $ = s => el.querySelector(s);
+    const avg = () => (v.food + v.vibe + v.value) / 3;
+    const check = () => { $('#qrNext1').disabled = !(v.food && v.vibe && v.value); $('#qrSend').disabled = !(v.staff && WAITER_Q.every(([k]) => v.wq[k])); };
+    el.querySelectorAll('.stars').forEach(g => g.addEventListener('click', e => {
+      const b = e.target.closest('.star'); if (!b) return;
+      const n = +b.dataset.n; v[g.dataset.k] = n;
+      g.querySelectorAll('.star').forEach(s => { const on = +s.dataset.n <= n; s.classList.toggle('on', on); s.classList.remove('pop'); if (on) { void s.offsetWidth; s.classList.add('pop'); } });
+      if (g.dataset.k !== 'staff' && v.food && v.vibe && v.value) {
+        const r = Math.round(avg());
+        el.querySelectorAll('[data-rtag]').forEach(c => { const show = tagShow(c.classList.contains('bad'), r); c.classList.toggle('hide', !show); if (!show) { c.classList.remove('on'); v.rtags.delete(c.dataset.rtag); } });
+      }
+      FX.vibrate(5); check();
+    }));
+    el.querySelectorAll('[data-rtag]').forEach(c => c.addEventListener('click', () => { const id = c.dataset.rtag; v.rtags.has(id) ? v.rtags.delete(id) : v.rtags.add(id); c.classList.toggle('on', v.rtags.has(id)); }));
+    el.querySelectorAll('[data-wq]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; v.wq[g.dataset.wq] = b.dataset.v; g.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b)); FX.vibrate(4); check(); }));
+    $('#qrNext1').addEventListener('click', () => { $('#qrStep1').classList.add('hide'); $('#qrStep2').classList.remove('hide'); $('#qp2').classList.add('on'); el.scrollTop = 0; (el.closest('.viewport') || el).scrollTop = 0; });
+    $('#qrSend').addEventListener('click', () => {
+      const xp0 = st().statusScore;
+      // The waiter's QR is the visit check-in (owner rule): verify it, then save both ratings.
+      let res = null; try { res = CheckIn.verify(q.qr, 'solo'); } catch (e) { res = null; }
+      StaffQR.record(staff);
+      const wtags = [v.wq.kind === 'yes' && 'kind', v.wq.fast === 'yes' && 'fast', v.wq.reco === 'yes' && 'recommend', v.wq.fast === 'no' && 'slow', v.wq.kind === 'no' && 'rude'].filter(Boolean);
+      const comment = $('#wCom').value.trim();
+      Status.add(CONFIG.waiterXp);
+      F1.update(r => { r.ratings.unshift({ org: o.id, staff, br: q.b.i, s: v.staff, tags: tagsKeep(wtags, v.staff), comment, answers: { ...v.wq }, at: Date.now() }); });
+      try { Ratings.submit(o.rid || 'gratin', { Food: v.food, Service: v.staff, Atmosphere: v.vibe, Value: v.value }, 'Yes'); } catch (e) { /* demo restaurant missing */ }
+      Store.update(s => { s.qrNext = null; s.reviews[(o.rid || 'gratin')] = Object.assign(s.reviews[(o.rid || 'gratin')] || {}, { tags: [...v.rtags], comment: $('#rCom').value.trim() }); });
+      const gained = st().statusScore - xp0;
+      const hidden = comment && !staffClean(comment);
+      $('#qrStep2').classList.add('hide'); $('#qp3').classList.add('on');
+      const s3 = $('#qrStep3'); s3.classList.remove('hide');
+      s3.innerHTML = `
+        <div class="stack center" style="align-items:center;gap:12px;padding-top:10px">
+          <div class="success-mark">${I('check', 44, 2.4)}</div>
+          <h1 class="display h-xl">${t('Thank you!', '¡Gracias!')}</h1>
+          <p class="muted">${t(`${first} gets your rating without your name.`, `${first} recibe tu calificación sin tu nombre.`)}${hidden ? ' ' + t('Your comment was held back.', 'Tu comentario quedó retenido.') : ''}</p>
+          <span class="chip gold">${I('sparkle', 13)} +${xpFmt(gained)} XP</span>
+        </div>
+        <div class="qr-won">
+          <span class="qr-won-t">${Brand.mark(34, '#0D2B23')}<span class="stack" style="gap:2px"><b>${t('You earned a Scratch', 'Ganaste un Scratch')}</b><span class="tiny">${o.name} · ${q.b.name}</span></span></span>
+          <button class="btn btn-gold btn-block caps btn-glow" id="qrNow">${Brand.mark(18, '#0D2B23')} ${t('Scratch now', 'Hacer Scratch ahora')}</button>
+          <button class="btn btn-glass btn-block" id="qrLater">${I('clock', 16)} ${t('Save it for later', 'Guardarlo para después')}</button>
+          <span class="tiny muted center">${t('Saved Scratches expire in 7 days.', 'Los Scratches guardados vencen en 7 días.')}</span>
+        </div>`;
+      FX.vibrate([10, 40, 10]); FX.confetti({ count: 80, originY: 0.3 });
+      const place = o.name;
+      s3.querySelector('#qrNow').addEventListener('click', () => App.go('scratch', { place }, { replace: true }));
+      s3.querySelector('#qrLater').addEventListener('click', () => { Pending.add({ place, staff }); FX.toast(tx('Saved. It expires in 7 days.', 'Guardado. Vence en 7 días.'), { icon: 'clock' }); App.go('home', null, { reset: true }); });
+    });
+  },
+};
+if (typeof EXP_TOUR !== 'undefined' && EXP_TOUR.eater) EXP_TOUR.eater.unshift({ r: 'qr-entry', p: { staff: 'GB-QC-laura' }, l: "Scan a waiter's QR (phone camera)" });
+Object.assign(ES, { "Scan a waiter's QR (phone camera)": 'Escanear el QR de un mesero (cámara del celular)' });
+
+/* ---------- The Scratch screen names the right restaurant ---------- */
+{
+  const orig = S.scratch.render;
+  S.scratch.render = function (p = {}) { const h = orig.call(this, p); return p.place ? h.split('Casa Burger').join(fmt.esc(p.place)) : h; };
+}
+
+/* ---------- Pending Scratches (expire in 7 days) ---------- */
+const PENDING_DAYS = 7;
+const Pending = {
+  all() { const now = Date.now(); return (st().pendingScratches || []).filter(x => x.exp > now); },
+  add({ place, staff }) { const now = Date.now(); Store.update(s => { (s.pendingScratches = s.pendingScratches || []).unshift({ id: 'P' + now, place, staff, at: now, exp: now + PENDING_DAYS * 864e5 }); }); },
+  take(id) { let x = null; Store.update(s => { const i = (s.pendingScratches || []).findIndex(y => y.id === id); if (i >= 0) x = s.pendingScratches.splice(i, 1)[0]; }); return x; },
+  left(x) { const ms = Math.max(0, x.exp - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5); return d ? tx(`${d} d ${h} h left`, `vence en ${d} d ${h} h`) : tx(`${h} h left`, `vence en ${h} h`); },
+};
+S.pending = {
+  hideTabs: true,
+  render() {
+    const list = Pending.all();
+    return `${C.topbar(tx('Pending Scratches', 'Scratches pendientes'))}
+      <div class="stack" style="gap:6px"><h1 class="display h-lg">${t('Your saved', 'Tus Scratches')} <em>${t('Scratches', 'guardados')}</em></h1><p class="small muted">${t('Each one expires 7 days after you saved it.', 'Cada uno vence 7 días después de guardarlo.')}</p></div>
+      ${list.length ? `<div class="stack" style="gap:10px">${list.map(x => `<div class="pd-row">${Brand.mark(30, '#DAAF7C')}<span class="grow stack" style="gap:2px"><b>${fmt.esc(x.place)}</b><span class="tiny muted">${Pending.left(x)}</span></span><button class="btn btn-gold btn-sm" data-pd="${x.id}">${t('Scratch', 'Hacer Scratch')}</button></div>`).join('')}</div>`
+        : `<div class="panel stack center" style="align-items:center;gap:8px"><span class="small muted">${t('No pending Scratches.', 'No tienes Scratches pendientes.')}</span></div>`}`;
+  },
+  mount(el) { el.querySelectorAll('[data-pd]').forEach(b => b.addEventListener('click', () => { const x = Pending.take(b.dataset.pd); if (x) App.go('scratch', { place: x.place }, { replace: true }); })); },
+};
+{
+  const orig = S.home.render;
+  S.home.render = function () {
+    const h = orig.call(this), list = Pending.all(); if (!list.length) return h;
+    const card = `<button class="pd-home" data-go="pending">${Brand.mark(26, '#0D2B23')}<span class="grow stack" style="gap:1px;text-align:left"><b>${list.length === 1 ? t('1 pending Scratch', '1 Scratch pendiente') : t(`${list.length} pending Scratches`, `${list.length} Scratches pendientes`)}</b><span class="tiny">${fmt.esc(list[0].place)} · ${Pending.left(list[0])}</span></span>${I('chevron', 16)}</button>`;
+    const a = h.indexOf('<button class="sk-home');
+    if (a >= 0) { const b = h.indexOf('</button>', a) + 9; return h.slice(0, b) + card + h.slice(b); }
+    return card + h;
+  };
+}
+
+/* ---------- The demo scan chip for a waiter opens the phone-camera flow ---------- */
+{
+  const orig = App.go;
+  App.go = function (route, params, opts) {
+    if (route === 'scan' && params && params.staff) return orig.call(this, 'qr-entry', { staff: params.staff }, opts);
+    return orig.call(this, route, params, opts);
+  };
+}
+
+/* ============================================================
+   Owner, 2026-12-10 (late): yes / maybe / no as big tiles, and a short
+   visual tour right after the account is created.
+   ============================================================ */
+const YN = {
+  come: [['Yes', '😍', X('Yes, sure', 'Sí, seguro')], ['Maybe', '🤔', X('Maybe', 'Tal vez')], ['No', '🙅', X('No', 'No')]],
+  qa: [['yes', '👍', X('Yes', 'Sí')], ['meh', '😐', X('So-so', 'Más o menos')], ['no', '👎', X('No', 'No')]],
+};
+const ynTiles = (opts, attrs = '') => `<div class="yn3" ${attrs}>${opts.map(([v, e, l]) => `<button data-v="${v}"><span class="yn-e">${e}</span><span class="yn-l">${bi(l)}</span></button>`).join('')}</div>`;
+/* Review screen: "Would you come back?" as three big tiles. */
+{
+  const orig = S.review.render;
+  S.review.render = function (p) {
+    const r = RESTAURANTS[(p && p.id) || 'casa'] || RESTAURANTS.casa;
+    return orig.call(this, p).replace(/<div class="stack">\s*<span class="eyebrow">Would you come back\?<\/span>\s*<div class="seg" id="comeBack">[\s\S]*?<\/div>\s*<\/div>/,
+      `<section class="yn-card"><b class="yn-q">${t(`Would you come back to ${r.name}?`, `¿Volverías a ${r.name}?`)}</b>${ynTiles(YN.come, 'id="comeBack"')}</section>`)
+      .replace('<span class="small muted">Points</span><span class="num" style="color:var(--mint)">+40</span>', `<span class="small muted">XP</span><span class="num" style="color:var(--gold)">+${CONFIG.reviewStatusPoints}</span>`);
+  };
+}
+/* Waiter questions use the same tiles; the restaurant step asks "Would you come back?" too. */
+{
+  const orig = S['qr-review'].render;
+  S['qr-review'].render = function (p = {}) {
+    const q = qrWho(p.staff || 'GB-QC-laura');
+    let h = orig.call(this, p);
+    h = h.replace(/<section class="panel stack" style="gap:12px">([\s\S]*?)<\/section>/, () => `<div class="stack" style="gap:12px">${WAITER_Q.map(([k, l]) => `<section class="yn-card"><b class="yn-q">${bi(l)}</b>${ynTiles(YN.qa, `data-wq="${k}"`)}</section>`).join('')}</div>`);
+    h = h.replace('<textarea class="field area" id="rCom"', `<section class="yn-card"><b class="yn-q">${t(`Would you come back to ${q.o.short}?`, `¿Volverías a ${q.o.short}?`)}</b>${ynTiles(YN.come, 'data-come')}</section><textarea class="field area" id="rCom"`);
+    return h;
+  };
+  const om = S['qr-review'].mount;
+  S['qr-review'].mount = function (el, p) {
+    const c = el.querySelector('[data-come]');
+    if (c) c.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; c.dataset.val = b.dataset.v; c.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b)); FX.vibrate(4); });
+    const send = el.querySelector('#qrSend'), rid = (qrWho(p.staff || 'GB-QC-laura').o.rid || 'gratin');
+    if (send && c) send.addEventListener('click', () => setTimeout(() => Store.update(s => { if (s.reviews[rid]) s.reviews[rid].comeBack = c.dataset.val || null; })));
+    return om.call(this, el, p);
+  };
+}
+
+/* ---------- Welcome tour: how Scratchy works, in 6 slides ---------- */
+const TOUR6 = [
+  { k: 'scan', t: X('Scan the QR', 'Escanea el QR'), d: X("When you eat at a Scratchy place, scan the QR on the table or your waiter's. That verifies your visit.", 'Cuando comas en un lugar Scratchy, escanea el QR de la mesa o de tu mesero. Así se verifica tu visita.') },
+  { k: 'scratch', t: X('Scratch and win', 'Haz Scratch y gana'), d: X('Every visit gives you a Scratch. Rub the gold with your finger (or shake your phone) and see your prize.', 'Cada visita te da un Scratch. Pasa el dedo por el dorado (o agita el celular) y mira tu premio.') },
+  { k: 'xp', t: X('Level up with XP', 'Sube de nivel con XP'), d: X('XP are your points: scan +100, review +50, rate your waiter +30, plus missions and Passports. More XP, higher Status, better prizes.', 'El XP son tus puntos: escanear +100, review +50, calificar al mesero +30, más misiones y Pasaportes. Más XP, más Status y mejores premios.') },
+  { k: 'streak', t: X('Keep your streak', 'Mantén tu racha'), d: X('Do one 10-second thing a day and your flame grows. Missed a day? A protector saves it.', 'Haz una cosa de 10 segundos al día y tu llama crece. ¿Se te pasó un día? Un protector la salva.') },
+  { k: 'missions', t: X('Missions and Passport', 'Misiones y Pasaporte'), d: X('Short goals, like trying a new place, give XP and Scratches. Visit every branch of a restaurant to complete its Passport.', 'Retos cortos, como probar un lugar nuevo, dan XP y Scratches. Visita todas las sedes de un restaurante para completar su Pasaporte.') },
+  { k: 'duo', t: X('Duo: better as two', 'Duo: mejor en pareja'), d: X('Link your partner in Profile → Duo → Invite. You share a streak, unlock experiences together and get plans you both like.', 'Vincula a tu pareja en Perfil → Duo → Invitar. Comparten una racha, desbloquean experiencias juntos y reciben planes que les gusten a los dos.') },
+];
+function tourArt(k) {
+  if (k === 'scan') return `<div class="ta ta-scan"><div class="ta-phone"><span class="ta-qr">${I('qr', 54, 1.6)}</span><i class="ta-line"></i></div><span class="ta-chip">${I('check', 13, 2.6)} ${t('Visit verified', 'Visita verificada')}</span></div>`;
+  if (k === 'scratch') return `<div class="ta ta-scratch"><div class="ta-ticket"><span class="ta-prize"><small>${t('YOU WON', 'GANASTE')}</small><b>${t('Free fries', 'Papas gratis')}</b></span><span class="ta-foil"></span><span class="ta-finger"></span></div></div>`;
+  if (k === 'xp') return `<div class="ta ta-xp"><div class="ta-gain">+100 XP</div><div class="ta-bar"><i></i></div><div class="ta-tiers">${CONFIG.tiers.map((x, i) => `<span class="${i < 2 ? 'on' : ''}">${x.name}</span>`).join('')}</div></div>`;
+  if (k === 'streak') return `<div class="ta ta-streak"><span class="ta-flame">${StkFlame.svg('live', 110, true)}</span><div class="ta-days">${[1, 2, 3, 4, 5, 6, 7].map(d => `<i style="--d:${d * .12}s"></i>`).join('')}</div><span class="ta-chip">${I('snow', 13)} ${t('Protector', 'Protector')}</span></div>`;
+  if (k === 'missions') return `<div class="ta ta-mis">${[['target', X('Try a new place', 'Prueba un lugar nuevo'), '+500 XP'], ['passport', X('Passport Gratin 3/4', 'Pasaporte Gratin 3/4'), '+300 XP'], ['star', X('Rate your visit', 'Califica tu visita'), '+150 XP']].map(([ic, l, x], i) => `<div class="ta-m" style="--d:${i * .15}s">${I(ic, 18)}<b>${bi(l)}</b><span>${x}</span></div>`).join('')}</div>`;
+  return `<div class="ta ta-duo"><span class="ta-av">${ph('avSofia', { cls: 'ta-ph' })}</span><span class="ta-heart">${I('heart', 26)}</span><span class="ta-av">${ph('avMateo', { cls: 'ta-ph' })}</span><span class="ta-chip">${I('flame', 13)} ${t('Duo streak', 'Racha Duo')}</span></div>`;
+}
+/* Owner, 2026-12-10 (night): the tour comes right after the first Scratch is
+   claimed, when the person heads to Home or to rate the restaurant. Short,
+   mandatory (no skip), very visual: a photo behind each animation. */
+const TOUR_PH = { scan: 'gratinRoom', scratch: 'casaFries', xp: 'bogota', streak: 'coffee3', missions: 'friends', duo: 'swDate' };
+S['ob-tour'] = {
+  hideTabs: true,
+  render() {
+    return `
+      <div class="tour6 t7">
+        <div class="t7-bars">${TOUR6.map((_, i) => `<i data-dot="${i}"><b></b></i>`).join('')}</div>
+        <div class="t7-top"><span class="ob-logo">${Brand.inline({ size: 17 })}</span><span class="t7-k">${t('How Scratchy works', 'Así funciona Scratchy')}</span>${I18N.toggle()}</div>
+        <div class="t6-track" id="t6">${TOUR6.map((s, i) => `<section class="t6-slide" data-i="${i}">
+          <div class="t7-stage">${ph(TOUR_PH[s.k], { cls: 't7-ph' })}<span class="t7-shade"></span>${tourArt(s.k)}</div>
+          <span class="t7-n">${i + 1} / ${TOUR6.length}</span>
+          <h1 class="display h-lg">${bi(s.t)}</h1><p class="t6-d">${bi(s.d)}</p></section>`).join('')}</div>
+        <div class="t7-nav"><button class="icon-btn t7-prev" id="t6Prev" aria-label="Back">${I('back', 20)}</button><button class="btn btn-gold btn-block" id="t6Next">${t('Next', 'Siguiente')}</button></div>
+      </div>`;
+  },
+  mount(el, p = {}) {
+    const tr = el.querySelector('#t6'), n = TOUR6.length;
+    let i = 0, seen = 0;
+    const go = k => {
+      i = Math.max(0, Math.min(n - 1, k)); seen = Math.max(seen, i);
+      tr.style.transform = `translateX(${-i * 100}%)`;
+      tr.querySelectorAll('.t6-slide').forEach((s, j) => s.classList.toggle('on', j === i));
+      el.querySelectorAll('[data-dot]').forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('done', j < i); });
+      el.querySelector('#t6Next').innerHTML = i === n - 1 ? t("Got it, let's go", 'Entendido, ¡vamos!') : t('Next', 'Siguiente');
+      el.querySelector('#t6Prev').style.visibility = i ? 'visible' : 'hidden';
+      FX.vibrate(4);
+    };
+    const done = () => {
+      Store.update(s => { if (s.account) s.account.toured = true; });
+      FX.confetti({ count: 70 });
+      if (p.next) App.go(p.next, p.np || null, { reset: p.next === 'home' });
+      else if (st().account && !st().account.done) Onboard.next('ob-tour');
+      else App.go('home', null, { reset: true });
+    };
+    el.querySelector('#t6Next').addEventListener('click', () => i < n - 1 ? go(i + 1) : done());
+    el.querySelector('#t6Prev').addEventListener('click', () => go(i - 1));
+    el.querySelectorAll('[data-dot]').forEach(d => d.addEventListener('click', () => { if (+d.dataset.dot <= seen) go(+d.dataset.dot); }));
+    let x0 = null;
+    tr.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    tr.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); });
+    go(0);
+  },
+};
+/* New accounts see it once, the first time they go to Home or to rate after their first Scratch. */
+{
+  const orig = App.go;
+  App.go = function (route, params, opts) {
+    const a = Store.state && Store.state.account;
+    if ((route === 'home' || route === 'review') && a && a.fresh && !a.toured && a.done)
+      return orig.call(this, 'ob-tour', { next: route, np: params || null }, { reset: true });
+    return orig.call(this, route, params, opts);
+  };
+}
+if (typeof START !== 'undefined') { const k = START.findIndex(s => s.r === 'ob-done'); START.splice(k + 1, 0, { r: 'ob-tour', l: 'How Scratchy works (after the first Scratch)' }); }
+Object.assign(ES, { 'How Scratchy works (after the first Scratch)': 'Así funciona Scratchy (después del primer Scratch)', 'How Scratchy works': 'Así funciona Scratchy', "Got it, let's go": 'Entendido, ¡vamos!' });
+
+/* Owner, 2026-12-10: a Scratch that comes from the waiter-QR review (now or
+   saved for later) never asks to rate the restaurant again afterwards. */
+{
+  let fromQrReview = false;
+  const sm = S.scratch.mount;
+  S.scratch.mount = function (el, p) { fromQrReview = !!(p && p.place); return sm.call(this, el, p); };
+  const qm = S.question.mount;
+  S.question.mount = function (el, p) {
+    const r = qm.call(this, el, p);
+    if (fromQrReview) {
+      const drop = () => el.querySelectorAll('[data-go="review"]').forEach(b => b.remove());
+      drop(); new MutationObserver(drop).observe(el, { childList: true, subtree: true });
+    }
+    return r;
+  };
+}
+
+/* ============================================================
+   One kind of points, clear rules, one typeface (owner, 2026-12-10).
+   · Only XP. It is earned by scanning a QR (verified visit), rating the
+     waiter, reviewing the restaurant, completing missions and completing
+     a restaurant Passport. The old "Points" are gone: answers and Scratch
+     prizes no longer give points, and mission rewards in Points became XP.
+   · Short "how it works" for XP, Status, streak, protectors, missions,
+     Passport and Scratch: one sheet, plus a two-line summary on each screen.
+   · Scratch prizes always fit on the card (bigger card, text that shrinks).
+   ============================================================ */
+
+/* ---------- Only XP ---------- */
+Points.add = function () { /* no second currency: see XP */ };
+MISSIONS.forEach(m => { if (m.rewardPoints) { m.xp = m.rewardPoints; m.reward = `+${fmt.int(m.rewardPoints)} XP`; delete m.rewardPoints; } });
+{ const i = REWARD_POOL.findIndex(p => p.kind === 'points'); if (i >= 0) REWARD_POOL.splice(i, 1); }
+/* Completing a restaurant Passport gives XP too. */
+{
+  const orig = CheckIn.verify;
+  CheckIn.verify = function (qr, mode) {
+    const res = orig.call(this, qr, mode);
+    if (res && res.passportComplete) {
+      const lv = Status.add(CONFIG.passportXp);
+      Store.update(s => { if (s.xpLog[0]) s.xpLog[0].why = `Passport · ${res.r.name}`; });
+      res.xp += CONFIG.passportXp; res.after = { xp: Store.state.statusScore, tier: Status.tier() }; res.leveled = res.leveled || lv;
+    }
+    return res;
+  };
+}
+
+/* ---------- How it works ---------- */
+const HOW = [
+  ['sparkle', X('XP', 'XP'), X('Your only points. You earn them by scanning the QR, rating the waiter, reviewing the restaurant, completing missions and Passports.', 'Tus únicos puntos. Los ganas al escanear el QR, calificar al mesero, hacer la review del restaurante y completar misiones y Pasaportes.'), 'status'],
+  ['gem', X('Status', 'Status'), X('Your level, made with XP: Starter → Explorer → Insider → Elite → Signature. Higher level, better rewards.', 'Tu nivel, hecho con XP: Starter → Explorer → Insider → Elite → Signature. Más nivel, mejores premios.'), 'status'],
+  ['flame', X('Streak', 'Racha'), X('Days in a row using Scratchy. One 10-second thing a day keeps it alive.', 'Días seguidos usando Scratchy. Una cosa de 10 segundos al día la mantiene viva.'), 'streak'],
+  ['snow', X('Streak protector', 'Protector de racha'), X('If you miss a day, it saves your streak on its own. Scan after a purchase each week to build one (3 weeks = 1), or buy it.', 'Si un día se te pasa, salva tu racha solo. Escanea después de una compra cada semana para armar uno (3 semanas = 1), o cómpralo.'), 'streak'],
+  ['target', X('Missions', 'Misiones'), X('Short goals, like trying a new place. Complete them for XP and, in some, a Scratch.', 'Retos cortos, como probar un lugar nuevo. Al completarlos ganas XP y, en algunos, un Scratch.'), 'missions'],
+  ['passport', X('Passport', 'Pasaporte'), X('Each restaurant has one. Visit all its branches to complete it: +300 XP and a prize.', 'Cada restaurante tiene uno. Visita todas sus sedes para completarlo: +300 XP y un premio.'), 'passport'],
+  ['ticket', X('Scratch', 'Scratch'), X('Your prize card. Every verified visit gives you one. Scratch it now or save it for 7 days.', 'Tu tarjeta de premio. Cada visita verificada te da una. Hazla ya o guárdala por 7 días.'), null],
+];
+function howSheet(focus) {
+  App.sheet(`<div class="how">
+    <span class="kicker gold">${t('How Scratchy works', 'Cómo funciona Scratchy')}</span>
+    <h2 class="display h-md">${t('Everything in one minute', 'Todo en un minuto')}</h2>
+    <div class="how-list">${HOW.map(([ic, k, d, r], i) => `<div class="how-row ${focus === i ? 'on' : ''}"><span class="how-ico">${I(ic, 18)}</span><span class="grow stack" style="gap:2px"><b>${bi(k)}</b><span class="small muted">${bi(d)}</span></span></div>`).join('')}</div>
+    <button class="btn btn-gold btn-block" data-close>${t('Got it', 'Entendido')}</button></div>`);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-how]'); if (!b) return; e.preventDefault(); howSheet(b.dataset.how === '' ? null : +b.dataset.how); });
+/* A two-line summary at the top of a screen, with a link to the whole sheet. */
+const howBox = (ids) => `<div class="how-box">${ids.map(i => `<div class="how-mini"><span class="how-ico sm">${I(HOW[i][0], 14)}</span><span class="small"><b>${bi(HOW[i][1])}:</b> ${bi(HOW[i][2])}</span></div>`).join('')}<button class="link small" data-how="">${t('How does it all work?', '¿Cómo funciona todo?')}</button></div>`;
+const afterFirst = (h, marker, add) => { const a = h.indexOf(marker); if (a < 0) return h; const b = h.indexOf('</div>', h.indexOf('</div>', a) + 1) + 6; return h.slice(0, b) + add + h.slice(b); };
+{
+  const orig = S.streak.render;
+  S.streak.render = function (p) { const h = orig.call(this, p), a = h.indexOf('<div class="sk-hero'); if (a < 0) return howBox([2, 3]) + h; return h.slice(0, a) + howBox([2, 3]) + h.slice(a); };
+}
+{
+  const orig = S.missions.render;
+  S.missions.render = function (p) { const h = orig.call(this, p), a = h.indexOf('<section class="stack">'); return a < 0 ? h + howBox([4, 0]) : h.slice(0, a) + howBox([4, 0]) + h.slice(a); };
+}
+if (S.status) {
+  const orig = S.status.render;
+  S.status.render = function (p) { const h = orig.call(this, p), a = h.indexOf('<section'); return a < 0 ? h + howBox([0, 1]) : h.slice(0, a) + howBox([0, 1]) + h.slice(a); };
+}
+{
+  const orig = S.home.render;
+  S.home.render = function () {
+    const h = orig.call(this), link = `<button class="how-home" data-how="">${I('info', 15)}<span class="grow" style="text-align:left">${t('How it works: XP, streaks, missions', 'Cómo funciona: XP, rachas, misiones')}</span>${I('chevron', 14)}</button>`;
+    const a = h.indexOf('<button class="sk-home'); if (a < 0) return h;
+    const b = h.indexOf('</button>', a) + 9; return h.slice(0, b) + link + h.slice(b);
+  };
+}
+{
+  const orig = S.profile.render;
+  S.profile.render = function (p) { const h = orig.call(this, p), a = h.indexOf('<section class="list">'); const row = `<section class="list"><button class="list-row" data-how=""><span class="list-ico">${I('info', 20)}</span><span class="grow"><b style="font-weight:500">${t('How Scratchy works', 'Cómo funciona Scratchy')}</b><div class="tiny muted">${t('XP, Status, streaks, protectors, missions', 'XP, Status, rachas, protectores, misiones')}</div></span>${I('chevron', 16)}</button></section>`; return a < 0 ? h + row : h.slice(0, a) + row + h.slice(a); };
+}
+
+/* ---------- Scratch prizes always fit ---------- */
+function fitPrizes(root = document) {
+  root.querySelectorAll('.ticket .prize-amount').forEach(el => {
+    const box = el.closest('.prize'); if (!box || !box.clientWidth) return;
+    el.style.removeProperty('font-size');
+    const base = parseFloat(getComputedStyle(el).fontSize) || 40;
+    const parts = () => [...box.children].filter(c => getComputedStyle(c).position !== 'absolute');
+    const fits = fs => { const cs = getComputedStyle(box), gap = parseFloat(cs.rowGap) || 0, pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      const h = parts().reduce((a, c) => a + c.offsetHeight, 0) + gap * (parts().length - 1) + pad;
+      return el.scrollWidth <= el.clientWidth + 1 && h <= box.clientHeight && el.offsetHeight <= fs * 1.12 * 2; };
+    let fs = base;
+    for (let k = 0; k < 40 && !fits(fs) && fs > 14; k++) { fs -= 2; el.style.setProperty('font-size', fs + 'px', 'important'); }
+  });
+}
+new MutationObserver(muts => { if (muts.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches('.ticket, .screen, .flow, .scratch-stage') || n.querySelector && n.querySelector('.ticket'))) || (m.type === 'characterData' && m.target.parentNode && m.target.parentNode.closest && m.target.parentNode.closest('.prize-amount')))) requestAnimationFrame(() => { fitPrizes(); setTimeout(fitPrizes, 120); }); })
+  .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+window.addEventListener('resize', () => fitPrizes());
+
+/* Level names are never translated. */
+CONFIG.tiers.forEach(x => { ES[x.name] = x.name; ES[x.name.toUpperCase()] = x.name.toUpperCase(); });
+
+/* ---------- Spanish: nothing left in English (owner, 2026-12-10) ---------- */
+Object.assign(ES, {
+  'Helps Scratchy learn your taste': 'Ayuda a Scratchy a conocer tus gustos', 'Saved': 'Guardado', 'Preference saved': 'Preferencia guardada',
+  'Couple Sushi Experience': 'Experiencia de sushi en pareja', 'Food Explorer': 'Explorador gastronómico', 'Visit 3 different cuisines.': 'Visita 3 cocinas diferentes.',
+  'Visit restaurants in 4 neighborhoods.': 'Visita restaurantes en 4 barrios.', "Complete one restaurant's Passport.": 'Completa el Pasaporte de un restaurante.',
+  'Each mission is a small goal. Complete it to earn XP and, in some, a Scratch.': 'Cada misión es un reto corto. Complétala para ganar XP y, en algunas, un Scratch.',
+  'CHECK IN': 'REGISTRAR VISITA', 'Check in': 'Registrar visita', 'Check in Duo': 'Registrar visita Duo', 'QR check-in': 'Registro con QR',
+  'Find your next place.': 'Encuentra tu próximo lugar.', 'Each branch has its own QR. It verifies the visit.': 'Cada sede tiene su propio QR. Verifica la visita.',
+  'Unlocked by a verified visit, mission or Passport.': 'Se desbloquea con una visita verificada, una misión o un Pasaporte.',
+  'The only points: from QR scans, ratings, reviews, missions and Passports.': 'Los únicos puntos: por escanear QR, calificar, hacer reviews, misiones y Pasaportes.',
+  'Best smash burger in Zona T. The fries are dangerous.': 'La mejor smash burger de la Zona T. Las papas son peligrosas.',
+  'Fast, warm service and a great playlist.': 'Atención rápida y cálida, y muy buena música.', 'Loved the shake. A bit loud on Fridays.': 'Me encantó la malteada. Algo ruidoso los viernes.',
+  'just unlocked': 'acaba de desbloquear',
+  'Scratchy Status comes from real customer experience: ratings after each Scratch, visits, Passport activity and Missions. A plan unlocks features; it never guarantees a high Status. If the experience drops, Status can fall.': 'El Scratchy Status sale de la experiencia real de los clientes: calificaciones después de cada Scratch, visitas, Pasaportes y misiones. Un plan desbloquea funciones, nunca garantiza un Status alto. Si la experiencia baja, el Status puede caer.',
+  'How Status works': 'Cómo funciona el Status', 'Duo check-in': 'Registrar visita Duo', 'Crew check-in': 'Registrar visita Crew',
+  'Reward types, values and expiration dates are placeholders. Balance rewards are added to your Scratchy Balance right away.': 'Los tipos de premio, valores y fechas de vencimiento son de ejemplo.',
+  'Each branch has its own Scratchy QR. Rewards, number of branches and what completing a Passport unlocks are not final.': 'Cada sede tiene su propio QR de Scratchy. Los premios, el número de sedes y lo que desbloquea un Pasaporte no son definitivos.',
+  'You earn XP when they complete their first visit. Demo values.': 'Ganas XP cuando hacen su primera visita. Valores de demo.', 'First visit done': 'Primera visita hecha',
+  'Simulate: Carlos joins with your code': 'Simular: Carlos entra con tu código', 'Referral activity appears on Live. You can turn this off in Privacy.': 'Tus invitaciones no se publican en ningún lado.',
+  'One check-in per visit. Earn XP and unlock a Scratch.': 'Un registro por visita. Ganas XP y desbloqueas un Scratch.',
+  'Three demo workspaces: independent, mid-market and enterprise': 'Tres espacios de demo: independiente, mediano y empresa', 'Your locations · unique QR': 'Tus sedes · QR único',
+  'Each QR verifies a visit at that branch and unlocks a Scratch. It never pays out a prize by itself.': 'Cada QR verifica una visita en esa sede y desbloquea un Scratch. Nunca entrega un premio por sí solo.',
+  '⭐ High rated by Scratchy users': '⭐ Muy bien calificado en Scratchy', 'Restaurant or sponsor': 'Restaurante o patrocinador', 'All my rewards': 'Todos mis premios',
+  'you@restaurant.com': 'tu@restaurante.com', 'Got it': 'Entendido', 'Cookie Jar': 'Alcancía',
+});
+RULES.push(
+  [/^\/ (\d+) locations visited$/, (m, n) => `/ ${n} sedes visitadas`], [/^Visited (\w+ \d+)$/, (m, d) => `Visitado el ${d}`],
+  [/^(\d+)d ago$/, (m, n) => `hace ${n} d`], [/^(\d+)w ago$/, (m, n) => `hace ${n} sem`],
+  [/^(.+) Passport$/, (m, r) => `Pasaporte ${r}`],
+  [/^Reward: (.+)$/, (m, r) => `Premio: ${tr(r)}`],
+  [/^(\d+) more locations? to unlock your reward\.$/, (m, n) => `Faltan ${n} sedes para desbloquear tu premio.`],
+  [/^Won (\w+ \d+)$/, (m, d) => `Ganado el ${d}`], [/^Expires (\w+ \d+) \(demo\)$/, (m, d) => `Vence el ${d} (demo)`],
+  [/^YOU'RE (\d+) VISITS? AWAY$/, (m, n) => `TE FALTA${n === '1' ? '' : 'N'} ${n} VISITA${n === '1' ? '' : 'S'}`],
+  [/^(\d+)\/(\d+) locations$/, (m, a, b) => `${a}/${b} sedes`],
+  [/^🎯 You're close to completing (.+)$/, (m, r) => `🎯 Estás cerca de completar ${tr(r)}`],
+  [/^Demo: this visit levels me up(.*)$/, (m, r) => `Demo: esta visita me sube de nivel${r}`],
+);
+/* Words that stay English inside longer phrases. Brand words (Scratch, Status, levels) are never touched. */
+const esPost = r => r.replace(/PUZZLE HOURS?/g, m => m.endsWith('S') ? 'HORAS PUZZLE' : 'HORA PUZZLE').replace(/Puzzle Hours/g, 'Horas Puzzle').replace(/Puzzle Hour/g, 'Hora Puzzle')
+      .replace(/Puzzle Boosts/g, 'Impulsos Puzzle').replace(/Puzzle Boost/g, 'Impulso Puzzle').replace(/(\d+%) OFF\b/g, '$1 de descuento').replace(/\bSCAN\b/g, 'ESCANEO').replace(/\bCHECK IN\b/g, 'REGISTRO').replace(/hacer check in/gi, m => m[0] === 'H' ? 'HACER EL REGISTRO' : 'hacer el registro').replace(/\bel Scan\b/g, 'el escáner');
+{
+  const orig = tr;
+  tr = function (s) { const r = orig(s); return I18N.lang === 'es' && typeof r === 'string' ? esPost(r) : r; };
+  /* Phrases with their own Spanish (data-es) get the same clean-up. */
+  const node = I18N.node.bind(I18N);
+  I18N.node = function (n) {
+    node(n);
+    if (this.lang !== 'es' || !n.nodeValue || !/[A-Za-z]/.test(n.nodeValue)) return;
+    const p = n.parentNode; if (p && p.closest && p.closest('script,style,.lang-switch')) return;
+    const v = esPost(n.nodeValue); if (v !== n.nodeValue) { if (n.__es !== n.nodeValue) n.__en = n.nodeValue; n.nodeValue = v; n.__es = v; }
+  };
+}
+Object.assign(ES, { 'Exclusive experience': 'Experiencia exclusiva', "Chef's table for two": 'Mesa del chef para dos', 'Exclusive Experience': 'Experiencia exclusiva', 'Puzzle piece': 'Pieza de Puzzle' });
+
+/* =====================================================================
+   Scratchy own icons (owner, 2026-12-10): "no vamos a volver a usar emojis,
+   usemos nuestros propios iconos". Every emoji in the app is drawn with
+   Scratchy line icons (same 24px grid and stroke as I()), with one gold
+   accent (.ac) for brand personality. Emojis still written in data or copy
+   are swapped for these icons in the page; unknown ones are removed.
+   ===================================================================== */
+I.add({
+  party: '<circle class="ac" cx="18.5" cy="4.5" r="1.4"/><circle class="ac" cx="11" cy="3.8" r="1"/><circle class="ac" cx="20.2" cy="9" r="1"/><path d="M4 20l4.6-11.2 6.6 6.6z"/><path d="M6.4 14.5l3.1 3.1M12.6 6.6c.8-1.6 2.3-2.1 3.6-1.6M16.6 11.4c1.4-.7 2.8-.4 3.5.6"/>',
+  couple: '<path class="ac" d="M12 11.2c-.8-.9-2.3-.2-1.8.9L12 13.8l1.8-1.7c.5-1.1-1-1.8-1.8-.9z"/><circle cx="7.5" cy="7.5" r="2.6"/><circle cx="16.5" cy="7.5" r="2.6"/><path d="M3 19.5c0-3 2-5.2 4.5-5.2 1.6 0 2.9.8 3.6 2M21 19.5c0-3-2-5.2-4.5-5.2-1.6 0-2.9.8-3.6 2"/>',
+  family: '<circle class="ac" cx="12" cy="12.5" r="1.9"/><circle cx="7.5" cy="6.5" r="2.3"/><circle cx="16.5" cy="6.5" r="2.3"/><circle cx="12" cy="12.5" r="1.9"/><path d="M3.5 19.5V17c0-2.3 1.8-4.2 4-4.2M20.5 19.5V17c0-2.3-1.8-4.2-4-4.2M9 20.5v-1c0-1.7 1.3-3 3-3s3 1.3 3 3v1"/>',
+  faceLove: '<path class="ac" d="M9 8.6c-.8-.9-2.3-.2-1.8.9L9 11.2l1.8-1.7c.5-1.1-1-1.8-1.8-.9zM15 8.6c-.8-.9-2.3-.2-1.8.9l1.8 1.7 1.8-1.7c.5-1.1-1-1.8-1.8-.9z"/><circle cx="12" cy="12" r="8.6"/><path d="M8 14.2c1 1.8 2.4 2.7 4 2.7s3-.9 4-2.7"/>',
+  faceHmm: '<circle class="ac" cx="17.6" cy="6.4" r="1.3"/><circle cx="12" cy="12" r="8.6"/><path d="M9 10.2h.01M15 10.2h.01" stroke-width="2.6"/><path d="M9 15.6l6-1.3M7.6 7.4l2.4.4"/>',
+  faceNo: '<circle cx="12" cy="12" r="8.6"/><path d="M9 10.2h.01M15 10.2h.01" stroke-width="2.6"/><path d="M8.6 16.6c1-1.3 2.2-1.9 3.4-1.9s2.4.6 3.4 1.9"/>',
+  faceMeh: '<circle cx="12" cy="12" r="8.6"/><path d="M9 10.2h.01M15 10.2h.01" stroke-width="2.6"/><path d="M9 15.2h6"/>',
+  faceYum: '<path class="ac" d="M13.2 15.4c0 1.7.8 2.6 1.6 2.6s1.5-.9 1.2-2.4z"/><circle cx="12" cy="12" r="8.6"/><path d="M7.8 10c.6-.8 1.8-.8 2.4 0M13.8 10c.6-.8 1.8-.8 2.4 0M8 13.6c1 1.8 2.4 2.7 4 2.7s3-.9 4-2.7"/>',
+  thumbUp: '<path class="ac" d="M4.5 11h2.5v8.5H4.5z"/><path d="M4.5 11h2.5v8.5H4.5zM7 11l3.4-6.5c1.3 0 2.3 1.1 2 2.4l-.7 3.1H18a2 2 0 012 2.3l-1 5.6a2 2 0 01-2 1.6H7"/>',
+  thumbDown: '<g transform="rotate(180 12 12)"><path class="ac" d="M4.5 11h2.5v8.5H4.5z"/><path d="M4.5 11h2.5v8.5H4.5zM7 11l3.4-6.5c1.3 0 2.3 1.1 2 2.4l-.7 3.1H18a2 2 0 012 2.3l-1 5.6a2 2 0 01-2 1.6H7"/></g>',
+  salad: '<path class="ac" d="M10.4 9.6c.8-1.7 2.4-2.2 3.5-1.7-.4 1.5-1.9 2.4-3.5 1.7z"/><path d="M3.5 12h17a8.5 7 0 01-17 0z"/><path d="M7.5 12c-.4-2.4 1-4.3 3-4.4M15.5 12c.4-1.6 1.8-2.6 3.2-2.4M9.5 19.5h5"/>',
+  steak: '<circle class="ac" cx="14" cy="11" r="2.1"/><path d="M5 9.5C6 5.8 10 4 13.5 5c3.8 1.1 6.5 4.6 5.6 8.3-.7 3-3.6 5.7-7.6 5.7-3.3 0-6.5-1.8-6.9-4.6-.2-1.8.7-3 .4-4.9z"/><circle cx="14" cy="11" r="2.1"/>',
+  cocktail: '<path class="ac" d="M7.6 8h8.8L12 12.6z"/><path d="M4.5 5h15L12 13zM12 13v6.5M8.5 19.5h7M16 5l2.5-2"/>',
+  wine: '<path class="ac" d="M8.3 7.6h7.4a3.7 3.7 0 01-7.4 0z"/><path d="M8 3.5h8v4a4 4 0 01-8 0zM12 11.5v8M8.5 19.5h7"/>',
+  cheers: '<circle class="ac" cx="12" cy="3.2" r="1.1"/><path d="M4.3 5.6l5-1 1 5a2.6 2.6 0 01-5 1zM7.9 11l1 6M6.7 17.3l3.6-.7M19.7 5.6l-5-1-1 5a2.6 2.6 0 005 1zM16.1 11l-1 6M17.3 17.3l-3.6-.7"/>',
+  bowl: '<path class="ac" d="M6.2 11.5c.6-1.6 2-2.4 3.4-2.4s2.9.8 3.4 2.4z"/><path d="M3.5 11.5h17a8.5 7.5 0 01-17 0zM9 19.5h6M14 11.5L19.5 4M11.2 11.5l4.4-7.6"/>',
+  pot: '<path d="M4.5 10h15v6.5a3 3 0 01-3 3h-9a3 3 0 01-3-3zM2.5 11.5h2M19.5 11.5h2M8 10c0-1.4 1.8-2.5 4-2.5s4 1.1 4 2.5M10 5.5c-.5-.8.5-1.3 0-2M14 5.5c-.5-.8.5-1.3 0-2"/>',
+  arepa: '<ellipse class="ac" cx="12" cy="12.5" rx="4" ry="2.2"/><ellipse cx="12" cy="12.5" rx="8.5" ry="6.5"/><path d="M7.6 10.4l1.4 1.4M14.6 9.6l1.4 1.4M15 14.4l1.4 1.4M8.4 14.6l1.4 1.4"/>',
+  cake: '<path class="ac" d="M12 3.6c1.3 1.5 1.6 2.6 1 3.5-.5.7-1.5.7-2 0-.6-.9-.3-2 1-3.5z"/><path d="M4.5 12.5h15v7h-15zM4.5 15.6c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 1.5-.4 1.5-.4M12 12.5V9"/>',
+  plate: '<circle class="ac" cx="12.5" cy="12" r="2.2"/><circle cx="12.5" cy="12" r="5"/><path d="M3.5 4v5a1.5 1.5 0 003 0V4M5 9v11M20.5 4c-1.6 1-2.5 3-2.5 6h2.5v10"/>',
+  croissant: '<path d="M3.5 14c1.5-5 5-8 8.5-8s7 3 8.5 8c-1.8.4-3.2-.4-4-1.6-.8 2.3-2.6 3.6-4.5 3.6s-3.7-1.3-4.5-3.6c-.8 1.2-2.2 2-4 1.6zM10 6.5l1 8.5M14 6.5l-1 8.5"/>',
+  lemon: '<path class="ac" d="M9 12a3.5 3.5 0 013.5-3.5"/><path d="M5 12c0-4 3.5-7 8-7 2 0 3.5.6 4.5 1.5L19 6l-.5 1.5c.9 1 1.5 2.5 1.5 4.5 0 4.5-3 8-7 8-2 0-3.5-.6-4.5-1.5L5 19l.5-1.5C4.6 16.5 5 14 5 12z"/>',
+  pancake: '<path class="ac" d="M10 7.6h4v2.2h-4z"/><ellipse cx="12" cy="9" rx="8" ry="2.5"/><path d="M4 9v3c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5V9M4 12v3c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-3"/>',
+  chocolate: '<path class="ac" d="M12 14.5h6v6h-6z"/><rect x="6" y="3.5" width="12" height="17" rx="1.5"/><path d="M6 9h12M6 14.5h12M12 3.5v17"/>',
+  icecream: '<circle class="ac" cx="12" cy="5.6" r="1.4"/><path d="M8 11.5L12 21l4-9.5M7.5 11.5a4.5 4.5 0 119 0z"/>',
+  strawberry: '<path d="M12 8c4 0 7 1.5 7 4.5S15.5 21 12 21s-7-5.5-7-8.5S8 8 12 8zM9 4.5L12 8l3-3.5M12 8V3.5"/><path d="M10 12h.01M14 12h.01M12 15h.01M10 17.5h.01M14 17.5h.01" stroke-width="2.2"/>',
+  cookie: '<circle class="ac" cx="9" cy="9" r="1.3"/><circle class="ac" cx="14.6" cy="10.4" r="1.3"/><circle class="ac" cx="10.4" cy="15" r="1.3"/><circle class="ac" cx="15.6" cy="15.6" r="1"/><circle cx="12" cy="12" r="8.5"/>',
+  chili: '<path d="M17 8c-3 1-4 4-6 7s-4.5 4.5-7.5 5c4 1 9.5-.5 12.5-4.5 1.6-2.2 2-5 1-7.5zM17 8c.5-1.5 1.5-2.5 3-3M15.5 7.5c.5.5 2 .8 3 .3"/>',
+  onion: '<path d="M12 4c-1 3-6 5-6 10a6 6 0 0012 0c0-5-5-7-6-10zM12 9c-1.5 2-2.5 4-2.5 6.5S10.6 20 12 20M12 9c1.5 2 2.5 4 2.5 6.5S13.4 20 12 20"/>',
+  mushroom: '<circle class="ac" cx="9" cy="8.6" r="1.2"/><circle class="ac" cx="14.6" cy="7.6" r="1"/><path d="M3.5 12a8.5 7 0 0117 0zM9.5 12v6a2.5 2.5 0 005 0v-6"/>',
+  olive: '<circle class="ac" cx="10.6" cy="14.2" r="1.8"/><ellipse cx="10.6" cy="14.2" rx="5" ry="6" transform="rotate(-25 10.6 14.2)"/><path d="M13.4 8.2c1-2.5 3-4 5.5-4.5"/>',
+  fries: '<path class="ac" d="M6.3 12h11.4l-1.2 8H7.5z"/><path d="M6 10h12l-1.5 10h-9zM8 10V4.5M10.5 10V3.5M13.5 10V4M16 10V5"/>',
+  egg: '<path d="M12 3.5c3.5 0 6.5 5.5 6.5 10a6.5 6.5 0 01-13 0c0-4.5 3-10 6.5-10z"/>',
+  friedegg: '<circle class="ac" cx="10" cy="12" r="2.4"/><circle cx="10" cy="12" r="6.8"/><path d="M16.8 12h4.7"/>',
+  milk: '<path class="ac" d="M7 13h10v6.5H7z"/><path d="M8.5 3.5h7v3l2 3.5v10.5h-11V10l2-3.5zM6.5 10h11"/>',
+  peanut: '<path d="M10 11.5A4 4 0 1114 11.5 4.5 4.5 0 1110 11.5z"/><path d="M10.6 7.2h.01M13.2 6.6h.01M10.4 15.6h.01M13.6 16.4h.01" stroke-width="2"/>',
+  nut: '<path class="ac" d="M5 10.5c0-2.5 3-4.5 7-4.5s7 2 7 4.5z"/><path d="M5 10.5c0-2.5 3-4.5 7-4.5s7 2 7 4.5zM6 10.5c0 5 3 9 6 10 3-1 6-5 6-10M12 6V3.5"/>',
+  shrimp: '<circle class="ac" cx="15.4" cy="8.6" r="1.1"/><path d="M18 6c-6-1-12 2-12 8 0 3 2 5 5 5 2 0 3-1 3-2.5S13 14 11.5 14M18 6c1 2 .5 4-1 5.5M6.6 18.4L4 20.5M6 15.5l-2.5.5"/>',
+  fish: '<circle class="ac" cx="15.6" cy="11" r="1.2"/><path d="M5.5 12c2.3-3.8 5.6-5.5 8.5-5.5 3.3 0 5.6 2.5 7 5.5-1.4 3-3.7 5.5-7 5.5-2.9 0-6.2-1.7-8.5-5.5zM5.5 12L2.5 8.5v7z"/>',
+  wheat: '<path d="M12 21V5.5M12 9c-2.2 0-3.5-1.3-3.5-3.5 2.2 0 3.5 1.3 3.5 3.5zM12 9c2.2 0 3.5-1.3 3.5-3.5-2.2 0-3.5 1.3-3.5 3.5zM12 13.5c-2.2 0-3.5-1.3-3.5-3.5 2.2 0 3.5 1.3 3.5 3.5zM12 13.5c2.2 0 3.5-1.3 3.5-3.5-2.2 0-3.5 1.3-3.5 3.5zM12 18c-2.2 0-3.5-1.3-3.5-3.5 2.2 0 3.5 1.3 3.5 3.5zM12 18c2.2 0 3.5-1.3 3.5-3.5-2.2 0-3.5 1.3-3.5 3.5z"/>',
+  beans: '<ellipse cx="8.5" cy="12" rx="3.5" ry="6" transform="rotate(-15 8.5 12)"/><ellipse cx="15.5" cy="12" rx="3.5" ry="6" transform="rotate(15 15.5 12)"/><path d="M8 9c.6 1 .6 2.4 0 3.6M16 9c-.6 1-.6 2.4 0 3.6"/>',
+  broccoli: '<path class="ac" d="M10 14h4l-.8 6.5h-2.4z"/><path d="M9.5 14l1 6.5h3l1-6.5M7 14a3 3 0 01-.5-6 3.5 3.5 0 016.5-2.5A3.3 3.3 0 0118 8a3 3 0 01-1 6z"/>',
+  sprout: '<path class="ac" d="M12 13.5c0-3.3 2.3-5.5 6.5-5.5 0 3.6-2.5 5.5-6.5 5.5z"/><path d="M12 20.5V11M12 11C12 7.5 9.5 5 5.5 5c0 3.8 2.5 6 6.5 6zM12 13.5c0-3.3 2.3-5.5 6.5-5.5 0 3.6-2.5 5.5-6.5 5.5z"/>',
+  pig: '<ellipse class="ac" cx="12" cy="14.6" rx="2.6" ry="1.9"/><ellipse cx="12" cy="13" rx="7.5" ry="6"/><path d="M6.5 8.5L5.5 5l3 2M17.5 8.5l1-3.5-3 2"/><ellipse cx="12" cy="14.6" rx="2.6" ry="1.9"/><path d="M9 11h.01M15 11h.01" stroke-width="2"/>',
+  candy: '<rect class="ac" x="8" y="8.5" width="8" height="7" rx="3.5"/><rect x="8" y="8.5" width="8" height="7" rx="3.5"/><path d="M8 12L3.5 8.5v7zM16 12l4.5-3.5v7z"/>',
+  moon: '<path class="ac" d="M17.6 9.2l.6 1.4 1.5.1-1.1 1 .3 1.5-1.3-.8-1.3.8.3-1.5-1.1-1 1.5-.1z"/><path d="M14.5 4.2a8 8 0 100 15.6 6.8 6.8 0 010-15.6z"/>',
+  candle: '<path class="ac" d="M12 2.8c1.3 1.5 1.6 2.6 1 3.5-.5.7-1.5.7-2 0-.6-.9-.3-2 1-3.5z"/><rect x="9" y="10" width="6" height="10.5" rx="1"/><path d="M12 10V8"/>',
+  spa: '<path class="ac" d="M12 17c-1.4-1.6-2-3.3-2-5s.6-3.4 2-5c1.4 1.6 2 3.3 2 5s-.6 3.4-2 5z"/><path d="M12 19c-4 0-7.5-2-8.5-5.5 2.5-.5 5 0 6.5 1.5M12 19c4 0 7.5-2 8.5-5.5-2.5-.5-5 0-6.5 1.5M12 19c-2-2-3-4.5-3-7s1-5 3-7c2 2 3 4.5 3 7s-1 5-3 7z"/>',
+  fresh: '<circle class="ac" cx="12" cy="12" r="3"/><path d="M12 3l2.2 2 2.9-.5.9 2.8 2.7 1.3-.9 2.8.9 2.8-2.7 1.3-.9 2.8-2.9-.5L12 21l-2.2-2-2.9.5-.9-2.8-2.7-1.3.9-2.8-.9-2.8 2.7-1.3.9-2.8 2.9.5z"/>',
+  bag: '<path class="ac" d="M6.6 14h10.8l-.5 6.5H7.1z"/><path d="M5 8h14l-1 12.5H6zM9 10V6.5a3 3 0 016 0V10"/>',
+  mic: '<rect class="ac" x="9" y="3.5" width="6" height="10" rx="3"/><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5v3M9 20.5h6"/>',
+  basket: '<path d="M3.5 10h17l-2 9.5h-13zM7.5 10l3-6M16.5 10l-3-6M9 13.5v3M12 13.5v3M15 13.5v3"/>',
+  tree: '<path class="ac" d="M9 16h6c2.5 0 4.5-1.9 4.5-4.2 0-.7-.2-1.4-.5-2H5c-.3.6-.5 1.3-.5 2C4.5 14.1 6.5 16 9 16z"/><path d="M12 21v-5M12 3c-3 0-5.5 2.5-5.5 5.5-1.5.8-2 2-2 3.3 0 2.3 2 4.2 4.5 4.2h6c2.5 0 4.5-1.9 4.5-4.2 0-1.3-.6-2.5-2-3.3C17.5 5.5 15 3 12 3z"/>',
+  city: '<circle class="ac" cx="19" cy="5.5" r="1.7"/><path d="M3.5 20.5h17M5 20.5V10h5v10.5M10 20.5V5h6v10.5M16 20.5v-7h3.5v7M12 8h2M12 11h2M12 14h2M7 13h1"/>',
+  book: '<path d="M4 5.5c2.5-1 5.5-1 8 .5v14c-2.5-1.5-5.5-1.5-8-.5zM20 5.5c-2.5-1-5.5-1-8 .5v14c2.5-1.5 5.5-1.5 8-.5z"/>',
+  handshake: '<path d="M2.5 9.5l3-3 4 1.5 2.5-1.5 3.5 1 3.5-.5 2.5 3M5.5 12.5l5 5c.7.7 1.8.7 2.4 0 .7-.7.7-1.8 0-2.4M12.6 15.8l1.2 1.2c.7.7 1.8.7 2.4 0 .7-.7.7-1.8 0-2.4l-2.8-2.8M15.8 15.2l.8.8c.7.7 1.8.7 2.4 0 .7-.7.7-1.8 0-2.4L21.5 11.5M12 7.6l-3 3c-.6.6-.6 1.5 0 2.1.6.6 1.5.6 2.1 0l2-2"/>',
+  sun: '<circle class="ac" cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+  briefcase: '<path class="ac" d="M10.5 11.5h3v2h-3z"/><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5v-2A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5v2M3.5 12.5h17"/>',
+  puzzle: '<path class="ac" d="M12.8 7a2.3 2.3 0 00-4.6 0z"/><path d="M5 7h3.2a2.3 2.3 0 014.6 0H16v3.4a2.3 2.3 0 010 4.6V19H5v-3.6a2.3 2.3 0 000-4.6z"/>',
+  okHands: '<circle class="ac" cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/>',
+});
+
+const Emo = (() => {
+  /* Emoji → Scratchy icon. Anything not listed is removed. */
+  const MAP = {
+    '🔥': 'flame', '🎉': 'party', '🙌': 'okHands', '✨': 'sparkle', '📍': 'pin', '🎟': 'ticket', '👯': 'users', '❤': 'heart', '🥹': 'faceLove',
+    '🍣': 'sushi', '🥗': 'salad', '🍕': 'pizza', '🌮': 'taco', '☕': 'cup', '🥩': 'steak', '🍸': 'cocktail', '⚡': 'bolt', '🍔': 'burger',
+    '🍝': 'bowl', '🍜': 'bowl', '🍲': 'pot', '👤': 'user', '😋': 'faceYum', '💰': 'coin', '🍷': 'wine', '⭐': 'star', '🎂': 'cake', '🍰': 'cake',
+    '🧩': 'puzzle', '💑': 'couple', '🎯': 'target', '🫓': 'arepa', '🦐': 'shrimp', '👩': 'user', '👨': 'user', '👧': 'user', '🥛': 'milk',
+    '🍽': 'plate', '🧭': 'compass', '🌱': 'sprout', '🙅': 'faceNo', '🐟': 'fish', '🥂': 'cheers', '🍻': 'cheers', '🕯': 'candle', '🎶': 'music',
+    '🎷': 'music', '🎤': 'mic', '🧖': 'spa', '🆕': 'fresh', '🌙': 'moon', '☪': 'moon', '🎁': 'gift', '🥦': 'broccoli', '🌾': 'wheat', '🐖': 'pig',
+    '🥜': 'peanut', '🌰': 'nut', '🥚': 'egg', '🫘': 'beans', '🍬': 'candy', '😍': 'faceLove', '🤔': 'faceHmm', '👍': 'thumbUp', '😐': 'faceMeh',
+    '👎': 'thumbDown', '🛂': 'passport', '📖': 'book', '🤝': 'handshake', '🛡': 'check', '☀': 'sun', '💼': 'briefcase', '🥐': 'croissant',
+    '🍋': 'lemon', '🥞': 'pancake', '🍫': 'chocolate', '🍨': 'icecream', '🍓': 'strawberry', '🍪': 'cookie', '🌿': 'leaf', '🌶': 'chili',
+    '🧅': 'onion', '🍄': 'mushroom', '🫒': 'olive', '🍟': 'fries', '🌳': 'tree', '🌃': 'city', '🍳': 'friedegg', '🧺': 'basket', '🛍': 'bag',
+    '🏆': 'trophy',
+  };
+  const FAMILY = /[\u{1F468}\u{1F469}][\u200D\uFE0F]*(?:\u200D[\u{1F466}-\u{1F469}]\uFE0F?)+/gu;
+  const FLAG = /([\u{1F1E6}-\u{1F1FF}])([\u{1F1E6}-\u{1F1FF}])/gu;
+  /* One emoji: pictographs, a few dingbats, plus their variation selector and ZWJ joins. */
+  const ONE = /(?:[\u{1F000}-\u{1FAFF}]|[\u2600-\u2604\u2607-\u26FF\u2764\u2728\u2B50\u2B06\u2705\u274C])(?:\uFE0F|\u200D(?:[\u{1F000}-\u{1FAFF}]|[\u2600-\u27BF])\uFE0F?)*\uFE0F?/gu;
+  const ANY = /[\u{1F000}-\u{1FAFF}\u2600-\u2604\u2607-\u26FF\u2764\u2728\u2B50\u2B06\u2705\u274C\uFE0F]/u;
+  const has = s => !!s && ANY.test(s);
+  const nameOf = e => MAP[[...e][0]] || null;
+  const icon = n => `<i class="bi bi-${n}" aria-hidden="true">${I(n, 24)}</i>`;
+  /* Plain-text clean-up (attributes, canvas, share text). */
+  const strip = s => typeof s !== 'string' ? s : s.replace(FLAG, (m, a, b) => String.fromCharCode(a.codePointAt(0) - 0x1F1E6 + 65, b.codePointAt(0) - 0x1F1E6 + 65)).replace(ONE, '').replace(/\uFE0F|\u200D/g, '').replace(/ {2,}/g, ' ').replace(/^\s+(?=\S)/, m => m.includes('\n') ? m : '');
+  /* Split a text node into text + icon elements. */
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'OPTION', 'TITLE']);
+  function node(n) {
+    const v = n.nodeValue, p = n.parentNode;
+    if (!p || !has(v)) return;
+    if (SKIP.has(p.nodeName) || p.closest && p.closest('svg')) { n.nodeValue = strip(v); return; }
+    /* Text set from a data-es attribute (t()) would be put back by the translator: keep that copy icon-free. */
+    if (p.dataset && p.dataset.es && has(p.dataset.es)) p.dataset.es = strip(p.dataset.es).trim();
+    const frag = document.createDocumentFragment();
+    const re = new RegExp(`${FAMILY.source}|${FLAG.source}|${ONE.source}`, 'gu');
+    let last = 0, m, any = false;
+    while ((m = re.exec(v))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(v.slice(last, m.index)));
+      const e = m[0]; let el = null;
+      if (/[\u{1F1E6}-\u{1F1FF}]/u.test(e)) {
+        el = document.createElement('i'); el.className = 'bi-flag';
+        el.textContent = strip(e);
+      } else {
+        const name = /\u200D/.test(e) && /[\u{1F468}\u{1F469}]/u.test(e) ? 'family' : nameOf(e);
+        if (name && I.has(name)) { const t = document.createElement('template'); t.innerHTML = icon(name); el = t.content.firstChild; }
+      }
+      if (el) frag.appendChild(el);
+      last = m.index + e.length; any = true;
+    }
+    if (!any) { n.nodeValue = strip(v); return; }
+    let rest = v.slice(last).replace(/[\uFE0F\u200D]/g, '');
+    if (rest) frag.appendChild(document.createTextNode(rest));
+    p.replaceChild(frag, n);
+  }
+  function attrs(el) {
+    if (!el.getAttribute) return;
+    for (const a of ['aria-label', 'placeholder', 'title', 'alt', 'value']) {
+      const v = el.getAttribute(a); if (has(v)) el.setAttribute(a, strip(v).trim());
+    }
+    if ((el.nodeName === 'INPUT' || el.nodeName === 'TEXTAREA') && has(el.value)) el.value = strip(el.value);
+  }
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) return node(root);
+    if (root.nodeType !== 1) return;
+    attrs(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    const list = []; let n;
+    while ((n = w.nextNode())) if (n.nodeType === 3 ? has(n.nodeValue) : true) list.push(n);
+    list.forEach(x => x.nodeType === 3 ? node(x) : attrs(x));
+  }
+  function start() {
+    walk(document.body);
+    new MutationObserver(muts => {
+      for (const m of muts) {
+        if (m.type === 'characterData') node(m.target);
+        else if (m.type === 'attributes') attrs(m.target);
+        else m.addedNodes.forEach(walk);
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'title', 'alt', 'value'] });
+    if (has(document.title)) document.title = strip(document.title);
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+  return { MAP, strip, has, icon, walk };
+})();
+
+/* Text that leaves the page (canvas, share, clipboard, notifications) is cleaned too. */
+(() => {
+  const C = CanvasRenderingContext2D.prototype, ft = C.fillText;
+  C.fillText = function (s, ...a) { return ft.call(this, Emo.strip(String(s)), ...a); };
+  if (navigator.share) { const sh = navigator.share.bind(navigator); navigator.share = d => sh(Object.assign({}, d, d && d.text ? { text: Emo.strip(d.text) } : {}, d && d.title ? { title: Emo.strip(d.title) } : {})); }
+  if (navigator.clipboard && navigator.clipboard.writeText) { const w = navigator.clipboard.writeText.bind(navigator.clipboard); navigator.clipboard.writeText = s => w(Emo.strip(String(s))); }
+})();
+
+/* =====================================================================
+   Welcome + "how it works" tours for S. Eater, S. Staff and S. Business,
+   and the small "?" helpers next to key features (owner, 2026-12-10 night).
+   - First a welcome screen: "Bienvenido, {name}. Ahora te explicamos
+     brevemente cómo funciona…" + "Listo". Then the slides.
+   - Eater and Staff: mandatory. Business: has "Omitir intro".
+   - Eater: after the first Scratch (see onboard2.js). Staff: first time in
+     S. Staff. Business: first time in each workspace.
+   ===================================================================== */
+const TourArt = {
+  phone(chip, ic = 'qr') { return `<div class="ta ta-scan"><div class="ta-phone"><span class="ta-qr">${I(ic, 54, 1.6)}</span><i class="ta-line"></i></div><span class="ta-chip">${I('check', 13, 2.6)} ${bi(chip)}</span></div>`; },
+  rows(rows) { return `<div class="ta ta-mis">${rows.map(([ic, l, x], i) => `<div class="ta-m" style="--d:${i * .15}s">${I(ic, 18)}<b>${bi(l)}</b><span>${bi(x)}</span></div>`).join('')}</div>`; },
+  bar(gain, tiers, on = 1) { return `<div class="ta ta-xp"><div class="ta-gain">${bi(gain)}</div><div class="ta-bar"><i></i></div><div class="ta-tiers">${tiers.map((x, i) => `<span class="${i <= on ? 'on' : ''}">${bi(x)}</span>`).join('')}</div></div>`; },
+  ticket(prize) { return `<div class="ta ta-scratch"><div class="ta-ticket"><span class="ta-prize"><small>${t('YOU WON', 'GANASTE')}</small><b>${bi(prize)}</b></span><span class="ta-foil"></span><span class="ta-finger"></span></div></div>`; },
+  stars(n, chip) { return `<div class="ta ta-stars"><b class="tas-n">${n}</b><span class="tas-row">${[0, 1, 2, 3, 4].map(i => `<i style="--d:${i * .1}s">${I('star', 26, 1.6)}</i>`).join('')}</span><span class="ta-chip">${I('heart', 13)} ${bi(chip)}</span></div>`; },
+  people(a, b, ic, chip) { return `<div class="ta ta-duo"><span class="ta-av">${ph(a, { cls: 'ta-ph' })}</span><span class="ta-heart gold">${I(ic, 24)}</span><span class="ta-av">${ph(b, { cls: 'ta-ph' })}</span><span class="ta-chip">${I(ic, 13)} ${bi(chip)}</span></div>`; },
+  chart(chip) { return `<div class="ta ta-chart"><div class="tac">${[38, 52, 44, 66, 58, 80, 96].map((h, i) => `<i style="--h:${h}%;--d:${i * .08}s"></i>`).join('')}</div><span class="ta-chip">${I('check', 13, 2.6)} ${bi(chip)}</span></div>`; },
+};
+
+const TOURS = {
+  eater: {
+    brand: 'Scratchy',
+    slides: () => {
+      const l = TOUR6.map(s => ({ t: s.t, d: s.d, ph: TOUR_PH[s.k], art: () => tourArt(s.k) }));
+      /* Owner, 2026-12-10: one more slide on experiences unlocked by Status (works the same in Duo). Demo values. */
+      l.splice(l.length - 1, 0, { t: X('Experiences with your Status', 'Experiencias con tu Status'), d: X('The higher your Status, the bigger your discount on experiences (tastings, dinners, spa). At Signature, one experience is fully free. With Duo it works the same, for both of you.', 'Mientras más Status, más descuento en experiencias (catas, cenas, spa). Al llegar a Signature, una experiencia es totalmente gratis. Con Duo funciona igual, para los dos.'), ph: 'cocktail', art: () => TourArt.rows([['sparkle', 'Explorer', '10%'], ['gift', 'Insider', '20%'], ['gem', 'Elite', '30%'], ['trophy', 'Signature', X('Free', 'Gratis')]]) });
+      return l;
+    },
+  },
+  staff: {
+    brand: 'S. Staff',
+    slides: () => [
+      { t: X('Your own QR', 'Tu QR personal'), d: X('Show it at the end of service. The guest scans it, the visit is verified and they rate you in a minute.', 'Muéstralo al final del servicio. El cliente lo escanea, su visita queda verificada y te califica en un minuto.'), ph: 'gratinRoom', art: () => TourArt.phone(X('Visit verified', 'Visita verificada')) },
+      { t: X('Your ratings', 'Tus calificaciones'), d: X('You see your stars and the good comments. Never who rated you.', 'Ves tus estrellas y los comentarios buenos. Nunca quién te calificó.'), ph: 'casaRoom', art: () => TourArt.stars('4.6', X('Very kind', 'Muy amable')) },
+      { t: X('Your Staff Status', 'Tu Status de Staff'), d: X('Good ratings add XP: Talent → Pro → Star → Legend. Each level unlocks more perks.', 'Las buenas calificaciones suman XP: Talento → Pro → Estrella → Leyenda. Cada nivel abre más beneficios.'), ph: 'room2', art: () => TourArt.bar('+15 XP', STAFF_LEVELS.map(l => l.l), 1) },
+      { t: X('Staff Scratch and perks', 'Staff Scratch y beneficios'), d: X('Good shifts give you Staff Scratch with prizes, plus discounts at restaurants and partner brands.', 'Los buenos turnos te dan Staff Scratch con premios, y tienes descuentos en restaurantes y marcas aliadas.'), ph: 'friends2', art: () => TourArt.rows([['ticket', X('Staff Scratch', 'Staff Scratch'), '×2'], ['gift', X('Meals at your restaurant', 'Comidas en tu restaurante'), '30%'], ['bag', X('Partner brands', 'Marcas aliadas'), '2x1']]) },
+      { t: X('Your reputation is yours', 'Tu reputación es tuya'), d: X('Your service record goes with you, even if you change restaurants. You decide who sees it.', 'Tu historial de atención va contigo aunque cambies de restaurante. Tú decides quién lo ve.'), ph: 'room3', art: () => TourArt.rows([['store', 'Gratin Burger', '4.6'], ['store', 'Café Lumbre', '4.5'], ['check', X('Verified reputation', 'Reputación verificada'), '4.57']]) },
+    ],
+  },
+  biz: {
+    brand: 'S. Business',
+    skip: true,
+    slides: () => [
+      { t: X('Verified visits', 'Visitas verificadas'), d: X('Guests scan the QR on the table or the waiter’s. You see how many people Scratchy brings, without guessing.', 'Los clientes escanean el QR de la mesa o del mesero. Ves cuántas personas trae Scratchy, sin adivinar.'), ph: 'gratinRoom', art: () => TourArt.chart(X('+1 verified visit', '+1 visita verificada')) },
+      { t: X('Prizes with Scratch', 'Premios con Scratch'), d: X('You choose the prizes and the monthly budget. Scratchy hands them out and you never go over.', 'Tú eliges los premios y el presupuesto del mes. Scratchy los reparte y nunca te pasas.'), ph: 'casaFries', art: () => TourArt.ticket(X('Free fries', 'Papas gratis')) },
+      { t: X('Promotions', 'Promociones'), d: X('Missions, campaigns and Puzzle Hours fill your slow hours and bring new guests.', 'Misiones, campañas y Horas Puzzle llenan tus horas flojas y traen clientes nuevos.'), ph: 'burger2', art: () => TourArt.rows([['target', X('Mission: 3 visits', 'Misión: 3 visitas'), '+38'], ['clock', X('Puzzle Hour 3–5 PM', 'Hora Puzzle 3–5 PM'), '2X'], ['megaphone', X('Summer campaign', 'Campaña de verano'), X('On', 'Activa')]]) },
+      { t: X('Ratings and team', 'Calificaciones y equipo'), d: X('See how guests rate your food, service and each waiter. Scratchy picks the waiter of the month.', 'Mira cómo califican tu comida, el servicio y a cada mesero. Scratchy elige el mesero del mes.'), ph: 'room4', art: () => TourArt.people('avLaura', 'avAndres', 'trophy', X('Waiter of the month', 'Mesero del mes')) },
+      { t: X('Guests who come back', 'Clientes que regresan'), d: X('See who comes back and who doesn’t. Send them a message, as your plan allows and always with their consent.', 'Mira quién vuelve y quién no. Escríbeles según tu plan y siempre con su permiso.'), ph: 'friends', art: () => TourArt.rows([['users', X('New (30 days)', 'Nuevos (30 días)'), '124'], ['restore', X('Not back in 1 week', 'No vuelven hace 1 semana'), '38'], ['send', X('Message sent', 'Mensaje enviado'), X('Done', 'Listo')]]) },
+      { t: X('Restaurant Status', 'Status del restaurante'), d: X('You earn XP from visits and good ratings: Fresh → Black Scratch. Your plan speeds up XP, it never buys a level.', 'Ganas XP con visitas y buenas calificaciones: Fresh → Black Scratch. Tu plan acelera el XP, nunca compra un nivel.'), ph: 'gratin2', art: () => TourArt.bar('+25 XP', R_TIERS.map(x => x.name.replace(' Scratch', '')), 2) },
+      { t: X('SCAN to redeem', 'ESCANEO para canjear'), d: X('When a guest wins, you scan their prize from S. Business and it is redeemed. No paper.', 'Cuando un cliente gana, escaneas su premio desde S. Business y queda canjeado. Sin papel.'), ph: 'casaShake', art: () => TourArt.phone(X('Prize redeemed', 'Premio canjeado'), 'scan') },
+    ],
+  },
+};
+
+const Tours = {
+  key(kind) { return kind === 'biz' ? 'biz:' + ((Biz.session() || {}).org || 'x') : kind; },
+  seen(kind) { const s = Store.state; return kind === 'eater' ? !!(s.account && s.account.toured) : !!(s.tours && s.tours[this.key(kind)]); },
+  mark(kind) { Store.update(s => { if (kind === 'eater') { if (s.account) s.account.toured = true; } else { s.tours = s.tours || {}; s.tours[this.key(kind)] = true; } }); },
+  name(kind) {
+    const s = Store.state;
+    if (kind === 'staff') { const w = StaffMe.w(); return (w && w.name || '').split(' ')[0]; }
+    if (kind === 'biz') { const o = Biz.org(); return o ? o.name : ''; }
+    return (s.user && s.user.name) || (s.account && s.account.name || '').split(' ')[0] || '';
+  },
+};
+
+S['ob-tour'] = {
+  hideTabs: true,
+  render(p = {}) {
+    const kind = TOURS[p.kind] ? p.kind : 'eater', T = TOURS[kind], sl = T.slides(), nm = Tours.name(kind);
+    const brandName = kind === 'eater' ? 'Scratchy' : T.brand;
+    return `
+      <div class="tour6 t7" data-kind="${kind}">
+        <section class="t7-intro" id="t7Intro">
+          <div class="t7i-ph">${ph(kind === 'biz' ? 'gratinRoom' : kind === 'staff' ? 'room2' : 'casaRoom', { cls: 't7-ph' })}<span class="t7-shade"></span>
+            <span class="t7i-mark">${Brand.mark(64, 'url(#scGold)')}</span>
+            ${kind === 'eater' ? '' : `<span class="s-badge ${kind === 'staff' ? 'staff' : 'biz'} t7i-badge">${T.brand}</span>`}</div>
+          <span class="t7-n">${t('WELCOME', 'BIENVENIDO')}</span>
+          <h1 class="display h-xl">${t('Welcome', 'Bienvenido')}${nm ? `, <em>${fmt.esc(nm)}</em>` : ''}</h1>
+          <p class="t6-d">${t(`Now we'll briefly show you how ${brandName} works.`, `Ahora te explicamos brevemente cómo funciona ${brandName}.`)}</p>
+          <span class="t7i-meta">${I('clock', 14)} ${t(`${sl.length} short steps`, `${sl.length} pasos cortos`)}</span>
+          <div class="t7-nav"><button class="btn btn-gold btn-block" id="t7Ready">${t('Ready', 'Listo')}</button></div>
+          ${T.skip ? `<button class="btn btn-quiet t7-skip" data-t7-skip>${t('Skip intro', 'Omitir intro')}</button>` : ''}
+        </section>
+        <section class="t7-main" id="t7Main" hidden>
+          <div class="t7-bars">${sl.map((_, i) => `<i data-dot="${i}"><b></b></i>`).join('')}</div>
+          <div class="t7-top"><span class="ob-logo">${Brand.inline({ size: 17 })}</span><span class="t7-k">${t(`How ${brandName} works`, `Así funciona ${brandName}`)}</span>${T.skip ? `<button class="t7-skip-s" data-t7-skip>${t('Skip', 'Omitir')}</button>` : I18N.toggle()}</div>
+          <div class="t6-track" id="t6">${sl.map((s, i) => `<section class="t6-slide" data-i="${i}">
+            <div class="t7-stage">${ph(s.ph, { cls: 't7-ph' })}<span class="t7-shade"></span>${s.art()}</div>
+            <span class="t7-n">${i + 1} / ${sl.length}</span>
+            <h1 class="display h-lg">${bi(s.t)}</h1><p class="t6-d">${bi(s.d)}</p></section>`).join('')}</div>
+          <div class="t7-nav"><button class="icon-btn t7-prev" id="t6Prev" aria-label="Back">${I('back', 20)}</button><button class="btn btn-gold btn-block" id="t6Next">${t('Next', 'Siguiente')}</button></div>
+        </section>
+      </div>`;
+  },
+  mount(el, p = {}) {
+    const kind = TOURS[p.kind] ? p.kind : 'eater';
+    const tr = el.querySelector('#t6'), n = tr.children.length;
+    let i = 0, seen = 0;
+    const go = k => {
+      i = Math.max(0, Math.min(n - 1, k)); seen = Math.max(seen, i);
+      tr.style.transform = `translateX(${-i * 100}%)`;
+      tr.querySelectorAll('.t6-slide').forEach((s, j) => s.classList.toggle('on', j === i));
+      el.querySelectorAll('[data-dot]').forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('done', j < i); });
+      el.querySelector('#t6Next').innerHTML = i === n - 1 ? t("Got it, let's go", 'Entendido, ¡vamos!') : t('Next', 'Siguiente');
+      el.querySelector('#t6Prev').style.visibility = i ? 'visible' : 'hidden';
+      FX.vibrate(4);
+    };
+    const done = (skipped) => {
+      Tours.mark(kind);
+      if (!skipped) FX.confetti({ count: 70 });
+      if (p.next) App.go(p.next, p.np || null, { reset: true });
+      else if (kind === 'eater' && st().account && !st().account.done) Onboard.next('ob-tour');
+      else App.go(kind === 'staff' ? 'staff' : kind === 'biz' ? 'biz' : 'home', null, { reset: true });
+    };
+    el.querySelector('#t7Ready').addEventListener('click', () => {
+      el.querySelector('#t7Intro').hidden = true; el.querySelector('#t7Main').hidden = false; go(0);
+    });
+    el.querySelectorAll('[data-t7-skip]').forEach(b => b.addEventListener('click', () => done(true)));
+    el.querySelector('#t6Next').addEventListener('click', () => i < n - 1 ? go(i + 1) : done());
+    el.querySelector('#t6Prev').addEventListener('click', () => go(i - 1));
+    el.querySelectorAll('[data-dot]').forEach(d => d.addEventListener('click', () => { if (+d.dataset.dot <= seen) go(+d.dataset.dot); }));
+    let x0 = null;
+    tr.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    tr.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); });
+    setTimeout(() => FX.confetti({ count: 50, originY: 0.3 }), 250);
+  },
+};
+
+/* First time in S. Staff, and first time in each S. Business workspace. */
+{
+  const orig = App.go;
+  App.go = function (route, params, opts) {
+    const s = Store.state;
+    if (route === 'staff' && s && s.staffLinked && !Tours.seen('staff')) return orig.call(this, 'ob-tour', { kind: 'staff', next: 'staff' }, { reset: true });
+    if (route === 'biz' && s && Biz.session() && !Tours.seen('biz')) return orig.call(this, 'ob-tour', { kind: 'biz', next: 'biz' }, { reset: true });
+    return orig.call(this, route, params, opts);
+  };
+}
+if (typeof START !== 'undefined') {
+  const k = START.findIndex(s => s.r === 'ob-tour');
+  START.splice(k + 1, 0, { r: 'ob-tour', p: { kind: 'staff' }, l: 'S. Staff: welcome + how it works' }, { r: 'ob-tour', p: { kind: 'biz' }, l: 'S. Business: welcome + how it works' });
+}
+
+/* ---------- "?" next to key features: a short reminder of what it is ---------- */
+const HELP = [
+  // S. Eater
+  { m: /^(tu status|status|scratchy status|your status)$/i, ctx: 'eater', t: X('Status', 'Status'), d: X('Your level on Scratchy. It goes up with XP: Starter → Explorer → Insider → Elite → Signature. Higher levels get better prizes.', 'Tu nivel en Scratchy. Sube con XP: Starter → Explorer → Insider → Elite → Signature. Cada nivel trae mejores premios.') },
+  { m: /^(xp reciente|recent xp|cómo subir de nivel|how to level up)$/i, ctx: 'eater', t: X('XP', 'XP'), d: X('Your experience points. Scan a QR +100, review +50, rate your waiter +30, plus missions and full Passports.', 'Tus puntos de experiencia. Escanear un QR +100, review +50, calificar al mesero +30, más misiones y Pasaportes completos.') },
+  { m: /^(tu racha|racha|your streak|mantén viva tu racha)$/i, ctx: 'eater', t: X('Streak', 'Racha'), d: X('Days in a row using Scratchy. One 10-second thing a day keeps it alive; prizes at 7, 30 and 100 days.', 'Días seguidos usando Scratchy. Una cosa de 10 segundos al día la mantiene viva; premios a los 7, 30 y 100 días.') },
+  { m: /^protectores de racha( duo)?$|^streak protectors/i, ctx: 'eater', t: X('Streak protector', 'Protector de racha'), d: X('Saves your streak if you miss a day. It is used on its own. Earn 1/3 per week by scanning after a purchase, or buy one.', 'Salva tu racha si un día se te pasa. Se usa solo. Ganas 1/3 por semana escaneando después de una compra, o lo compras.') },
+  { m: /^(misiones|missions)$/i, ctx: 'eater', t: X('Missions', 'Misiones'), d: X('Short goals, like trying a new place. Completing one gives XP and sometimes a Scratch.', 'Retos cortos, como probar un lugar nuevo. Al cumplirlos ganas XP y a veces un Scratch.') },
+  { m: /^(pasaporte y puzzle|tus puzzles|passport and puzzle)$|^pasaporte [A-ZÁÉÍÓÚ]/i, ctx: 'eater', t: X('Passport and Puzzle', 'Pasaporte y Puzzle'), d: X('Each restaurant has a Passport: visit all its branches to complete it (+300 XP). Visits and Scratches also give puzzle pieces for a prize.', 'Cada restaurante tiene un Pasaporte: visita todas sus sedes para completarlo (+300 XP). Las visitas y Scratches también dan piezas de puzzle para un premio.') },
+  { m: /^impulsos? puzzle$|^puzzle boosts?$/i, ctx: 'any', t: X('Puzzle Hour', 'Hora Puzzle'), d: X('A time window when a restaurant gives double puzzle progress. Good for slow hours.', 'Un horario en el que un restaurante da el doble de progreso de puzzle. Ideal para horas flojas.') },
+  { m: /^mega scratch\b/i, ctx: 'eater', t: X('Mega Scratch', 'Mega Scratch'), d: X('A monthly event with a big prize. You get entries by completing missions. Rules are under legal review.', 'Un evento mensual con un premio grande. Consigues entradas cumpliendo misiones. Reglamento en revisión legal.') },
+  { m: /^(experiencias|experiences|tus beneficios \w+|lo que desbloqueas después)$/i, ctx: 'eater', t: X('Experiences', 'Experiencias'), d: X('Your Status unlocks discounts on experiences: Explorer 10%, Insider 20%, Elite 30%, and one free experience at Signature. Same for Duo.', 'Tu Status desbloquea descuentos en experiencias: Explorer 10%, Insider 20%, Elite 30%, y una experiencia gratis en Signature. Igual en Duo.') },
+  { m: /^(scratchy duo|duo)$/i, ctx: 'eater', t: X('Duo', 'Duo'), d: X('For couples: link your partner, share a streak and get plans you both like.', 'Para parejas: vincula a tu pareja, compartan una racha y reciban planes que les gusten a los dos.') },
+  { m: /^status del restaurante$|^restaurant status$/i, ctx: 'any', t: X('Restaurant Status', 'Status del restaurante'), d: X('Fresh → Black Scratch. It comes only from verified visits and good ratings; a plan speeds up XP but never buys a level.', 'Fresh → Black Scratch. Sale solo de visitas verificadas y buenas calificaciones; un plan acelera el XP pero nunca compra un nivel.') },
+  // S. Staff
+  { m: /^tu status de staff$|^your staff status$/i, ctx: 'staff', t: X('Staff Status', 'Status de Staff'), d: X('Talent → Pro → Star → Legend. Good ratings and shifts add XP; each level unlocks perks.', 'Talento → Pro → Estrella → Leyenda. Las buenas calificaciones y turnos suman XP; cada nivel abre beneficios.') },
+  { m: /staff scratch$/i, ctx: 'staff', t: X('Staff Scratch', 'Staff Scratch'), d: X('A Scratch just for the team, earned with good shifts and ratings. Prizes from your restaurant and partner brands.', 'Un Scratch solo para el equipo, que ganas con buenos turnos y calificaciones. Premios de tu restaurante y marcas aliadas.') },
+  { m: /^mesero del mes|^waiter of the month/i, ctx: 'any', t: X('Waiter of the month', 'Mesero del mes'), d: X('Picked automatically: best fair average with at least 10 ratings in 30 days.', 'Se elige solo: el mejor promedio justo con al menos 10 calificaciones en 30 días.') },
+  { m: /^reputación portátil$|^portable reputation$/i, ctx: 'any', t: X('Portable reputation', 'Reputación portátil'), d: X('Your verified service record. It stays yours if you change restaurants, and you choose who sees it.', 'Tu historial de atención verificado. Sigue siendo tuyo si cambias de restaurante, y tú eliges quién lo ve.') },
+  { m: /^calificación de atención/i, ctx: 'staff', t: X('Service rating', 'Calificación de atención'), d: X('Average of what guests said about you in the last 30 days. You never see who rated.', 'Promedio de lo que dijeron los clientes de ti en los últimos 30 días. Nunca ves quién calificó.') },
+  { m: /^beneficios s\. staff$|^s\. staff perks$/i, ctx: 'staff', t: X('Perks', 'Beneficios'), d: X('Discounts at your restaurant, other Scratchy places and partner brands. More perks at higher Status.', 'Descuentos en tu restaurante, otros lugares Scratchy y marcas aliadas. Más beneficios con más Status.') },
+  // S. Business
+  { m: /^visitas verificadas por día$|^verified visits per day$/i, ctx: 'biz', t: X('Verified visits', 'Visitas verificadas'), d: X('A visit counts only when a guest scans the QR on a table or a waiter’s. No guessing.', 'Una visita cuenta solo cuando un cliente escanea el QR de una mesa o de un mesero. Sin adivinar.') },
+  { m: /^(misiones activas|active missions|nueva misión|new mission)$/i, ctx: 'biz', t: X('Missions', 'Misiones'), d: X('Goals for guests (for example, 3 visits). When they complete one they get XP or a Scratch. Your plan sets how many per year.', 'Retos para tus clientes (por ejemplo, 3 visitas). Al cumplirlos ganan XP o un Scratch. Tu plan define cuántas al año.') },
+  { m: /^(campañas activas|active campaigns|promociones|promotions)$/i, ctx: 'biz', t: X('Promotions', 'Promociones'), d: X('Missions, campaigns and Puzzle Hours in one place. Your plan sets how many per month.', 'Misiones, campañas y Horas Puzzle en un solo lugar. Tu plan define cuántas al mes.') },
+  { m: /^nueva hora puzzle$|^new puzzle hour$/i, ctx: 'biz', t: X('Puzzle Hour', 'Hora Puzzle'), d: X('Pick a slow time window; guests get double puzzle progress then.', 'Eliges un horario flojo; en ese horario los clientes ganan el doble de progreso de puzzle.') },
+  { m: /^presupuesto de premios$|^prize budget$/i, ctx: 'biz', t: X('Prize budget', 'Presupuesto de premios'), d: X('The most you spend on Scratch prizes each month. Scratchy never goes over it.', 'Lo máximo que gastas en premios de Scratch al mes. Scratchy nunca se pasa.') },
+  { m: /^alertas$|^alerts$/i, ctx: 'biz', t: X('Alerts', 'Alertas'), d: X('Warnings when something looks off: a drop in ratings, unusual scans or a branch going quiet.', 'Avisos cuando algo se ve raro: bajan las calificaciones, escaneos extraños o una sede se queda quieta.') },
+  { m: /^(clientes|customers|fichas de clientes|guest cards)$/i, ctx: 'biz', t: X('Customers', 'Clientes'), d: X('Who comes, who comes back and who stopped coming. Only guests who gave consent are shown with details.', 'Quién viene, quién vuelve y quién dejó de venir. Solo ves detalles de quienes dieron su permiso.') },
+  { m: /^escaneo · redimir recompensas$|^scan · redeem rewards$/i, ctx: 'biz', t: X('SCAN', 'ESCANEO'), d: X('Scan the prize a guest won to redeem it. Each prize can be used once.', 'Escanea el premio que ganó un cliente para canjearlo. Cada premio se usa una sola vez.') },
+  { m: /^(status|scratchy status)$/i, ctx: 'biz', t: X('Restaurant Status', 'Status del restaurante'), d: X('Fresh → Black Scratch, from verified visits and good ratings. Your plan speeds up XP, it never buys a level.', 'Fresh → Black Scratch, con visitas verificadas y buenas calificaciones. Tu plan acelera el XP, nunca compra un nivel.') },
+  { m: /^(equipo|team)$/i, ctx: 'biz', t: X('Team', 'Equipo'), d: X('Your waiters, their ratings and the waiter of the month. The ranking is shown to the team only if you turn it on.', 'Tus meseros, sus calificaciones y el mesero del mes. El ranking lo ve el equipo solo si lo activas.') },
+  { m: /^(pasaporte|passport)$/i, ctx: 'biz', t: X('Passport', 'Pasaporte'), d: X('Guests collect a stamp at each of your branches. Completing it brings them back to the ones they haven’t visited.', 'Los clientes ganan un sello en cada sede. Completarlo los lleva a las sedes que no conocen.') },
+  { m: /^¿cuántas personas trae scratchy\?$|^how many people does scratchy bring\?$/i, ctx: 'biz', t: X('Results', 'Resultados'), d: X('Verified visits compared with a control group, so you see what Scratchy really adds.', 'Visitas verificadas comparadas con un grupo de control, para ver lo que Scratchy realmente suma.') },
+  { m: /^(tu plan|your plan)$/i, ctx: 'biz', t: X('Your plan', 'Tu plan'), d: X('Sets your promotions per month, notifications per week and how fast your Status XP grows.', 'Define tus promociones al mes, notificaciones por semana y qué tan rápido crece el XP de tu Status.') },
+];
+const Help = (() => {
+  const SEL = 'h1,h2,h3,.eyebrow,.kicker,.b2b-h,.b2b-sec-t,span,b';
+  const ctxOf = () => { const r = (App.stack && App.stack.length ? App.stack[App.stack.length - 1].route : '') || ''; return /^biz/.test(r) ? 'biz' : /^staff/.test(r) ? 'staff' : 'eater'; };
+  function scan(root) {
+    if (!root || !root.querySelectorAll) return;
+    const used = new Set();
+    root.querySelectorAll('.hq').forEach(q => used.add(q.dataset.hq));
+    root.querySelectorAll(SEL).forEach(el => {
+      if (el.children.length > 1 || el.querySelector('.hq') || el.closest('.tour6, nav, .tabbar, .tabs, .lang-switch, button, a, .btn, .ob-head, .appbar, .b2b-nav, input, textarea, .hq, .sheet, .ta, [data-no-help]')) return;
+      if (el.children.length === 1 && !el.firstElementChild.matches('em, span[data-es]')) return;
+      const txt = el.textContent.trim().replace(/\s+/g, ' ');
+      if (!txt || txt.length > 48) return;
+      const cx = ctxOf(el);
+      const k = HELP.findIndex(h => (h.ctx === 'any' || h.ctx === cx) && h.m.test(txt));
+      if (k < 0 || used.has(String(k))) return;
+      used.add(String(k));
+      el.insertAdjacentHTML('beforeend', `<span class="hq" role="button" tabindex="0" data-hq="${k}" aria-label="${tx('What is this?', '¿Qué es esto?')}">?</span>`);
+    });
+  }
+  let raf = 0;
+  const sched = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; scan(document.getElementById('viewport') || document.body); }); };
+  const open = k => {
+    const h = HELP[+k]; if (!h) return;
+    App.sheet(`<div class="hq-sheet"><span class="hq-ico">?</span><span class="kicker gold">${t('What is this?', '¿Qué es esto?')}</span><h2 class="display h-md">${bi(h.t)}</h2><p class="muted">${bi(h.d)}</p><button class="btn btn-gold btn-block" data-close-sheet>${t('Got it', 'Entendido')}</button></div>`,
+      el => { const b = el.querySelector('[data-close-sheet]'); b && b.addEventListener('click', () => App.closeSheet()); });
+  };
+  const hit = e => { const q = e.target.closest && e.target.closest('.hq'); if (!q) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); if (e.type === 'click' || e.key === 'Enter' || e.key === ' ') open(q.dataset.hq); };
+  function start() {
+    new MutationObserver(sched).observe(document.body, { childList: true, subtree: true });
+    ['click', 'pointerdown', 'pointerup'].forEach(t => document.addEventListener(t, hit, true));
+    document.addEventListener('keydown', e => { if (e.target.classList && e.target.classList.contains('hq')) hit(e); }, true);
+    sched();
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+  return { scan, open };
+})();
+Object.assign(ES, { 'S. Staff: welcome + how it works': 'S. Staff: bienvenida + cómo funciona', 'S. Business: welcome + how it works': 'S. Business: bienvenida + cómo funciona' });
 
 </script>
