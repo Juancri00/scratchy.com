@@ -4520,6 +4520,11 @@ h1 .hq, h2 .hq { width: 20px; height: 20px; font-size: 12px; vertical-align: .3e
 .hq-sheet p { margin: 0 0 6px; line-height: 1.5; }
 .ta.ta-mis:has(.ta-m:nth-child(4)) { gap: 6px; } .ta.ta-mis:has(.ta-m:nth-child(4)) .ta-m { padding: 9px 12px; }
 .t7i-mark { left: 0; right: 0; top: 0; bottom: 0; margin: auto; transform: none; }
+/* Rating locked without a QR scan */
+.rl-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 40px 6px 20px; }
+.rl-wrap h1 { margin: 0; }
+.rl-wrap p { margin: 0 0 10px; max-width: 320px; line-height: 1.5; }
+.rl-ico { width: 72px; height: 72px; border-radius: 24px; display: grid; place-items: center; background: rgba(218,175,124,.14); color: var(--gold); border: 1px solid rgba(218,175,124,.3); }
 
 </style>
 
@@ -15283,7 +15288,7 @@ S.staff = {
     const o = StaffMe.o(), w = StaffMe.w();
     el.querySelector('[data-myqr]').addEventListener('click', () => {
       const q = StaffQR.get(w.id), sb = Shift.branch(w.id);
-      App.sheet(`<span class="eyebrow gold">S. Staff</span><h2 class="display h-md">${t('Your QR', 'Tu QR')}</h2><p class="small muted">${t('It is also the check-in: the guest scans it, the visit is verified, they get their Scratch, and their rating of your service comes to you.', 'También es el check-in: el cliente lo escanea, se verifica la visita, recibe su Scratch y la calificación de tu atención te llega a ti.')}</p><div class="sf-qr"><canvas width="220" height="220"></canvas><span class="mono tiny">${w.id}</span><span class="tiny">${sb != null ? t(`Checks in at ${o.branches[sb].name} (your shift)`, `Registra en ${o.branches[sb].name} (tu turno)`) : t(`Checks in at ${o.branches[w.br].name}`, `Registra en ${o.branches[w.br].name}`)}</span></div><p class="tiny muted center">${t('Point any phone camera at it: it opens Scratchy to rate the visit.', 'Apunta la cámara de cualquier celular: abre Scratchy para calificar la visita.')}</p><button class="btn btn-glass btn-block" data-go="qr-entry" data-p='${JSON.stringify({ staff: w.id })}'>${t('Demo: a guest scans it', 'Demo: un cliente lo escanea')}</button><button class="btn btn-gold btn-block" data-close>OK</button>`, sh => { const c = sh.querySelector('canvas'); if (c) drawQR(c, StaffLink.url(w.id)); });
+      App.sheet(`<span class="eyebrow gold">S. Staff</span><h2 class="display h-md">${t('Your QR', 'Tu QR')}</h2><p class="small muted">${t('It is also the check-in: the guest scans it, the visit is verified, they get their Scratch, and their rating of your service comes to you.', 'También es el check-in: el cliente lo escanea, se verifica la visita, recibe su Scratch y la calificación de tu atención te llega a ti.')}</p><div class="sf-qr"><canvas width="220" height="220"></canvas><span class="mono tiny">${w.id}</span><span class="tiny qr-rot" data-qr-rot>${I('restore', 12)} <span data-qr-left></span></span><span class="tiny">${sb != null ? t(`Checks in at ${o.branches[sb].name} (your shift)`, `Registra en ${o.branches[sb].name} (tu turno)`) : t(`Checks in at ${o.branches[w.br].name}`, `Registra en ${o.branches[w.br].name}`)}</span></div><p class="tiny muted center">${t('Point any phone camera at it: it opens Scratchy to rate the visit.', 'Apunta la cámara de cualquier celular: abre Scratchy para calificar la visita.')}</p><button class="btn btn-glass btn-block" data-qr-demo>${t('Demo: a guest scans it', 'Demo: un cliente lo escanea')}</button><button class="btn btn-gold btn-block" data-close>OK</button>`, sh => { const c = sh.querySelector('canvas'); let last = ''; const tick = () => { if (!document.body.contains(sh)) return clearInterval(iv); const code = StaffCode.now(w.id); if (c && code !== last) { last = code; drawQR(c, StaffLink.url(w.id, code)); } const l = sh.querySelector('[data-qr-left]'); if (l) { const s2 = Math.ceil(StaffCode.left() / 1000); l.textContent = tx(`New code in ${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, '0')} · a photo of it stops working`, `Cambia en ${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, '0')} · una foto deja de servir`); } }; const iv = setInterval(tick, 1000); tick(); const d = sh.querySelector('[data-qr-demo]'); if (d) d.addEventListener('click', () => { App.closeSheet(); App.go('qr-entry', { staff: w.id, code: StaffCode.now(w.id) }); }); });
     });
     el.querySelectorAll('[data-ss-play]').forEach(b => b.addEventListener('click', () => staffScratchSheet(o, w)));
     p4StaffMount(el, o, w);
@@ -17460,9 +17465,11 @@ S['duo-plan'] = {
 
 /* ---------- Waiter QR link ---------- */
 const StaffLink = {
-  url(id) { return 'https://sscratchy.com/#m=' + encodeURIComponent(id); },
-  /* Reads "#m=<staff id>" from a link; null when it is not a waiter QR. */
-  parse(hash) { const m = /^#?m=([\w-]+)/.exec(hash || ''); return m ? m[1] : null; },
+  /* The QR carries a short code that changes every few minutes (see StaffCode in ratepass.js). */
+  url(id, code) { return 'https://sscratchy.com/#m=' + encodeURIComponent(id) + (code || (typeof StaffCode !== 'undefined' ? '.' + StaffCode.now(id) : '')).replace(/^(?!\.)(.)/, '.$1'); },
+  lastCode: null,
+  /* Reads "#m=<staff id>.<code>" from a link; null when it is not a waiter QR. */
+  parse(hash) { const m = /^#?m=([\w-]+?)(?:\.(\w+))?$/.exec(hash || ''); if (m) this.lastCode = m[2] || null; return m ? m[1] : null; },
 };
 
 /* ---------- A brand-new person: everything starts at zero ---------- */
@@ -17555,7 +17562,7 @@ S.choose = {
     if (staff) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sandboxed */ } }
     const hash = (location.hash || '').slice(1), acct = () => Store.state && Store.state.account;
     orig.call(this);
-    if (staff && StaffQR.get(staff)) return App.go('qr-entry', { staff }, { reset: true });
+    if (staff && StaffQR.get(staff)) return App.go('qr-entry', { staff, code: StaffLink.lastCode }, { reset: true });
     const cur = this.stack[this.stack.length - 1];
     if (cur && cur.route === 'welcome' && !hash && !(acct() && acct().done)) App.go('choose', null, { reset: true });
   };
@@ -17728,7 +17735,7 @@ S['qr-entry'] = {
     const staff = p.staff || 'GB-QC-laura';
     el.querySelectorAll('[data-qe]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.qe;
-      Store.update(s => { s.qrNext = { staff, at: Date.now() }; s.exp = 'eater'; });
+      Store.update(s => { s.qrNext = { staff, at: Date.now(), code: p.code || null }; s.exp = 'eater'; });
       if (k === 'go') return App.go('qr-review', { staff });
       App.go(k === 'login' ? 'login' : 'auth', { as: 'eater' });
     }));
@@ -17792,6 +17799,7 @@ S['qr-review'] = {
       // The waiter's QR is the visit check-in (owner rule): verify it, then save both ratings.
       let res = null; try { res = CheckIn.verify(q.qr, 'solo'); } catch (e) { res = null; }
       StaffQR.record(staff);
+      if (typeof RatePass !== 'undefined') RatePass.grant(o.rid || 'gratin', 'waiter-qr');
       const wtags = [v.wq.kind === 'yes' && 'kind', v.wq.fast === 'yes' && 'fast', v.wq.reco === 'yes' && 'recommend', v.wq.fast === 'no' && 'slow', v.wq.kind === 'no' && 'rude'].filter(Boolean);
       const comment = $('#wCom').value.trim();
       Status.add(CONFIG.waiterXp);
@@ -18533,5 +18541,162 @@ const Help = (() => {
   return { scan, open };
 })();
 Object.assign(ES, { 'S. Staff: welcome + how it works': 'S. Staff: bienvenida + cómo funciona', 'S. Business: welcome + how it works': 'S. Business: bienvenida + cómo funciona' });
+
+/* =====================================================================
+   Only real diners can rate (owner, 2026-12-10 night): "calificar si, y
+   solo si, el mesero le dio QR o usaron un QR de una mesa".
+   - Owner, same night: rating is (almost) exclusive to the WAITER's QR. A
+     table QR verifies the visit but never opens a rating. The waiter QR
+     carries a code that changes every 5 minutes (valid up to ~10), and each
+     code rates once on a phone, so a photo of it stops working.
+   - A valid waiter QR gives ONE rating pass for that restaurant, valid
+     24 h, used by the first rating.
+   - The same restaurant gives at most one pass every 12 h, so scanning
+     again and again never means rating again and again.
+   - Without a pass: no rating screen, no "Rate" buttons, no XP, no Status.
+   In the real product the server checks this, not the phone.
+   ===================================================================== */
+const RatePass = {
+  TTL: 24 * 3600e3, GAP: 12 * 3600e3,
+  list() { return (Store.state && Store.state.ratePass) || []; },
+  grant(rid, src = 'qr') {
+    if (!rid) return false;
+    const now = Date.now();
+    if (this.list().some(p => p.rid === rid && now - p.at < this.GAP)) return false;
+    Store.update(s => { s.ratePass = (s.ratePass || []).filter(p => now - p.at < this.TTL * 2); s.ratePass.unshift({ rid, at: now, src, used: false }); });
+    return true;
+  },
+  /* Can this restaurant still be rated now (unused pass, or no pass in the last 12 h)? */
+  open(rid) { const now = Date.now(); return this.can(rid) || !this.list().some(p => p.rid === rid && now - p.at < this.GAP); },
+  can(rid) { const now = Date.now(); return this.list().some(p => p.rid === rid && !p.used && now - p.at < this.TTL); },
+  use(rid) {
+    if (!this.can(rid)) return false;
+    const now = Date.now();
+    Store.update(s => { const p = (s.ratePass || []).find(x => x.rid === rid && !x.used && now - x.at < this.TTL); if (p) { p.used = true; p.usedAt = now; } });
+    return true;
+  },
+};
+
+/* The rotating code inside the waiter QR. Demo secret: the real check runs on the server. */
+const StaffCode = {
+  WIN: 5 * 60e3, SECRET: 'scratchy-staff-qr-demo',
+  win(t = Date.now()) { return Math.floor(t / this.WIN); },
+  code(id, w) { return sha256(this.SECRET + '|' + id + '|' + w).slice(0, 6); },
+  now(id) { return this.code(id, this.win()); },
+  left() { return this.WIN - (Date.now() % this.WIN); },
+  used(id, code) { return ((Store.state && Store.state.usedQr) || []).includes(id + '.' + code); },
+  valid(id, code) { if (!id || !code || this.used(id, code)) return false; const w = this.win(); return code === this.code(id, w) || code === this.code(id, w - 1); },
+  use(id, code) { Store.update(s => { s.usedQr = [id + '.' + code].concat(s.usedQr || []).slice(0, 200); }); },
+};
+
+/* Waiter QR: an expired, missing or already used code never reaches the review. */
+{
+  const orig = App.go;
+  App.go = function (route, params, opts) {
+    if (route === 'scan' && params && params.staff && !params.code) params = Object.assign({}, params, { code: StaffCode.now(params.staff) });
+    if (route === 'qr-entry' && params && params.staff) {
+      if (!StaffCode.valid(params.staff, params.code)) return orig.call(this, 'qr-expired', { staff: params.staff }, opts);
+      let rid = 'gratin'; try { rid = qrWho(params.staff).o.rid || 'gratin'; } catch (e) { /* */ }
+      if (!RatePass.open(rid)) return orig.call(this, 'qr-expired', { staff: params.staff, why: 'rated' }, opts);
+    }
+    if (route === 'qr-review') {
+      const q = Store.state.qrNext, staff = params && params.staff;
+      let rid = 'gratin'; try { rid = qrWho(staff).o.rid || 'gratin'; } catch (e) { /* */ }
+      const ok = q && q.staff === staff && q.code && !StaffCode.used(q.staff, q.code) && Date.now() - q.at < 30 * 60e3 && RatePass.open(rid);
+      if (!ok) return orig.call(this, 'qr-expired', { staff, why: RatePass.open(rid) ? 'code' : 'rated' }, opts);
+    }
+    return orig.call(this, route, params, opts);
+  };
+}
+S['qr-expired'] = {
+  hideTabs: true,
+  render(p = {}) {
+    if (p.why === 'rated') return `
+      ${C.topbar('').replace('aria-label="Back">' + I('back', 20), 'aria-label="Close">' + I('close', 20))}
+      <div class="rl-wrap">
+        <span class="rl-ico">${I('check', 30, 2)}</span>
+        <span class="kicker gold">${t('Already rated', 'Ya calificaste')}</span>
+        <h1 class="display h-lg">${t('You already rated this restaurant today', 'Ya calificaste este restaurante hoy')}</h1>
+        <p class="muted">${t('One rating per visit keeps Scratchy fair. Come back on your next visit.', 'Una calificación por visita mantiene a Scratchy justo. Vuelve en tu próxima visita.')}</p>
+        <div class="stack" style="width:100%"><button class="btn btn-gold btn-block" data-go="home" data-reset>${t('Go to Home', 'Ir a Inicio')}</button></div>
+      </div>`;
+    return `
+      ${C.topbar('').replace('aria-label="Back">' + I('back', 20), 'aria-label="Close">' + I('close', 20))}
+      <div class="rl-wrap">
+        <span class="rl-ico">${I('qr', 30, 1.8)}</span>
+        <span class="kicker gold">${t('This QR is no longer valid', 'Este QR ya no sirve')}</span>
+        <h1 class="display h-lg">${t('Ask your waiter to show it again', 'Pídele al mesero que te lo muestre de nuevo')}</h1>
+        <p class="muted">${t('The waiter QR changes every few minutes and each code rates once, so only real guests at the table can rate.', 'El QR del mesero cambia cada pocos minutos y cada código califica una sola vez. Así solo califican los clientes que de verdad están en la mesa.')}</p>
+        <div class="stack" style="width:100%"><button class="btn btn-gold btn-block" data-go="home" data-reset>${t('Go to Home', 'Ir a Inicio')}</button></div>
+      </div>`;
+  },
+};
+/* The review spends the code and grants the pass (see onboard2.js qr-review). */
+{
+  const g = RatePass.grant.bind(RatePass);
+  RatePass.grant = function (rid, src) {
+    if (src === 'waiter-qr') { const q = Store.state.qrNext; if (q && q.code) StaffCode.use(q.staff, q.code); }
+    return g(rid, src);
+  };
+}
+/* In-app visit flow: a table QR skips the rating step; a waiter QR (demo scan) rates once. */
+{
+  const r = Stage.rate.bind(Stage);
+  Stage.rate = function (flow, ctx, next) {
+    const rid = ctx && ctx.r && ctx.r.id;
+    if (ctx && ctx.staff && !ctx.passGiven) { ctx.passGiven = true; RatePass.grant(rid, 'waiter-scan'); }
+    if (!RatePass.can(rid)) return next(null);
+    return r(flow, ctx, next);
+  };
+}
+
+/* A rating without a pass changes nothing: no review, no XP, no Status. */
+{
+  const sub = Ratings.submit.bind(Ratings);
+  Ratings.submit = function (rid, scores, comeBack) {
+    if (!RatePass.use(rid)) {
+      FX.toast(tx('Ratings need a QR scan at the restaurant', 'Para calificar necesitas escanear un QR en el restaurante'), { icon: 'lock' });
+      return { delta: 0, restaurant: RESTAURANTS[rid], blocked: true };
+    }
+    return sub(rid, scores, comeBack);
+  };
+}
+
+/* Screens that rate: locked without a pass. */
+const rateLocked = () => `
+  ${C.topbar('').replace('aria-label="Back">' + I('back', 20), 'aria-label="Close">' + I('close', 20))}
+  <div class="rl-wrap">
+    <span class="rl-ico">${I('lock', 30, 1.8)}</span>
+    <span class="kicker gold">${t('Only real diners rate', 'Solo califican comensales reales')}</span>
+    <h1 class="display h-lg">${t("Ask your waiter for their QR to rate", 'Pídele el QR a tu mesero para calificar')}</h1>
+    <p class="muted">${t('Only the waiter QR opens a rating, and each visit gives you one. That way only real guests rate.', 'Solo el QR del mesero abre la calificación, y cada visita te da una. Así solo califican clientes reales.')}</p>
+    <div class="stack" style="width:100%">
+      <button class="btn btn-gold btn-block" data-go="home" data-reset>${t('Go to Home', 'Ir a Inicio')}</button>
+    </div>
+  </div>`;
+{
+  const r = S.review.render, m = S.review.mount;
+  S.review.render = function (p = {}) { return RatePass.can((p && p.id) || 'casa') ? r.call(this, p) : rateLocked(); };
+  S.review.mount = function (el, p = {}) { if (RatePass.can((p && p.id) || 'casa')) return m.call(this, el, p); };
+  const rv = S['rate-visit'], r2 = rv.render, m2 = rv.mount;
+  const rid = p => { const o = ORGS[(p && p.org) || 'gratin']; return (o && o.rid) || (p && p.org) || 'gratin'; };
+  rv.render = function (p = {}) { return RatePass.can(rid(p)) ? r2.call(this, p) : rateLocked(); };
+  rv.mount = function (el, p = {}) { if (RatePass.can(rid(p))) return m2.call(this, el, p); };
+}
+
+/* "Rate" buttons only show when there is a pass for that restaurant. */
+{
+  const prune = root => {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('[data-go="review"], [data-go="rate-visit"]').forEach(b => {
+      if (!b.closest('#viewport')) return;
+      let p = {}; try { p = JSON.parse(b.dataset.p || '{}'); } catch (e) { /* */ }
+      const id = b.dataset.go === 'review' ? (p.id || 'casa') : ((ORGS[p.org || 'gratin'] || {}).rid || p.org || 'gratin');
+      if (!RatePass.can(id)) b.remove();
+    });
+  };
+  const start = () => { prune(document.body); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && prune(n.parentNode || n)))).observe(document.body, { childList: true, subtree: true }); };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+}
 
 </script>
