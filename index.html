@@ -4525,6 +4525,16 @@ h1 .hq, h2 .hq { width: 20px; height: 20px; font-size: 12px; vertical-align: .3e
 .rl-wrap h1 { margin: 0; }
 .rl-wrap p { margin: 0 0 10px; max-width: 320px; line-height: 1.5; }
 .rl-ico { width: 72px; height: 72px; border-radius: 24px; display: grid; place-items: center; background: rgba(218,175,124,.14); color: var(--gold); border: 1px solid rgba(218,175,124,.3); }
+/* Priorities: up to 2, six options */
+.gx-grid.gx-multi { gap: 10px; }
+.gx-multi .gx-opt { height: clamp(96px, 15svh, 128px); }
+.gx-multi .gx-opt.dim { opacity: .45; }
+.gx-count { color: var(--gold); margin-left: 4px; }
+.wp-where { display: inline-flex; align-items: center; gap: 6px; align-self: center; margin: 0; font-weight: 600; font-size: 14px; color: var(--gold); }
+.gx-grid.gx-multi { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gx-multi .gx-opt { height: clamp(104px, 17svh, 150px); border-radius: 16px; }
+.gx-multi .gx-l { font-size: 13.5px; line-height: 1.15; left: 8px; right: 8px; bottom: 8px; }
+.gx-multi .gx-ok { width: 22px; height: 22px; top: 6px; right: 6px; }
 
 </style>
 
@@ -18589,6 +18599,13 @@ const StaffCode = {
   use(id, code) { Store.update(s => { s.usedQr = [id + '.' + code].concat(s.usedQr || []).slice(0, 200); }); },
 };
 
+/* Owner, 2026-12-10: at most 10 ratings per waiter per hour for now. */
+const StaffCap = {
+  MAX: 10, WIN: 3600e3,
+  count(id) { const now = Date.now(); try { return F1.root().ratings.filter(r => r.staff === id && now - r.at < this.WIN).length; } catch (e) { return 0; } },
+  full(id) { return this.count(id) >= this.MAX; },
+};
+
 /* Waiter QR: an expired, missing or already used code never reaches the review. */
 {
   const orig = App.go;
@@ -18598,12 +18615,14 @@ const StaffCode = {
       if (!StaffCode.valid(params.staff, params.code)) return orig.call(this, 'qr-expired', { staff: params.staff }, opts);
       let rid = 'gratin'; try { rid = qrWho(params.staff).o.rid || 'gratin'; } catch (e) { /* */ }
       if (!RatePass.open(rid)) return orig.call(this, 'qr-expired', { staff: params.staff, why: 'rated' }, opts);
+      if (StaffCap.full(params.staff)) return orig.call(this, 'qr-expired', { staff: params.staff, why: 'cap' }, opts);
     }
     if (route === 'qr-review') {
       const q = Store.state.qrNext, staff = params && params.staff;
       let rid = 'gratin'; try { rid = qrWho(staff).o.rid || 'gratin'; } catch (e) { /* */ }
       const ok = q && q.staff === staff && q.code && !StaffCode.used(q.staff, q.code) && Date.now() - q.at < 30 * 60e3 && RatePass.open(rid);
       if (!ok) return orig.call(this, 'qr-expired', { staff, why: RatePass.open(rid) ? 'code' : 'rated' }, opts);
+      if (StaffCap.full(staff)) return orig.call(this, 'qr-expired', { staff, why: 'cap' }, opts);
     }
     return orig.call(this, route, params, opts);
   };
@@ -18611,6 +18630,15 @@ const StaffCode = {
 S['qr-expired'] = {
   hideTabs: true,
   render(p = {}) {
+    if (p.why === 'cap') return `
+      ${C.topbar('').replace('aria-label="Back">' + I('back', 20), 'aria-label="Close">' + I('close', 20))}
+      <div class="rl-wrap">
+        <span class="rl-ico">${I('clock', 30, 1.8)}</span>
+        <span class="kicker gold">${t('Limit reached', 'Límite alcanzado')}</span>
+        <h1 class="display h-lg">${t('This waiter got many ratings this hour', 'Este mesero recibió muchas calificaciones en esta hora')}</h1>
+        <p class="muted">${t('Each waiter can get up to 10 ratings per hour. Try again in a little while.', 'Cada mesero puede recibir hasta 10 calificaciones por hora. Intenta de nuevo en un rato.')}</p>
+        <div class="stack" style="width:100%"><button class="btn btn-gold btn-block" data-go="home" data-reset>${t('Go to Home', 'Ir a Inicio')}</button></div>
+      </div>`;
     if (p.why === 'rated') return `
       ${C.topbar('').replace('aria-label="Back">' + I('back', 20), 'aria-label="Close">' + I('close', 20))}
       <div class="rl-wrap">
@@ -18697,6 +18725,157 @@ const rateLocked = () => `
   };
   const start = () => { prune(document.body); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && prune(n.parentNode || n)))).observe(document.body, { childList: true, subtree: true }); };
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+}
+
+/* =====================================================================
+   Owner, 2026-12-10 night:
+   1. Onboarding "What matters most?" takes up to 2 answers (food, vibe,
+      service, speed, price, something new).
+   2. Scratch prizes rotate from the first Scratch: a base of 15 demo
+      discounts at different places plus puzzle pieces. Places like
+      Ovejito Bar or Crepería Luna are FICTIONAL demo examples.
+   ===================================================================== */
+
+/* ---------- 1. Up to two priorities ---------- */
+{
+  const g = GUSTOS.find(x => x.id === 'priority');
+  if (g) {
+    g.max = 2;
+    g.o = [['burger3', X('The food', 'La comida')], ['swFun', X('The vibe', 'El ambiente')], ['gratinRoom', X('The service', 'La atención')],
+      ['coffee2', X('Fast service', 'Que sea rápido')], ['casaFries', X('Good price', 'Buen precio')], ['room3', X('Something new', 'Probar algo nuevo')]];
+  }
+  const r = S['ob-gustos'].render, m = S['ob-gustos'].mount;
+  const cur = p => GUSTOS[Math.min(+(p && p.i) || 0, GUSTOS.length - 1)];
+  S['ob-gustos'].render = function (p = {}) {
+    const q = cur(p), h = r.call(this, p);
+    if (!q.max) return h;
+    return h.replace('<div class="gx-grid">', '<div class="gx-grid gx-multi">')
+      .replace(/<p class="small muted">[\s\S]*?<\/p>/, `<p class="small muted">${t('Pick up to 2.', 'Elige hasta 2.')} <b class="gx-count" id="gxCount">0/2</b></p>`)
+      .replace('<button class="btn btn-quiet" data-gx-skip>', `<button class="btn btn-gold btn-block" id="gxGo" disabled>${t('Continue', 'Continuar')}</button><button class="btn btn-quiet" data-gx-skip>`);
+  };
+  S['ob-gustos'].mount = function (el, p = {}) {
+    const q = cur(p);
+    if (!q.max) return m.call(this, el, p);
+    const i = Math.min(+p.i || 0, GUSTOS.length - 1);
+    const next = () => i < GUSTOS.length - 1 ? App.go('ob-gustos', { i: i + 1 }, { replace: true }) : Onboard.next('ob-gustos');
+    const picked = [];
+    const go = el.querySelector('#gxGo'), cnt = el.querySelector('#gxCount');
+    const sync = () => {
+      el.querySelectorAll('[data-gx]').forEach(b => { b.classList.toggle('on', picked.includes(b.dataset.gx)); b.classList.toggle('dim', picked.length >= q.max && !picked.includes(b.dataset.gx)); });
+      if (cnt) cnt.textContent = picked.length + '/' + q.max;
+      go.disabled = !picked.length;
+    };
+    el.querySelectorAll('[data-gx]').forEach(b => b.addEventListener('click', () => {
+      const v = b.dataset.gx, k = picked.indexOf(v);
+      if (k >= 0) picked.splice(k, 1);
+      else if (picked.length < q.max) picked.push(v);
+      else { picked.shift(); picked.push(v); }
+      FX.vibrate(6); sync();
+    }));
+    go.addEventListener('click', () => { Profile.set(q.id, picked.join(', ')); next(); });
+    el.querySelector('[data-gx-skip]').addEventListener('click', next);
+    sync();
+  };
+}
+
+/* ---------- 2. Fifteen demo discounts + puzzle pieces ---------- */
+const DEMO_DEALS = [
+  ['ovejito', '15% off', 'At Ovejito Bar', '15% de descuento', 'En Ovejito Bar'],
+  ['crepes', '10% off crepes', 'At Crepería Luna', '10% en crepes', 'En Crepería Luna'],
+  ['dessert', 'Free dessert', 'At Casa Burger', 'Postre gratis', 'En Casa Burger'],
+  ['cocktail', '2x1 cocktails', 'At Bar Alto 85', '2x1 en cocteles', 'En Bar Alto 85'],
+  ['off20', '20% off', 'At Sushi Nómada', '20% de descuento', 'En Sushi Nómada'],
+  ['coffee', 'Free coffee', 'With breakfast at Café Origen', 'Café gratis', 'Con tu desayuno en Café Origen'],
+  ['pizza', '15% off pizzas', 'At Pizza Lab', '15% en pizzas', 'En Pizza Lab'],
+  ['fries', 'Free fries', 'At Gratin Burger', 'Papas gratis', 'En Gratin Burger'],
+  ['off10', '10% off your bill', 'At Don Benítez', '10% en tu cuenta', 'En Don Benítez'],
+  ['starter', 'Free starter', 'At Taquería Luz', 'Entrada gratis', 'En Taquería Luz'],
+  ['brunch', '25% off brunch', 'At Brunch Club 93', '25% en brunch', 'En Brunch Club 93'],
+  ['icecream', 'Free ice cream', 'At Heladería Polar', 'Helado gratis', 'En Heladería Polar'],
+  ['beer', '2x1 craft beer', 'At Cervecería La 70', '2x1 en cerveza artesanal', 'En Cervecería La 70'],
+  ['ramen', '12% off ramen', 'At Ramen Kuro', '12% en ramen', 'En Ramen Kuro'],
+  ['lemonade', 'Free coconut lemonade', 'At Arepas de la Séptima', 'Limonada de coco gratis', 'En Arepas de la Séptima'],
+];
+Object.assign(ES, Object.fromEntries(DEMO_DEALS.flatMap(([, te, le, ts, ls]) => [[te, ts], [le, ls]])));
+Object.assign(ES, { 'Pick up to 2.': 'Elige hasta 2.', 'The food': 'La comida', 'The service': 'La atención', 'Fast service': 'Que sea rápido', 'Puzzle piece': 'Pieza de puzzle', 'Your puzzle moves forward': 'Tu puzzle avanza', 'PUZZLE PIECE': 'PIEZA DE PUZZLE' });
+const DEAL_W = 4, PIECE_W = 30;   // DEMO weights: about 1 in 3 Scratches is a puzzle piece
+
+/* Classic Scratch (welcome Scratch and the waiter-QR Scratch). No scripted first prize any more. */
+CONFIG.prizes.splice(0, CONFIG.prizes.length,
+  ...DEMO_DEALS.map(([id, title, label]) => ({ id, kind: 'discount', title, label, weight: DEAL_W })),
+  { id: 'piece', kind: 'piece', title: 'Puzzle piece', label: 'Your puzzle moves forward', weight: PIECE_W });
+Scratch.draw = function () {
+  const P = CONFIG.prizes, total = P.reduce((a, p) => a + p.weight, 0);
+  let r = Math.random() * total;
+  return P.find(p => (r -= p.weight) < 0) || P[0];
+};
+
+/* Visit Scratch (in-app visit flow). Keeps the rare specials. */
+{
+  const keep = REWARD_POOL.filter(p => ['experience', 'entry', 'piece'].includes(p.kind));
+  REWARD_POOL.splice(0, REWARD_POOL.length,
+    ...DEMO_DEALS.map(([id, title, label]) => ({ id, kind: 'item', title, label, weight: DEAL_W })), ...keep);
+  const pc = REWARD_POOL.find(p => p.kind === 'piece'); if (pc) pc.weight = PIECE_W;
+  const d = Rewards.draw.bind(Rewards);
+  Rewards.draw = function (source) {
+    if (source === 'visit' || source === 'duo') Store.update(s => { if (!s.rewardSeq) s.rewardSeq = 1; });  // no scripted first prize
+    return d(source);
+  };
+}
+
+/* A puzzle piece in the classic Scratch: shows the piece and moves the puzzle. */
+{
+  const r = S.scratch.render, m = S.scratch.mount;
+  S.scratch.render = function (p = {}) {
+    const h = r.call(this, p), prize = Store.state.pendingPrize;
+    if (!prize || prize.kind !== 'piece') return h;
+    const place = p.place || 'Casa Burger', peek = Puzzle.peek(place);
+    const inner = `<div class="prize pz-prize"><span class="rays" aria-hidden="true"></span><span class="prize-won">PUZZLE PIECE</span>${peek ? PuzzleArt.pieceSVG(peek.p, peek.idx, 'on-ticket') : `<div class="prize-amount">${PZ_ICON(64)}</div>`}<div class="prize-label">${peek ? peek.p.name : 'Your puzzle moves forward'}</div></div>`;
+    return h.replace(/<div class="prize">[\s\S]*?<\/div>\s*<canvas id="foil"/, inner + '\n            <canvas id="foil"');
+  };
+  S.scratch.mount = function (el, p = {}) {
+    const isPiece = Store.state.pendingPrize && Store.state.pendingPrize.kind === 'piece';
+    const out = m.call(this, el, p);
+    if (isPiece) {
+      const place = p.place || 'Casa Burger';
+      const mo = new MutationObserver(() => {
+        const wp = el.querySelector('.win-panel'); if (!wp || wp.dataset.pz) return;
+        wp.dataset.pz = 1; mo.disconnect();
+        const pz = Puzzle.award(place);
+        const won = wp.querySelector('.you-won'), h2 = wp.querySelector('h2'), sub = wp.querySelector('p.muted');
+        if (won) won.innerHTML = t('PUZZLE PIECE UNLOCKED', 'DESBLOQUEASTE UNA PIEZA DE PUZZLE');
+        if (h2) h2.innerHTML = pz ? fmt.esc(pz.p.name) : t('Puzzle piece', 'Pieza de puzzle');
+        if (sub) sub.innerHTML = pz ? `<span class="num">${pz.after} / ${pz.p.pieces}</span> ${t('pieces', 'piezas')}` : t('Your puzzle moves forward', 'Tu puzzle avanza');
+        const tk = el.querySelector('#ticket');
+        if (pz && tk) setTimeout(() => Puzzle.flyIn(tk, pz, { onContinue: () => { const b = wp.querySelector('.btn-gold'); if (b) b.click(); }, label: tx('Continue', 'Continuar') }), 700);
+      });
+      mo.observe(el, { childList: true, subtree: true });
+    }
+    return out;
+  };
+}
+
+/* Classic Scratch: the prize goes to the wallet, and the win panel says where it is valid. */
+{
+  const c = Scratch.claim.bind(Scratch);
+  Scratch.claim = function (restaurant) {
+    const prize = Store.state.pendingPrize, res = c(restaurant);
+    if (prize && prize.kind !== 'piece' && prize.kind !== 'balance' && prize.kind !== 'entry') { try { Rewards.save(prize, prize.label.replace(/^At /, ''), 'Scratch'); } catch (e) { /* */ } }
+    return res;
+  };
+  const m = S.scratch.mount;
+  S.scratch.mount = function (el, p = {}) {
+    const prize = Store.state.pendingPrize, out = m.call(this, el, p);
+    if (prize && prize.kind !== 'piece') {
+      const mo = new MutationObserver(() => {
+        const wp = el.querySelector('.win-panel'); if (!wp || wp.dataset.lb) return;
+        wp.dataset.lb = 1; mo.disconnect();
+        const h2 = wp.querySelector('h2'); if (h2 && prize.label) h2.insertAdjacentHTML('afterend', `<p class="wp-where">${I('pin', 14)} ${prize.label}</p>`);
+      });
+      mo.observe(el, { childList: true, subtree: true });
+    }
+    return out;
+  };
 }
 
 </script>
